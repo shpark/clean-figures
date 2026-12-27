@@ -56,8 +56,6 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 **Quizzes:** the reader answers inside the figure or in the list below it, and sees at once why a choice is right or wrong. A second click takes it back.
 
-![A quiz. Three requests in a timing diagram; the second one is chosen and marked as right, and all three choices show their explanation.](docs/quiz.png)
-
 All values are illustrative. To see all 56 examples and try the quizzes, clone the repository and open `index.html`:
 
 ```sh
