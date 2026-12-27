@@ -54,7 +54,11 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 ![Circuit of a CMOS inverter. A PMOS transistor from VDD to output Y, and an NMOS transistor from Y to ground. Input A drives both gates.](examples/figures/cmos-inverter.svg)
 
-All values are illustrative. To see all 53 examples, clone the repository and open `index.html`:
+**Quizzes:** the reader answers inside the figure or in the list below it, and sees at once why a choice is right or wrong. A second click takes it back.
+
+![A quiz. Three requests in a timing diagram; the second one is chosen and marked as right, and all three choices show their explanation.](docs/quiz.png)
+
+All values are illustrative. To see all 56 examples and try the quizzes, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures
@@ -131,6 +135,12 @@ python3 -m http.server --bind 127.0.0.1
 
 `examples/interactive.html` is a larger example.
 
+## Quizzes
+
+`quiz.js` and `quiz.css` turn a question, a list of choices and a list of explanations into a quiz. With `data-at`, the choices are also places in the figure. They work in plain HTML and in mdBook, and need no web server. Without JavaScript, the choices and the answer stay readable.
+
+[SKILL.md](skills/plain-figures/SKILL.md#quizzes) shows the format, and [examples/quizzes.py](examples/quizzes.py) has three examples that calculate the places from the numbers of the figure.
+
 ## Install the skill
 
 The folder `skills/plain-figures` is complete in itself. Copy it into the skills folder of your agent. For Claude Code:
@@ -158,6 +168,8 @@ Then ask for a figure, for example "draw how the interrupt wakes the task as a p
    {{#include figures/pulse.html}}
    ```
 
+For quizzes, also copy `quiz.css` and `quiz.js`, and add them to `additional-css` and `additional-js`.
+
 Use each figure name once in the whole book. The print page joins all chapters, and the ids come from the names.
 
 ## Examples, checker and test
@@ -182,6 +194,12 @@ Compare the Python and the JavaScript library. This needs Node.js 18 or newer:
 
 ```sh
 node tests/same.mjs
+```
+
+Click every choice of every quiz, with the mouse, with the keyboard and in the figure. This needs Playwright too:
+
+```sh
+python3 tests/quiz.py
 ```
 
 [docs/DESIGN.md](docs/DESIGN.md) explains how the kit is built: what Python does, what JavaScript does, and how they stay the same.

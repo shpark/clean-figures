@@ -1,0 +1,46 @@
+<svg width="657" height="156" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-8 -27 657 156" role="img" aria-labelledby="quiz-false-sharing-t quiz-false-sharing-d" xmlns="http://www.w3.org/2000/svg">
+<title id="quiz-false-sharing-t">A structure in two cache lines</title>
+<desc id="quiz-false-sharing-d">Cache line 0, bytes 0 to 63: head at 0, tail at 8, unused bytes from 16, lock at 56. Cache line 1, bytes 64 to 127: stats at 64, buffer at 80.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .key { fill: currentColor; fill-opacity: .28; stroke: none; }   /* the one term of a calculation that matters */
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+</style>
+<rect x="-8" y="-27" width="657" height="156" fill="#fff"/>
+<rect class="bar" x="160" y="0" width="400" height="40"/>
+<text x="360" y="25" text-anchor="middle">unused</text>
+<text class="small" x="163" y="-7" text-anchor="start">16</text>
+<rect class="wave" x="0" y="0" width="80" height="40"/>
+<text x="40" y="25" text-anchor="middle">head</text>
+<text class="small" x="3" y="-7" text-anchor="start">0</text>
+<rect class="wave" x="80" y="0" width="80" height="40"/>
+<text x="120" y="25" text-anchor="middle">tail</text>
+<text class="small" x="83" y="-7" text-anchor="start">8</text>
+<rect class="wave" x="560" y="0" width="80" height="40"/>
+<text x="600" y="25" text-anchor="middle">lock</text>
+<text class="small" x="563" y="-7" text-anchor="start">56</text>
+<rect class="wave" x="0" y="80" width="160" height="40"/>
+<text x="80" y="105" text-anchor="middle">stats</text>
+<text class="small" x="3" y="73" text-anchor="start">64</text>
+<rect class="wave" x="160" y="80" width="480" height="40"/>
+<text x="400" y="105" text-anchor="middle">buffer</text>
+<text class="small" x="163" y="73" text-anchor="start">80</text>
+</svg>

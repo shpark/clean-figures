@@ -1,0 +1,25 @@
+<figure class="diagram" style="--min:588px">
+<svg class="dia" viewBox="-8 -27 657 156" style="max-width:657px" role="img" aria-labelledby="quiz-false-sharing-t quiz-false-sharing-d" xmlns="http://www.w3.org/2000/svg">
+<title id="quiz-false-sharing-t">A structure in two cache lines</title>
+<desc id="quiz-false-sharing-d">Cache line 0, bytes 0 to 63: head at 0, tail at 8, unused bytes from 16, lock at 56. Cache line 1, bytes 64 to 127: stats at 64, buffer at 80.</desc>
+<rect class="bar" x="160" y="0" width="400" height="40"/>
+<text x="360" y="25" text-anchor="middle">unused</text>
+<text class="small" x="163" y="-7" text-anchor="start">16</text>
+<rect class="wave" x="0" y="0" width="80" height="40"/>
+<text x="40" y="25" text-anchor="middle">head</text>
+<text class="small" x="3" y="-7" text-anchor="start">0</text>
+<rect class="wave" x="80" y="0" width="80" height="40"/>
+<text x="120" y="25" text-anchor="middle">tail</text>
+<text class="small" x="83" y="-7" text-anchor="start">8</text>
+<rect class="wave" x="560" y="0" width="80" height="40"/>
+<text x="600" y="25" text-anchor="middle">lock</text>
+<text class="small" x="563" y="-7" text-anchor="start">56</text>
+<rect class="wave" x="0" y="80" width="160" height="40"/>
+<text x="80" y="105" text-anchor="middle">stats</text>
+<text class="small" x="3" y="73" text-anchor="start">64</text>
+<rect class="wave" x="160" y="80" width="480" height="40"/>
+<text x="400" y="105" text-anchor="middle">buffer</text>
+<text class="small" x="163" y="73" text-anchor="start">80</text>
+</svg>
+<figcaption>Each row is one cache line of 64 bytes. The numbers are byte offsets. Grey: unused. To scale.</figcaption>
+</figure>

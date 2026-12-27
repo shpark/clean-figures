@@ -11,16 +11,17 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "skills" / "plain-figures" / "scrip
 import plainfig
 
 CHAPTERS = [("swimlanes", "Swimlanes over time"), ("software", "Software"), ("firmware", "Firmware"),
-            ("waveforms", "Waveforms"), ("processor", "Processors, caches and address translation"), ("headers", "Headers"), ("circuits", "Circuits"), ("plots", "Plots"), ("calculations", "Calculations with labelled numbers"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches"), ("design", "How Plain Figures works")]
+            ("waveforms", "Waveforms"), ("processor", "Processors, caches and address translation"), ("headers", "Headers"), ("circuits", "Circuits"), ("plots", "Plots"), ("calculations", "Calculations with labelled numbers"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches"), ("quizzes", "Quizzes: answer inside the figure"), ("design", "How Plain Figures works")]
 body = []
 for module, heading in CHAPTERS:
     if not (HERE / f"{module}.py").exists():
         continue
     start = len(plainfig.FIGURES)
-    importlib.import_module(module)
+    around = getattr(importlib.import_module(module), "around", lambda name, html: html)   # quizzes.py puts a question around its figures
     body.append(f'<h2 id="{module}">{heading}</h2>\n<p>Source: <a href="examples/{module}.py">examples/{module}.py</a></p>')
     for entry in plainfig.FIGURES[start:]:
-        body.append(f"<h3>{escape(entry[1])}</h3>\n{plainfig.render(entry)[0]}")
+        html = plainfig.render(entry)[0]
+        body.append(f"<h3>{escape(entry[1])}</h3>\n{around(entry[0], html)}")
 plainfig.main(HERE / "figures")
 (HERE.parent / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
@@ -28,6 +29,7 @@ plainfig.main(HERE / "figures")
 <meta name="viewport" content="width=device-width">
 <title>Plain Figures: examples</title>
 <link rel="stylesheet" href="skills/plain-figures/assets/plain-figures.css">
+<link rel="stylesheet" href="skills/plain-figures/assets/quiz.css">
 <style>
 :root {{ color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }}
 @media print {{ :root {{ color-scheme: light; }} h2, h3, h2 + p {{ break-after: avoid; }} }}
@@ -37,5 +39,6 @@ a {{ color: inherit; }}
 <h1>Plain Figures: examples</h1>
 <p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (needs a web server).</p>
 {chr(10).join(body)}
+<script src="skills/plain-figures/scripts/quiz.js"></script>
 </html>
 """, encoding="utf-8")

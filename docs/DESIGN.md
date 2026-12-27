@@ -22,12 +22,15 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `scripts/plainfig.js` | JavaScript | The same methods for the browser, and `show()`, which puts a figure into a page |
 | `scripts/symbols.py` | Python | More circuit symbols. There is no JavaScript version |
 | `scripts/check_figures.py` | Python | Opens a page in a real browser and looks for label problems |
+| `scripts/quiz.js` | JavaScript | Turns a list of choices and explanations into a quiz, also inside a figure. Independent of the two libraries |
+| `assets/quiz.css` | CSS | The look of the quizzes |
 | `assets/plain-figures.css` | CSS | All line widths, letter sizes, greys and colours |
 | `SKILL.md` | Text | Tells an AI agent which figure to choose, and the style rules |
 | `examples/` | Python | The gallery. `build.py` draws it and writes `index.html` |
 | `tests/same.mjs` | JavaScript | Compares the two libraries |
+| `tests/quiz.py` | Python | Clicks every choice of every quiz |
 
-The first six are in `skills/plain-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker needs something extra: Playwright and a browser.
+The first eight are in `skills/plain-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker and the quiz test need something extra: Playwright and a browser.
 
 ## From a function to a file
 
@@ -100,6 +103,8 @@ To change a method:
 | A figure is too wide, a time is outside the scale, or a text does not fit into its lane | The library: it stops with an error |
 | The two languages draw different things | `tests/same.mjs` |
 | A label is cut, crossed by a line, on top of another one, or wider than its box | `check_figures.py` |
+| A quiz was not built, or its places do not fit its choices | `check_figures.py` |
+| A choice does not react, or cannot be taken back | `tests/quiz.py` |
 | An arrow points the wrong way, or a statement is wrong | Only a person or an agent who looks at the figure |
 
 The checker uses a real browser because only a browser knows how wide a text really is. The libraries only estimate it from the number of letters. The checker sees only figures inside a page (`NAME.html`), not images.

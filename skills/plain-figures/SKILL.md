@@ -1,6 +1,6 @@
 ---
 name: plain-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
 # Plain figures
@@ -12,7 +12,8 @@ Everything needed is in this folder:
 - `scripts/symbols.py`: circuit symbols for `Fig`: capacitor, inductor, diode, switch, source, supply, transistors, gates, flip-flop. The connection points are listed at its top. End every wire exactly there.
 - `scripts/plainfig.js`: the same library for a figure that changes in the browser. Python keyword arguments go into an object at the end: `f.text(150, 50, "start", {cls: "small"})`. The page must come from a web server. Under node, `render(waveform(...))` returns `[html, svg]`. Use the Python one for all other figures.
 - `assets/plain-figures.css`: the style. Load it once per page.
-- `scripts/check_figures.py`: finds label problems in a browser.
+- `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
+- `scripts/check_figures.py`: finds label problems, and quizzes that were not built, in a browser.
 
 ## Choose the kind of figure
 
@@ -112,6 +113,43 @@ When colour is justified:
 - Add `blue`, `orange` or `red` to the class of an area, a curve or a point: `cls="bar red"`, `cls="wave second blue"`, or `"wait red"` as the kind of a lane part. Red is for a problem. Use no other colours. All other lines, all arrows and all text stay black.
 - One colour has one meaning in the whole document.
 - Colour never carries the meaning alone. A label, a dash or the caption says the same, so the figure still works in black-and-white print and for colour-blind readers.
+
+## Quizzes
+For exercises in a book or a manual. The reader chooses, sees at once if it is right and why, and takes the choice back with a second click. The right answer opens all explanations. The best ones let the reader choose *in the figure*: a clock edge, a block, a field in memory.
+
+Load `assets/quiz.css` in the head and `<script src="PATH/TO/quiz.js"></script>` at the end of the page (mdBook: `additional-css` and `additional-js`). No web server is needed. In Markdown with HTML and task lists, such as mdBook:
+
+```markdown
+<div class="quiz" data-at="262 455 616">
+
+At which clock edge is D captured wrongly?
+
+{{#include figures/edges.html}}
+
+- [ ] The first
+- [ ] The second
+- [ ] The third
+
+<details><summary>Answer</summary>
+
+- [ ] D is stable long before this edge.
+- [x] D changes inside the setup time.
+- [ ] D changes only after the hold time.
+
+</details>
+
+</div>
+```
+
+- The explanations stand in the order of the choices, and `[x]` marks what is true. A longer solution may follow them. If it starts with a list, put `<!-- -->` in between.
+- `class="quiz all"`: several choices may be true. End the question with "Select all that are true."
+- `data-at` makes the choices places in the figure too, in the units of its `viewBox`: one x for each choice (an upright strip), or one `x,y,width,height`. Print them from the script that draws the figure, for example with `w.x(5)`, and do not measure them by eye. Where the frame would lie on a line of the figure, make it 4 px smaller or larger. Leave `data-at` out for a quiz without a figure.
+- The list below the figure always stays. It serves the keyboard, screen readers, and a phone where the figure scrolls.
+- In plain HTML, write the same as `<ul>` with `<li><input type="checkbox" disabled> The first</li>`, and `checked` instead of `[x]`.
+- Every wrong choice is a mistake that a reader could really make, and its explanation names the mistake. The right one must not stand out by its length or its place.
+- Keep a question open when the choices would give the idea away, or when the reader should explain something in their own words.
+
+Colours stay out: a solid frame is right, a dashed frame is wrong, and words say the same. For another language, add its line at the top of `quiz.js`; English and Korean are there.
 
 ## Words
 - The title names the figure. The description gives a blind reader all values. The caption tells everybody what to see.

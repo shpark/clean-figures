@@ -13,8 +13,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 JS = """()=>{document.querySelectorAll('details').forEach(d=>d.open=true);const o=[];if(document.documentElement.scrollWidth>innerWidth+1)o.push('PAGE WIDE '+document.documentElement.scrollWidth);
+document.querySelectorAll('.quiz').forEach((q,i)=>{const c=q.querySelectorAll('.quiz-choice').length;if(!c)o.push('QUIZ '+(i+1)+' NOT BUILT: is quiz.js loaded, and is there one explanation for each choice?');else if(q.dataset.at&&q.querySelectorAll('.quiz-hit').length!==c)o.push('QUIZ '+(i+1)+' data-at NEEDS A FIGURE AND ONE PLACE FOR EACH CHOICE')});
 document.querySelectorAll('figure.diagram svg').forEach(s=>{const v=s.viewBox.baseVal,id=(s.querySelector('title')||{}).id;const T=[...s.querySelectorAll('text')].filter(t=>!t.hasAttribute('transform')).map(t=>[t.textContent,t.getBBox()]).filter(t=>t[1].width);
-const R=[...s.querySelectorAll('rect:not(.blank)')].map(r=>r.getBBox());
+const R=[...s.querySelectorAll('rect:not(.blank, .quiz-hit rect)')].map(r=>r.getBBox());
 for(const[t,b]of T){if(b.x<v.x-1||b.y<v.y-1||b.x+b.width>v.x+v.width+1||b.y+b.height>v.y+v.height+1)o.push(id+' TEXT CUT '+t);
 const cx=b.x+b.width/2,cy=b.y+b.height/2;const h=R.filter(r=>r.x<cx&&cx<r.x+r.width&&r.y<cy&&cy<r.y+r.height).sort((a,c)=>a.width*a.height-c.width*c.height)[0];if(h&&h.width>30&&(b.x<h.x+1||b.x+b.width>h.x+h.width-1))o.push(id+' TEXT WIDER THAN BOX '+t)}
 for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i][1],b=T[j][1];if(a.x+1<b.x+b.width&&b.x+1<a.x+a.width&&a.y+4<b.y+b.height-4&&b.y+4<a.y+a.height-4)o.push(id+' TEXT OVERLAP '+T[i][0]+' / '+T[j][0])}
