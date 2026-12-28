@@ -50,6 +50,10 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 ![Two plots of the voltage of a capacitor, charge and discharge, over 5 ms. One legend above both: solid is a time constant of 1 ms, dashed is 2 ms.](examples/figures/charge-discharge.svg)
 
+**Tables of values:** the same lines and the same grey, for HTML pages that have no table style of their own. See [Tables](#tables).
+
+![Table of the voltage lost in a copper cable, for 5, 10 and 20 m, two wires and currents from 1 to 10 A. The rows of the thicker wire are grey, and their values are half as large.](examples/figures/cable-loss.svg)
+
 **State machines, waveforms and circuits:**
 
 ![State machine. IDLE goes to SEND on start, SEND goes to WAIT on sent. A timeout leads back to SEND, and an ack leads back to IDLE.](examples/figures/sender-states.svg)
@@ -60,7 +64,7 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 **Quizzes:** the reader answers inside the figure or in the list below it, and sees at once why a choice is right or wrong. A second click takes it back.
 
-All values are illustrative. To see all 57 examples and try the quizzes, clone the repository and open `index.html`:
+All values are illustrative, except those in the table, which are calculated. To see all 57 figures and the table, and try the quizzes, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures
@@ -142,6 +146,33 @@ python3 -m http.server --bind 127.0.0.1
 `quiz.js` and `quiz.css` turn a question, a list of choices and a list of explanations into a quiz. With `data-at`, the choices are also places in the figure. They work in plain HTML and in mdBook, and need no web server. Without JavaScript, the choices and the answer stay readable.
 
 [SKILL.md](skills/plain-figures/SKILL.md#quizzes) shows the format, and [examples/quizzes.py](examples/quizzes.py) has three examples that calculate the places from the numbers of the figure.
+
+## Tables
+
+A plain HTML page has no table style: browsers show the cells without lines and close together. `plain-figures.css` brings one that goes with the figures. It works only on a table with `class="data"`:
+
+```html
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="skills/plain-figures/assets/plain-figures.css">
+
+<div class="scroll"><table class="data">
+<caption>Voltage lost in the cable, in V, by current (A). Grey: the thicker wire.</caption>
+<thead><tr><th>Cable</th><th class="text">Wire</th><th>1</th><th>10</th></tr></thead>
+<tbody>
+<tr class="group"><th rowspan="2">5 m</th><td class="text">0.75 mm²</td><td>0.23</td><td>2.29</td></tr>
+<tr class="alt"><td class="text">1.5 mm²</td><td>0.11</td><td>1.15</td></tr>
+<tr class="group"><th rowspan="2">10 m</th><td class="text">0.75 mm²</td><td>0.46</td><td>4.59</td></tr>
+<tr class="alt"><td class="text">1.5 mm²</td><td>0.23</td><td>2.29</td></tr>
+</tbody>
+</table></div>
+```
+
+`group` starts a group of rows with a thin line, `alt` makes the second row of a pair grey, and `text` puts words on the left.
+
+mdBook and GitHub have their own table style. Write a normal Markdown table there, so that it looks like the others.
+
+[SKILL.md](skills/plain-figures/SKILL.md#tables) has the rules, and [examples/tables.py](examples/tables.py) builds the table shown above.
 
 ## Install the skill
 

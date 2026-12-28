@@ -1,6 +1,6 @@
 ---
 name: plain-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure, and one plain style for tables of values on HTML pages that have none. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
 # Plain figures
@@ -11,7 +11,7 @@ Everything needed is in this folder:
 - `scripts/plainfig.py`: the drawing library (Python standard library only). Read the comments of its methods before drawing.
 - `scripts/symbols.py`: circuit symbols for `Fig`: capacitor, inductor, diode, switch, source, supply, transistors, gates, flip-flop. The connection points are listed at its top. End every wire exactly there.
 - `scripts/plainfig.js`: the same library for a figure that changes in the browser. Python keyword arguments go into an object at the end: `f.text(150, 50, "start", {cls: "small"})`. The page must come from a web server. Under node, `render(waveform(...))` returns `[html, svg]`. Use the Python one for all other figures.
-- `assets/plain-figures.css`: the style. Load it once per page.
+- `assets/plain-figures.css`: the style of the figures, and of tables (see "Tables" below). Load it once per page.
 - `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
 - `scripts/check_figures.py`: finds label problems, and quizzes that were not built, in a browser.
 
@@ -121,6 +121,31 @@ f.legend((60, 560, 20, 230), [("{t_RC} = 1 ms", "wave"), ("{t_RC} = 2 ms", "wave
 ```python
 f.sums(110, 0, [("time left", "=", ("16.7 ms", "one frame"), "− (", ("9.0", "game logic"), "+", ("6.2", "drawing", "key"), ") =", ("1.5 ms", "", "result"))])
 ```
+
+## Tables
+First ask if the target already gives tables a look:
+- **It does:** mdBook, GitHub, other documentation generators, or a page with its own table CSS. Write a normal table there (Markdown where you can), without `class="data"`. It then looks like the other tables of that book or site.
+- **It does not:** a plain HTML page, such as one that you write yourself. Browsers show a bare table without lines and with little space. Use `<div class="scroll"><table class="data">`, which `plain-figures.css` styles like the figures. Do not write table CSS in the page.
+
+```html
+<div class="scroll"><table class="data">
+<caption>Time to read a file, in ms, by size. Grey: with the cache on. Illustrative values.</caption>
+<thead><tr><th>Disk</th><th class="text">Cache</th><th>1 MB</th><th>8 MB</th></tr></thead>
+<tbody>
+<tr class="group"><th rowspan="2">SSD<small>SATA</small></th><td class="text">off</td><td>2.1</td><td>16.4</td></tr>
+<tr class="alt"><td class="text">on</td><td>0.2</td><td>1.3</td></tr>
+<tr class="group"><th rowspan="2">Hard disk<small>7,200 rpm</small></th><td class="text">off</td><td>17.0</td><td>61.0</td></tr>
+<tr class="alt"><td class="text">on</td><td>0.2</td><td>1.3</td></tr>
+</tbody>
+</table></div>
+```
+
+- Only horizontal lines: a strong one below the head, and a thin one above each `<tr class="group">`, the first row of a case or a part. A name that covers the group gets `rowspan`, and `<small>` below it for details.
+- Numbers stand on the right. Row names (`th` in the body) stand on the left. Give the other cells of words, and their head cell, `class="text"`.
+- When rows come in pairs to compare (off and on, before and after), give the second one `class="alt"`: it becomes grey. Grey then means only that. Do not stripe rows for looks.
+- The caption above the table names the unit, and says what grey, an empty cell and each mark mean.
+- A wide table scrolls sideways on a phone, and the row names then leave the screen. On paper, columns that do not fit are lost. Keep tables narrow.
+- `check_figures.py` looks at figures, not at tables, and stops at a page without figures. Look at a table yourself: light, dark and on a phone.
 
 ## Colour
 Always draw the figure in black and grey first, and look at it. Consider colour only in two cases:

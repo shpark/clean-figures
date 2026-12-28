@@ -43,8 +43,23 @@
   .dia .red { --hue: var(--figure-red, light-dark(#d0402b, #f0705a)); }
   .dia :is(rect, path.bar):is(.blue, .orange, .red) { fill: light-dark(color-mix(in srgb, var(--hue) 28%, transparent), color-mix(in srgb, var(--hue) 24%, transparent)); fill-opacity: 1; }   /* a brighter hue, so less of it: text on it needs contrast */
 }
+/* Tables of values, for pages without a table style of their own: <div class="scroll"><table class="data">. mdBook and GitHub have one: write a Markdown table there.
+   Only horizontal lines. Numbers stand on the right, row names on the left; cells of words get class="text".
+   tr.group starts a group of rows (thin line above). tr.alt is the second of two rows to compare (grey), such as "after" below "before". */
+.scroll:has(> table.data) { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+table.data :is(thead, tbody) :is(tr, tr:hover), table.data thead { background: none; border: 0; }
+table.data caption { text-align: left; font-size: .88em; padding: 4px 0; }
+table.data :is(th, td) { padding: 4px 9px; border: 0; background: none; text-align: right; white-space: nowrap; vertical-align: top; }
+table.data th { font-weight: 600; }
+table.data :is(tbody th, thead th:first-child, .text) { text-align: left; }
+table.data thead th { border-bottom: 1.6px solid; vertical-align: bottom; }
+table.data tbody tr.group:not(:first-child) > * { border-top: 1px solid; }
+table.data tr.alt > td { background: color-mix(in srgb, currentColor 9%, transparent); }
+table.data th small { display: block; font-size: .8em; font-weight: 400; opacity: .75; }
 /* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
 @media print {
   .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; color-scheme: light; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }
   .diagram::before { display: none; }
+  .scroll:has(> table.data) { overflow: visible; }   /* paper cannot scroll: the browser makes the page smaller */
 }

@@ -1,0 +1,33 @@
+<svg width="620" height="236" viewBox="0 0 620 236" role="img" aria-labelledby="cable-loss-t cable-loss-d" xmlns="http://www.w3.org/2000/svg">
+<title id="cable-loss-t">Voltage lost in a copper cable</title>
+<desc id="cable-loss-d">For cables of 5, 10 and 20 m, wires of 0.75 and 1.5 mm² and currents of 1 to 10 A. The most is 9.17 V, for 20 m of 0.75 mm² at 10 A. The thicker wire halves every value.</desc>
+<style>
+table.data { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+table.data :is(thead, tbody) :is(tr, tr:hover), table.data thead { background: none; border: 0; }
+table.data caption { text-align: left; font-size: .88em; padding: 4px 0; }
+table.data :is(th, td) { padding: 4px 9px; border: 0; background: none; text-align: right; white-space: nowrap; vertical-align: top; }
+table.data th { font-weight: 600; }
+table.data :is(tbody th, thead th:first-child, .text) { text-align: left; }
+table.data thead th { border-bottom: 1.6px solid; vertical-align: bottom; }
+table.data tbody tr.group:not(:first-child) > * { border-top: 1px solid; }
+table.data tr.alt > td { background: color-mix(in srgb, currentColor 9%, transparent); }
+table.data th small { display: block; font-size: .8em; font-weight: 400; opacity: .75; }
+</style>
+<rect width="620" height="236" fill="#fff"/>
+<foreignObject width="620" height="236">
+<div xmlns="http://www.w3.org/1999/xhtml" style="color:#000;font:16px/1.4 'Open Sans',system-ui,sans-serif">
+<div class="scroll"><table class="data">
+<caption>Voltage lost in the cable, in V, by current (A). Copper, 20 °C. Grey: the thicker wire.</caption>
+<thead><tr><th>Cable</th><th class="text">Wire</th><th>1</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead>
+<tbody>
+<tr class="group"><th rowspan="2">5 m<small>10 m of wire</small></th><td class="text">0.75 mm²</td><td>0.23</td><td>0.46</td><td>0.92</td><td>1.38</td><td>1.83</td><td>2.29</td></tr>
+<tr class="alt"><td class="text">1.5 mm²</td><td>0.11</td><td>0.23</td><td>0.46</td><td>0.69</td><td>0.92</td><td>1.15</td></tr>
+<tr class="group"><th rowspan="2">10 m<small>20 m of wire</small></th><td class="text">0.75 mm²</td><td>0.46</td><td>0.92</td><td>1.83</td><td>2.75</td><td>3.67</td><td>4.59</td></tr>
+<tr class="alt"><td class="text">1.5 mm²</td><td>0.23</td><td>0.46</td><td>0.92</td><td>1.38</td><td>1.83</td><td>2.29</td></tr>
+<tr class="group"><th rowspan="2">20 m<small>40 m of wire</small></th><td class="text">0.75 mm²</td><td>0.92</td><td>1.83</td><td>3.67</td><td>5.50</td><td>7.34</td><td>9.17</td></tr>
+<tr class="alt"><td class="text">1.5 mm²</td><td>0.46</td><td>0.92</td><td>1.83</td><td>2.75</td><td>3.67</td><td>4.59</td></tr>
+</tbody>
+</table></div>
+</div>
+</foreignObject>
+</svg>
