@@ -1,10 +1,10 @@
-# Design of Plain Figures
+# Design of Clean Figures
 
 This page explains how the kit is built and why: what Python does, what JavaScript does, and what keeps them the same. The [README](../README.md) shows how to use it. All figures here are drawn with the kit itself, by [examples/design.py](../examples/design.py).
 
 ## Two languages, two jobs
 
-![Above: your script calls plainfig.py, which writes an SVG file for a README and an HTML file for a web page. Below: a script in a web page calls plainfig.js, which draws the figure again whenever the reader moves a slider. Both use plain-figures.css.](../examples/figures/design-paths.svg)
+![Above: your script calls cleanfig.py, which writes an SVG file for a README and an HTML file for a web page. Below: a script in a web page calls cleanfig.js, which draws the figure again whenever the reader moves a slider. Both use clean-figures.css.](../examples/figures/design-paths.svg)
 
 Solid lines are figures and calls. Dashed lines are the style.
 
@@ -18,19 +18,19 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 
 | File | Language | Job |
 |---|---|---|
-| `scripts/plainfig.py` | Python | The library: shapes, waveforms, swimlanes, plots, and writing the files |
-| `scripts/plainfig.js` | JavaScript | The same methods for the browser, and `show()`, which puts a figure into a page |
+| `scripts/cleanfig.py` | Python | The library: shapes, waveforms, swimlanes, plots, and writing the files |
+| `scripts/cleanfig.js` | JavaScript | The same methods for the browser, and `show()`, which puts a figure into a page |
 | `scripts/symbols.py` | Python | More circuit symbols. There is no JavaScript version |
 | `scripts/check_figures.py` | Python | Opens a page in a real browser and looks for label problems |
 | `scripts/quiz.js` | JavaScript | Turns a list of choices and explanations into a quiz, also inside a figure. Independent of the two libraries |
 | `assets/quiz.css` | CSS | The look of the quizzes |
-| `assets/plain-figures.css` | CSS | All line widths, letter sizes, greys and colours, and a table style for pages that have none |
+| `assets/clean-figures.css` | CSS | All line widths, letter sizes, greys and colours, and a table style for pages that have none |
 | `SKILL.md` | Text | Tells an AI agent which figure to choose, and the style rules |
 | `examples/` | Python | The gallery. `build.py` draws it and writes `index.html` |
 | `tests/same.mjs` | JavaScript | Compares the two libraries |
 | `tests/quiz.py` | Python | Clicks every choice of every quiz |
 
-The first eight are in `skills/plain-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker and the quiz test need something extra: Playwright and a browser.
+The first eight are in `skills/clean-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker and the quiz test need something extra: Playwright and a browser.
 
 ## From a function to a file
 
@@ -63,7 +63,7 @@ The positions come from numbers and not from the eye, so an edge at 12 ns stands
 
 ## One style file
 
-The libraries write only class names, such as `wave` for a line or `bar` for a grey area. How these look is decided in `plain-figures.css` alone. A change there changes every figure, in both languages. SVG files hold a copy, so build them again after a change.
+The libraries write only class names, such as `wave` for a line or `bar` for a grey area. How these look is decided in `clean-figures.css` alone. A change there changes every figure, in both languages. SVG files hold a copy, so build them again after a change.
 
 Lines and letters take the text colour of the page, and grey is that colour made partly transparent. This is why a figure fits a light and a dark page without a second version.
 
@@ -83,15 +83,15 @@ SVG files contain only the light values, and paper gets them too.
 
 ## Keeping both languages the same
 
-![One list of drawing calls goes to plainfig.py and to plainfig.js. The test compares the two SVG texts line by line.](../examples/figures/design-test.svg)
+![One list of drawing calls goes to cleanfig.py and to cleanfig.js. The test compares the two SVG texts line by line.](../examples/figures/design-test.svg)
 
-`plainfig.js` is a port of `plainfig.py`. Two copies of the same code drift apart, so `tests/same.mjs` draws the same calls with both and compares every character. It also reports a method of `Fig` or `Wave` that exists only in Python, or that the test does not draw.
+`cleanfig.js` is a port of `cleanfig.py`. Two copies of the same code drift apart, so `tests/same.mjs` draws the same calls with both and compares every character. It also reports a method of `Fig` or `Wave` that exists only in Python, or that the test does not draw.
 
-That is why `plainfig.js` contains its own rounding: Python and JavaScript round and print some numbers differently.
+That is why `cleanfig.js` contains its own rounding: Python and JavaScript round and print some numbers differently.
 
 To change a method:
 
-1. Change `plainfig.py` and `plainfig.js` together.
+1. Change `cleanfig.py` and `cleanfig.js` together.
 2. Add a case to `tests/same.mjs`, and run `node tests/same.mjs`.
 3. Run `python3 examples/build.py`, then the checker on `index.html`.
 4. Look at the figures.

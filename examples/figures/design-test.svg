@@ -1,6 +1,6 @@
 <svg width="607" height="157" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-8 -8 607 157" role="img" aria-labelledby="design-test-t design-test-d" xmlns="http://www.w3.org/2000/svg">
 <title id="design-test-t">How the test compares both languages</title>
-<desc id="design-test-d">tests/same.mjs holds one list of drawing calls. plainfig.py and plainfig.js both draw it, and the test compares the two texts line by line.</desc>
+<desc id="design-test-d">tests/same.mjs holds one list of drawing calls. cleanfig.py and cleanfig.js both draw it, and the test compares the two texts line by line.</desc>
 <style>
 .dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
@@ -33,7 +33,7 @@
 <path class="wave" fill="none" d="M 160 70 L 160 25 L 184 25"/>
 <path class="dot" d="M190 25 L181 28.8 L181 21.2 Z"/>
 <rect class="wave" x="190" y="0" width="120" height="50"/>
-<text class="name" x="250" y="30" text-anchor="middle">plainfig.py</text>
+<text class="name" x="250" y="30" text-anchor="middle">cleanfig.py</text>
 <path class="wave" fill="none" d="M 310 25 L 344 25"/>
 <path class="dot" d="M350 25 L341 28.8 L341 21.2 Z"/>
 <rect class="wave" x="350" y="0" width="90" height="50"/>
@@ -41,7 +41,7 @@
 <path class="wave" fill="none" d="M 160 70 L 160 115 L 184 115"/>
 <path class="dot" d="M190 115 L181 118.8 L181 111.2 Z"/>
 <rect class="wave" x="190" y="90" width="120" height="50"/>
-<text class="name" x="250" y="120" text-anchor="middle">plainfig.js</text>
+<text class="name" x="250" y="120" text-anchor="middle">cleanfig.js</text>
 <path class="wave" fill="none" d="M 310 115 L 344 115"/>
 <path class="dot" d="M350 115 L341 118.8 L341 111.2 Z"/>
 <rect class="wave" x="350" y="90" width="90" height="50"/>

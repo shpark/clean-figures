@@ -2,7 +2,7 @@
 
 Usage: python3 check_figures.py PAGE ... [--shots DIR]     (needs: pip install playwright; playwright install chromium)
 Checks every page at 1200 and 390 px. --shots writes three pictures of each page (light, dark, phone): look at them.
-A PAGE is an HTML file or an http:// address (needed for pages that load plainfig.js). A page without figures is an error.
+A PAGE is an HTML file or an http:// address (needed for pages that load cleanfig.js). A page without figures is an error.
 Set CHROMIUM to use an installed browser. Exit code 0: nothing found. 1: something found.
 """
 import argparse

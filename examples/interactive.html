@@ -2,11 +2,11 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Plain Figures: a figure that moves with its sliders</title>
+<title>Clean Figures: a figure that moves with its sliders</title>
 <!-- Browsers load modules only from a web server. In the main folder of the repository run
      python3 -m http.server --bind 127.0.0.1
      and open http://127.0.0.1:8000/examples/interactive.html -->
-<link rel="stylesheet" href="../skills/plain-figures/assets/plain-figures.css">
+<link rel="stylesheet" href="../skills/clean-figures/assets/clean-figures.css">
 <style>
 :root { color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }
 @media print { :root { color-scheme: light; } }
@@ -42,7 +42,7 @@ a { color: inherit; }
 <p>Clock to Q is 100&nbsp;ps and the setup time is 100&nbsp;ps. All values are illustrative.</p>
 
 <script type="module">
-import { show, waveform } from "../skills/plain-figures/scripts/plainfig.js";
+import { show, waveform } from "../skills/clean-figures/scripts/cleanfig.js";
 
 const CLOCK_TO_Q = 100, SETUP = 100, END = 2500;        // ps
 const byId = id => document.getElementById(id);

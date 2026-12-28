@@ -1,14 +1,14 @@
-// plainfig.js must give the same text as plainfig.py. Run: node tests/same.mjs     (needs node 18 and python3)
+// cleanfig.js must give the same text as cleanfig.py. Run: node tests/same.mjs     (needs node 18 and python3)
 // Every figure is a list of calls, [method, arguments, options]. Both languages draw the same list.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { Fig, PLACES, Wave, figure, n, render, rich, tip, waveform } from "../skills/plain-figures/scripts/plainfig.js";
+import { Fig, PLACES, Wave, figure, n, render, rich, tip, waveform } from "../skills/clean-figures/scripts/cleanfig.js";
 
 const PYTHON = `
 import contextlib, inspect, io, json, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, sys.argv[1])
-import plainfig as p
+import cleanfig as p
 def tuples(v):
     return tuple(tuples(k) for k in v) if isinstance(v, list) else v
 def draw(calls):
@@ -129,7 +129,7 @@ const job = {
   x: numbers(300).map(v => [[[0, 0], [9.7, 201.25], [300, 640]], Math.abs(v) % 300]),
 };
 
-const run = spawnSync("python3", ["-c", PYTHON, fileURLToPath(new URL("../skills/plain-figures/scripts", import.meta.url))],
+const run = spawnSync("python3", ["-c", PYTHON, fileURLToPath(new URL("../skills/clean-figures/scripts", import.meta.url))],
   { input: JSON.stringify(job), encoding: "utf8", maxBuffer: 1 << 28, env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
 if (run.status !== 0) {
   console.error(run.error?.message ?? run.stderr);
@@ -169,7 +169,7 @@ for (const [name, list] of Object.entries(script)) {
 for (const [name, type, used] of [["Wave", Wave, figures.filter(f => f.wave)], ["Fig", Fig, figures.filter(f => !f.wave)]]) {
   const drawn = new Set(["x", "svg", ...used.flatMap(f => f.calls.map(c => c[0]))]);
   for (const method of python.methods[name]) {
-    if (typeof type.prototype[method] !== "function") fail(`${name}.${method} is missing in plainfig.js`);
+    if (typeof type.prototype[method] !== "function") fail(`${name}.${method} is missing in cleanfig.js`);
     else if (!drawn.has(method)) fail(`${name}.${method} is not drawn in this test`);
   }
 }

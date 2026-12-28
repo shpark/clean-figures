@@ -1,5 +1,5 @@
 """Calculations with labelled blocks. All values are illustrative."""
-from plainfig import figure
+from cleanfig import figure
 
 FRAME, LOGIC, PLAIN, SHADOWS = 16.7, 9.0, 6.2, 8.9     # ms
 

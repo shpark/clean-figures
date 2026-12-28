@@ -1,6 +1,8 @@
-# Plain Figures
+# Clean Figures
 
-A small kit, and a skill for AI agents, to draw technical figures for software, firmware, hardware and systems in one plain style: that of a datasheet or a textbook. Thin black lines, one letter size, and grey only where it means something. Black and grey come first; colour is only for a real highlight, or when a figure is hard to read without it.
+A small kit, and a skill for AI agents, to draw technical figures for software, firmware, hardware and systems in one clean style: that of a datasheet or a textbook. Thin black lines, one letter size, and grey only where it means something. Black and grey come first; colour is only for a real highlight, or when a figure is hard to read without it.
+
+**[See all examples](https://shpark.github.io/clean-figures/)**, with the quizzes and [a figure with sliders](https://shpark.github.io/clean-figures/examples/interactive.html).
 
 Figures are short scripts with real numbers. The result is inline SVG that follows the text colour of the page, or an `.svg` file. The Python and JavaScript libraries have no dependencies.
 
@@ -64,11 +66,11 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 **Quizzes:** the reader answers inside the figure or in the list below it, and sees at once why a choice is right or wrong. A second click takes it back.
 
-All values are illustrative, except those in the table, which are calculated. To see all 57 figures and the table, and try the quizzes, clone the repository and open `index.html`:
+All values are illustrative, except those in the table, which are calculated. All 57 figures, the table and the quizzes are on [the examples page](https://shpark.github.io/clean-figures/). To have them on your computer, clone the repository and open `index.html`:
 
 ```sh
-git clone https://github.com/shpark/plain-figures
-cd plain-figures
+git clone https://github.com/shpark/clean-figures
+cd clean-figures
 ```
 
 ## Quick start in Python
@@ -77,8 +79,8 @@ You need Python 3 (tested with 3.11 and 3.13). Save this as `quick.py` in the ma
 
 ```python
 import sys
-sys.path.insert(0, "skills/plain-figures/scripts")
-from plainfig import figure, main, waveform
+sys.path.insert(0, "skills/clean-figures/scripts")
+from cleanfig import figure, main, waveform
 
 @waveform("pulse", "Enable pulse", "EN is high from 10 to 30 ns.", "EN is high for 20 ns. Illustrative values, to scale.",
           scale=[(0, 0), (40, 620)], unit="ns", ticks=[0, 10, 30, 40])
@@ -102,23 +104,23 @@ python3 quick.py
 For each figure this writes two files:
 
 - `out/pulse.svg`, black on white, for an image link as in this README. The caption is not in it.
-- `out/pulse.html`, a `<figure>` with its caption. Paste it into a page that loads `skills/plain-figures/assets/plain-figures.css`. If the page has its own background colour, set the CSS variable `--figure-bg` to it. If the page can be dark, it must also say so with `color-scheme`: see [Dark pages](docs/DESIGN.md#dark-pages).
+- `out/pulse.html`, a `<figure>` with its caption. Paste it into a page that loads `skills/clean-figures/assets/clean-figures.css`. If the page has its own background colour, set the CSS variable `--figure-bg` to it. If the page can be dark, it must also say so with `color-scheme`: see [Dark pages](docs/DESIGN.md#dark-pages).
 
 `symbols.py` in the same folder adds circuit symbols: capacitor, diode, transistors, gates and more.
 
 ## Quick start in JavaScript
 
-Use `plainfig.js` only for figures that change in the browser. It has the same methods as the Python library. Named arguments go into an object at the end. Save this as `quick.html` in the main folder:
+Use `cleanfig.js` only for figures that change in the browser. It has the same methods as the Python library. Named arguments go into an object at the end. Save this as `quick.html` in the main folder:
 
 ```html
 <!doctype html>
 <meta charset="utf-8">
 <title>Pulse</title>
-<link rel="stylesheet" href="skills/plain-figures/assets/plain-figures.css">
+<link rel="stylesheet" href="skills/clean-figures/assets/clean-figures.css">
 <label>Pulse end <input type="range" id="end" min="15" max="35" value="30"></label>
 <div id="place"></div>
 <script type="module">
-import { show, waveform } from "./skills/plain-figures/scripts/plainfig.js";
+import { show, waveform } from "./skills/clean-figures/scripts/cleanfig.js";
 
 const end = document.querySelector("#end");
 const draw = () => {
@@ -145,16 +147,16 @@ python3 -m http.server --bind 127.0.0.1
 
 `quiz.js` and `quiz.css` turn a question, a list of choices and a list of explanations into a quiz. With `data-at`, the choices are also places in the figure. They work in plain HTML and in mdBook, and need no web server. Without JavaScript, the choices and the answer stay readable.
 
-[SKILL.md](skills/plain-figures/SKILL.md#quizzes) shows the format, and [examples/quizzes.py](examples/quizzes.py) has three examples that calculate the places from the numbers of the figure.
+[SKILL.md](skills/clean-figures/SKILL.md#quizzes) shows the format, and [examples/quizzes.py](examples/quizzes.py) has three examples that calculate the places from the numbers of the figure.
 
 ## Tables
 
-A plain HTML page has no table style: browsers show the cells without lines and close together. `plain-figures.css` brings one that goes with the figures. It works only on a table with `class="data"`:
+A plain HTML page has no table style: browsers show the cells without lines and close together. `clean-figures.css` brings one that goes with the figures. It works only on a table with `class="data"`:
 
 ```html
 <!doctype html>
 <meta charset="utf-8">
-<link rel="stylesheet" href="skills/plain-figures/assets/plain-figures.css">
+<link rel="stylesheet" href="skills/clean-figures/assets/clean-figures.css">
 
 <div class="scroll"><table class="data">
 <caption>Voltage lost in the cable, in V, by current (A). Grey: the thicker wire.</caption>
@@ -172,26 +174,26 @@ A plain HTML page has no table style: browsers show the cells without lines and 
 
 mdBook and GitHub have their own table style. Write a normal Markdown table there, so that it looks like the others.
 
-[SKILL.md](skills/plain-figures/SKILL.md#tables) has the rules, and [examples/tables.py](examples/tables.py) builds the table shown above.
+[SKILL.md](skills/clean-figures/SKILL.md#tables) has the rules, and [examples/tables.py](examples/tables.py) builds the table shown above.
 
 ## Install the skill
 
-The folder `skills/plain-figures` is complete in itself. Copy it into the skills folder of your agent. For Claude Code:
+The folder `skills/clean-figures` is complete in itself. Copy it into the skills folder of your agent. For Claude Code:
 
 ```sh
 mkdir -p ~/.claude/skills
-cp -r skills/plain-figures ~/.claude/skills/
+cp -r skills/clean-figures ~/.claude/skills/
 ```
 
-Then ask for a figure, for example "draw how the interrupt wakes the task as a plain figure". The agent finds a table for choosing the kind of figure, the working order and the style rules in [SKILL.md](skills/plain-figures/SKILL.md). They are useful for people too.
+Then ask for a figure, for example "draw how the interrupt wakes the task as a clean figure". The agent finds a table for choosing the kind of figure, the working order and the style rules in [SKILL.md](skills/clean-figures/SKILL.md). They are useful for people too.
 
 ## Use in mdBook
 
-1. Copy `plain-figures.css` beside `book.toml` and add it there:
+1. Copy `clean-figures.css` beside `book.toml` and add it there:
 
    ```toml
    [output.html]
-   additional-css = ["plain-figures.css"]
+   additional-css = ["clean-figures.css"]
    ```
 
 2. Write the figures into a folder `figures` beside the chapter.
@@ -207,7 +209,7 @@ Use each figure name once in the whole book. The print page joins all chapters, 
 
 ## Examples, checker and test
 
-Draw all examples again and build `index.html`:
+Draw all examples again and build `index.html`, which is also [the examples page](https://shpark.github.io/clean-figures/). GitHub Pages publishes it after each push to `main`:
 
 ```sh
 python3 examples/build.py
@@ -218,10 +220,10 @@ Find cut, crossed, overlapping or too wide labels. The checker needs a browser:
 ```sh
 pip install playwright
 playwright install chromium
-python3 skills/plain-figures/scripts/check_figures.py index.html --shots shots
+python3 skills/clean-figures/scripts/check_figures.py index.html --shots shots
 ```
 
-It also saves three pictures in `shots`: light, dark and phone. Look at them: the checker sees only labels, not wrong lines. For a page that loads `plainfig.js`, start a web server and give the checker the `http://` address.
+It also saves three pictures in `shots`: light, dark and phone. Look at them: the checker sees only labels, not wrong lines. For a page that loads `cleanfig.js`, start a web server and give the checker the `http://` address.
 
 Compare the Python and the JavaScript library. This needs Node.js 18 or newer:
 

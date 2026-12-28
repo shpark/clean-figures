@@ -1,19 +1,19 @@
-/* Plain datasheet-style figures as inline SVG, for pages that redraw a figure in the browser.
-   A port of plainfig.py without dependencies: the same method names, the same positional arguments,
+/* Clean datasheet-style figures as inline SVG, for pages that redraw a figure in the browser.
+   A port of cleanfig.py without dependencies: the same method names, the same positional arguments,
    and the same SVG text. Python keyword arguments go into an options object at the end:
 
        f.text(150, 50, "start", {cls: "small"})        Python: f.text(150, 50, "start", cls="small")
 
-   Load plain-figures.css once per page. Then:
+   Load clean-figures.css once per page. Then:
 
-       import { waveform, show } from "./plainfig.js";
+       import { waveform, show } from "./cleanfig.js";
        const read = ns => waveform("read", "Title", "Description.", "Caption.",
          {scale: [[0, 0], [40, 620]], unit: "ns", ticks: [0, 20, 40]},
          w => { w.bit("CS", 0, [5, ns]); });
        show(document.querySelector("#place"), read(20));      // call it again after every change
 
-   Under node, render(figure(...)) returns [html, svg]; show() needs a page. Only plainfig.py writes .svg files.
-   Use plainfig.py for figures that do not change: they work without JavaScript.
+   Under node, render(figure(...)) returns [html, svg]; show() needs a page. Only cleanfig.py writes .svg files.
+   Use cleanfig.py for figures that do not change: they work without JavaScript.
    JavaScript cannot see that 5.0 is a float. Such a tick is written 5, and Python writes 5.0.
    tests/same.mjs in the repository compares both languages. Change them together. */
 

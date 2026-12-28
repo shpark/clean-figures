@@ -1,16 +1,16 @@
-"""How Plain Figures itself works. These figures belong to docs/DESIGN.md."""
-from plainfig import figure
+"""How Clean Figures itself works. These figures belong to docs/DESIGN.md."""
+from cleanfig import figure
 
 
 @figure("design-paths", "Python draws once, JavaScript draws again",
-        "Above: your script calls plainfig.py, which writes NAME.svg for a README and NAME.html for a web page. Below: a script in the page calls plainfig.js, which puts a figure into the page. "
-        "The reader moves a slider, and the script in the page draws the figure again. The style file plain-figures.css is copied into NAME.svg by plainfig.py, and both web pages load it.",
+        "Above: your script calls cleanfig.py, which writes NAME.svg for a README and NAME.html for a web page. Below: a script in the page calls cleanfig.js, which puts a figure into the page. "
+        "The reader moves a slider, and the script in the page draws the figure again. The style file clean-figures.css is copied into NAME.svg by cleanfig.py, and both web pages load it.",
         "Solid: figures and calls. Dashed: the style, one file for both languages. Python copies it into every SVG file; web pages load it.")
 def _(f):
     go = lambda *p, cls="wave": f.line(*p, cls=cls, arrow="end")
     f.text(0, 0, "Python: on your computer, once", "start", "name")
     f.box(0, 65, 130, 50, "your script")
-    f.box(190, 65, 140, 50, "plainfig.py", name=True)
+    f.box(190, 65, 140, 50, "cleanfig.py", name=True)
     f.box(410, 20, 120, 50, "NAME.svg")
     f.box(410, 110, 120, 50, "NAME.html")
     f.box(600, 20, 144, 50, "README", "or image link")
@@ -22,7 +22,7 @@ def _(f):
         go((370, 90), (370, y), (410, y))
         go((530, y), (600, y))
 
-    f.box(175, 185, 170, 50, "plain-figures.css", name=True)
+    f.box(175, 185, 170, 50, "clean-figures.css", name=True)
     go((260, 185), (260, 115), cls="wave second")
     f.line((345, 210), (672, 210), cls="wave second")
     f.dot(672, 210)
@@ -31,7 +31,7 @@ def _(f):
 
     f.text(0, 275, "JavaScript: in the browser, after every change", "start", "name")
     f.box(0, 300, 130, 50, "script", "in the page")
-    f.box(190, 300, 140, 50, "plainfig.js", name=True)
+    f.box(190, 300, 140, 50, "cleanfig.js", name=True)
     f.box(410, 300, 120, 50, "figure")
     f.box(600, 300, 144, 50, "web page")
     for a, b in ((130, 190), (330, 410), (530, 600)):
@@ -77,14 +77,14 @@ def _(f):
 
 
 @figure("design-test", "How the test compares both languages",
-        "tests/same.mjs holds one list of drawing calls. plainfig.py and plainfig.js both draw it, and the test compares the two texts line by line.",
+        "tests/same.mjs holds one list of drawing calls. cleanfig.py and cleanfig.js both draw it, and the test compares the two texts line by line.",
         "Both libraries draw the same calls, and every character of the result must be the same.")
 def _(f):
     go = lambda *p: f.line(*p, arrow="end")
     f.box(0, 45, 130, 50, "list of calls", "in same.mjs")
     f.line((130, 70), (160, 70))
     f.dot(160, 70)
-    for y, s in ((0, "plainfig.py"), (90, "plainfig.js")):
+    for y, s in ((0, "cleanfig.py"), (90, "cleanfig.js")):
         go((160, 70), (160, y + 25), (190, y + 25))
         f.box(190, y, 120, 50, s, name=True)
         go((310, y + 25), (350, y + 25))

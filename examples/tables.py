@@ -2,7 +2,7 @@
 from html import escape
 from pathlib import Path
 
-CSS = Path(__file__).resolve().parent.parent / "skills" / "plain-figures" / "assets" / "plain-figures.css"
+CSS = Path(__file__).resolve().parent.parent / "skills" / "clean-figures" / "assets" / "clean-figures.css"
 
 COPPER = 0.0172                      # resistivity, ohm mm2 / m
 AMPS = (1, 2, 4, 6, 8, 10)

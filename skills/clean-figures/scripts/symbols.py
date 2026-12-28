@@ -1,6 +1,6 @@
-"""Circuit symbols for plainfig.Fig, in the same 1.6 px lines. Python 3 standard library only.
+"""Circuit symbols for cleanfig.Fig, in the same 1.6 px lines. Python 3 standard library only.
 
-    from plainfig import figure, main
+    from cleanfig import figure, main
     from symbols import capacitor, nmos
 
     @figure("bypass", "Title", "Description.", "Caption.")

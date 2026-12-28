@@ -1,10 +1,10 @@
-"""Plain datasheet-style figures as inline SVG. Python 3 standard library only.
+"""Clean datasheet-style figures as inline SVG. Python 3 standard library only.
 
 Wave draws timing diagrams and swimlanes on a real time axis. Fig draws everything else. Black and grey first: a second curve is dashed,
 a third is dotted, and a grey area is explained by a label or the caption. Line widths, letters and
-greys come from plain-figures.css.
+greys come from clean-figures.css.
 
-    from plainfig import figure, waveform, main
+    from cleanfig import figure, waveform, main
 
     @figure("ready", "Title", "Description with all values, for screen readers.", "Caption.")
     def _(f):                      # f is a Fig
@@ -21,7 +21,7 @@ import re
 from html import escape
 from pathlib import Path
 
-CSS = Path(__file__).resolve().parent.parent / "assets" / "plain-figures.css"
+CSS = Path(__file__).resolve().parent.parent / "assets" / "clean-figures.css"
 
 LEFT, ROW, GAP, AMP = 120, 34, 26, 24      # label column, row height, gap, signal swing
 SLOPE = 4       # half the width of a rising or falling edge

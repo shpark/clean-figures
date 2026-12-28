@@ -1,7 +1,7 @@
 """Software: layers, a pipeline with back pressure, a ring buffer, an index tree and a queueing delay."""
 import math
 
-from plainfig import figure
+from cleanfig import figure
 
 
 @figure("service-layers", "Layers of a service",

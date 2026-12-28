@@ -1,7 +1,7 @@
 """Quizzes whose answer is a place in the figure. The places come from the same numbers as the drawing."""
 from html import escape
 
-from plainfig import figure, waveform
+from cleanfig import figure, waveform
 
 AT = {}      # figure name: places of the choices, filled while the figure is drawn
 QUIZ = {}    # figure name: (question, choices, solution); a choice is (text, true or not, explanation)

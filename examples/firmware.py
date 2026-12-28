@@ -1,5 +1,5 @@
 """Firmware: boot chain, memory map, control register, watchdog and power-up."""
-from plainfig import figure, waveform
+from cleanfig import figure, waveform
 
 
 @figure("boot-chain", "Boot chain with checks",

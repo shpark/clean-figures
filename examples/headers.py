@@ -1,5 +1,5 @@
 """Headers, 32 bits to a row: PCI configuration space and IPv4."""
-from plainfig import figure
+from cleanfig import figure
 
 BIT, ROW, WIDTH = 20, 30, 32
 

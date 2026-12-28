@@ -1,5 +1,5 @@
 """Block diagram, state machine, bit fields, cross-section and decision flow."""
-from plainfig import figure
+from cleanfig import figure
 
 F_REF, N = 100, 20      # MHz, divider ratio
 

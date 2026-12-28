@@ -1,5 +1,5 @@
 """Processors: a pipelined datapath, address translation, caches and DMA, memory order, vector registers."""
-from plainfig import figure, waveform
+from cleanfig import figure, waveform
 
 
 # ---------- pipeline ----------

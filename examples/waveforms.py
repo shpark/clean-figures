@@ -1,5 +1,5 @@
 """Timing diagrams with exact edge times."""
-from plainfig import waveform
+from cleanfig import waveform
 
 
 @waveform("handshake", "Request and acknowledge", "REQ rises at 5 ns. ACK rises at 14 ns, 9 ns later. REQ falls at 22 ns and ACK falls at 30 ns.",

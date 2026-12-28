@@ -2,7 +2,7 @@
 import math
 import random
 
-from plainfig import figure
+from cleanfig import figure
 
 
 def scale(a, b, p, q):

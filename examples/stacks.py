@@ -1,5 +1,5 @@
 """Stacked parts: slanted views and a section. Outlines only, and grey for one kind of part."""
-from plainfig import figure
+from cleanfig import figure
 
 
 @figure("hbm-package", "Package with four HBM stacks",

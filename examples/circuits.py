@@ -1,7 +1,7 @@
 """Circuits. Each wire ends exactly at a connection point listed in symbols.py."""
 from math import pi
 
-from plainfig import figure
+from cleanfig import figure
 from symbols import (and_gate, capacitor, diode, flipflop, inductor, nmos, or_gate, pmos, source, supply, switch,
                      xor_gate)
 

@@ -1,17 +1,17 @@
 ---
-name: plain-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one plain datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure, and one plain style for tables of values on HTML pages that have none. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+name: clean-figures
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one clean datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure, and one clean style for tables of values on HTML pages that have none. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
-# Plain figures
+# Clean figures
 
 Figures look like the ones in a datasheet or a baseline textbook: thin black lines, one letter size, grey only where it means something. Colour is a rare exception. No decoration, icons or gradients, and no shaded or rendered 3D. A slanted line drawing is fine when the stacking or the position of parts is the point.
 
 Everything needed is in this folder:
-- `scripts/plainfig.py`: the drawing library (Python standard library only). Read the comments of its methods before drawing.
+- `scripts/cleanfig.py`: the drawing library (Python standard library only). Read the comments of its methods before drawing.
 - `scripts/symbols.py`: circuit symbols for `Fig`: capacitor, inductor, diode, switch, source, supply, transistors, gates, flip-flop. The connection points are listed at its top. End every wire exactly there.
-- `scripts/plainfig.js`: the same library for a figure that changes in the browser. Python keyword arguments go into an object at the end: `f.text(150, 50, "start", {cls: "small"})`. The page must come from a web server. Under node, `render(waveform(...))` returns `[html, svg]`. Use the Python one for all other figures.
-- `assets/plain-figures.css`: the style of the figures, and of tables (see "Tables" below). Load it once per page.
+- `scripts/cleanfig.js`: the same library for a figure that changes in the browser. Python keyword arguments go into an object at the end: `f.text(150, 50, "start", {cls: "small"})`. The page must come from a web server. Under node, `render(waveform(...))` returns `[html, svg]`. Use the Python one for all other figures.
+- `assets/clean-figures.css`: the style of the figures, and of tables (see "Tables" below). Load it once per page.
 - `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
 - `scripts/check_figures.py`: finds label problems, and quizzes that were not built, in a browser.
 
@@ -41,8 +41,8 @@ Swimlanes need real or illustrative times. Rows of all `@waveform` kinds can sha
 
 ```python
 import sys
-sys.path.insert(0, "PATH/TO/plain-figures/scripts")
-from plainfig import figure, main, waveform
+sys.path.insert(0, "PATH/TO/clean-figures/scripts")
+from cleanfig import figure, main, waveform
 
 @waveform("wake-up", "An interrupt wakes a task", "The handler runs from 5 to 9 µs. The task waits until 12 µs and runs until 30 µs.",
           "The task starts 7 µs after the interrupt. Grey: running. Empty box: ready. Illustrative values, to scale.",
@@ -69,7 +69,7 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - Any HTML page: load the CSS, paste the fragment, and set `--figure-bg` to the page background. A page that can be dark must set `color-scheme`, also when it has its own dark switch: the figures choose their dark greys and highlight colours by it. Smallest page, also good for the checker:
 
   ```sh
-  { echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="PATH/TO/plain-figures/assets/plain-figures.css"><style>:root{color-scheme:light dark;--figure-bg:light-dark(#fff,#181818)}body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px;background:var(--figure-bg);color:light-dark(#111,#ddd)}</style>'; cat figures/*.html; } > page.html
+  { echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="PATH/TO/clean-figures/assets/clean-figures.css"><style>:root{color-scheme:light dark;--figure-bg:light-dark(#fff,#181818)}body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px;background:var(--figure-bg);color:light-dark(#111,#ddd)}</style>'; cat figures/*.html; } > page.html
   ```
 - mdBook: list the CSS in `additional-css`, and write `{{#include figures/NAME.html}}` on its own line with an empty line before and after. Its dark themes work without further settings.
 - GitHub README: `![what it shows](figures/NAME.svg)`, with the caption as text below it, because the file does not contain it. An image cannot scroll on a phone: keep it below about 500 px wide if you can.
@@ -125,7 +125,7 @@ f.sums(110, 0, [("time left", "=", ("16.7 ms", "one frame"), "− (", ("9.0", "g
 ## Tables
 First ask if the target already gives tables a look:
 - **It does:** mdBook, GitHub, other documentation generators, or a page with its own table CSS. Write a normal table there (Markdown where you can), without `class="data"`. It then looks like the other tables of that book or site.
-- **It does not:** a plain HTML page, such as one that you write yourself. Browsers show a bare table without lines and with little space. Use `<div class="scroll"><table class="data">`, which `plain-figures.css` styles like the figures. Do not write table CSS in the page.
+- **It does not:** a plain HTML page, such as one that you write yourself. Browsers show a bare table without lines and with little space. Use `<div class="scroll"><table class="data">`, which `clean-figures.css` styles like the figures. Do not write table CSS in the page.
 
 ```html
 <div class="scroll"><table class="data">

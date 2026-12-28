@@ -1,4 +1,4 @@
-/* Plain datasheet-style figures. Inline SVG takes the text colour of the page through currentColor.
+/* Clean datasheet-style figures. Inline SVG takes the text colour of the page through currentColor.
    Set --figure-bg to the page background (default: the --bg of mdBook, or the standard background of the browser).
    Dark pages: set color-scheme on the page, as mdBook does. Without it, a dark page gets the colours for a light one. */
 /* --min: smallest readable width of the figure. A narrower column scrolls; circuits set their own --min. */

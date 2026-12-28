@@ -1,5 +1,5 @@
 """Who runs when: swimlanes on a real time axis."""
-from plainfig import waveform
+from cleanfig import waveform
 
 
 @waveform("interrupt-latency", "An interrupt wakes a task", "The device raises its interrupt at 10 µs. The handler runs from 12 to 16 µs and wakes the driver task. The scheduler needs until 20 µs to start it, and the driver task runs from 20 to 34 µs. "
