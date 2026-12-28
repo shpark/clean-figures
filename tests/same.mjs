@@ -2,10 +2,10 @@
 // Every figure is a list of calls, [method, arguments, options]. Both languages draw the same list.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { Fig, Wave, figure, n, render, rich, tip, waveform } from "../skills/plain-figures/scripts/plainfig.js";
+import { Fig, PLACES, Wave, figure, n, render, rich, tip, waveform } from "../skills/plain-figures/scripts/plainfig.js";
 
 const PYTHON = `
-import inspect, json, sys
+import contextlib, inspect, io, json, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, sys.argv[1])
 import plainfig as p
@@ -16,6 +16,20 @@ def draw(calls):
         for method, args, options in calls:
             getattr(t, method)(*[tuples(a) for a in args], **options)
     return run
+def refused(place):
+    try:
+        p.Fig().legend((0, 100, 0, 100), [("a", "wave")], place)
+    except ValueError as e:
+        return all(known in str(e) for known in p.PLACES)
+    return False
+def candidates():      # only in Python: one figure for each place, each with its own legend
+    message = io.StringIO()
+    with contextlib.redirect_stdout(message):
+        p.candidates("c", "Title", "Description.", lambda f, place: f.legend((0, 300, 0, 100), [("a", "wave"), ("b", "bar")], place), (*p.PLACES, "inside top-left"))
+        p.candidates("wide", "Title", "Description.", lambda f, place: (f.axes(0, 740, 100, 0), f.legend((0, 740, 0, 100), [("a", "wave")], place)), ("right",))
+    if "wide-right" not in message.getvalue():
+        return []
+    return [[f[0], f[1], p.render(f)[0]] for f in p.FIGURES]
 job = json.load(sys.stdin)
 methods = {c.__name__: [k for k, v in vars(c).items() if inspect.isroutine(v) and k[0] != "_"] for c in (p.Wave, p.Fig)}
 json.dump({
@@ -25,6 +39,8 @@ json.dump({
     "tip": [p.tip(*v) for v in job["tip"]],
     "n": [p.n(v) for v in job["n"]],
     "x": [p.Wave("x", "", "", tuples(s)).x(t) for s, t in job["x"]],
+    "refused": [refused(place) for place in job["places"]],
+    "candidates": candidates(),
 }, sys.stdout)
 `;
 
@@ -76,6 +92,15 @@ const figures = [
   fig("sums", ["sums", [90, 10, [["left", "= (", ["16.7", "one frame"], "+", ["9", "Wm", "key"], ") −", ["{t_0}", "x", "bar"], "= 3 =", ["+1.5 ms", "", "result"]], ["", "= 2"]]]], ["sums", [90.25, 200, [["a < b", ["1", "a longer name"]]]]]),
   fig("bare-axes", ["axes", [0, 200, 100, 0], { xl: "x", yl: "y" }]),
   fig("one-grid", ["axes", [0, 200, 100, 0], { xt: [[0, "0"], [100, "1"]], yt: [[50, "5"]], grid: "y" }], ["axes", [0, 200, 220, 120], { xt: [[100, "1"]], yt: [[150, "5"]], grid: "x", yl: "{I_D} (mA)" }]),
+  // legend: every place, with a line, a bar, a colour and a subscript; also with data points, and for two plots
+  ...["top", "top-left", "stacked", "right", "inside", "inside top-left", "inside top-right", "inside bottom-left", "inside bottom-right"].flatMap(place => [false, true].map(dots =>
+    fig(`legend-${place.replace(" ", "-")}${dots ? "-dots" : ""}`, ["axes", [60, 460.5, 230, 20.25]],
+      ["legend", [[60, 460.5, 20.25, 230], [["{V_DD} = 1.2 V", "wave"], ["Warm", "wave second blue"], ["gained", "bar"], ["a < b", "bar red"]]], { place, dots }]))),
+  fig("legend-default", ["legend", [[60, 680, 10, 230], [["one", "wave"], ["two", "wave third"]]]], ["legend", [[60, 680, 110, 230], [["one", "wave"]], "stacked", true]]),
+  ...["top", "right", "inside"].map(place => fig(`legend-korean-${place}`, ["legend", [[60, 400, 10, 230], [["온도 섭씨 이십오", "wave"], ["{V_입력} 電圧 ＡＢ", "wave second"], ["증가", "bar"]], place]])),
+  fig("korean-words", ["text", [0, 0, "인터럽트 {t_대기}", "start"]], ["text", [0, 40, "작은 글자", "end", "small"]], ["sums", [90, 60, [["합계", "=", ["9 ms", "그리기"]]]]]),
+  { ...fig("no-caption", ["dot", [0, 0]]), head: ["no-caption", "Title", "Description.", ""] },
+  { ...wave("no-caption-wave", [[0, 0], [7, 600]], {}, ["bit", ["A", 0, []]]), head: ["no-caption-wave", "Title", "Description.", ""] },
   fig("signals", ["time_axis", [100, 400, 30, [[100, "0"], [250, "{T_1}"]], "time (ns)"]], ["steps", [100, 80, [[150, 50], [250.25, 80]], 400]], ["steps", [100, 120, [], 400], { cls: "wave second" }]),
   fig("symbols", ["resistor", [50, 50]], ["resistor", [100, 50.5, true]], ["resistor", [140, 50], { upright: true }], ["ground", [100, 80]], ["buffer", [160, 50]], ["buffer", [220.5, 50.5], { invert: true }]),
 ];
@@ -97,6 +122,7 @@ for (let i = 0; i < 60; i++) {
 
 const job = {
   figures,
+  places: ["", "bottom", "Top", "top ", "top left", "insidetop-left", "inside ", "inside top", "inside middle", "right top-left"],
   rich: ["", "plain", "a < b & \"c\" 'd'", "{V_DD}", "{V_DD} and {V_SS}{I_D} end", "{no}", "{_x}", "{a_b_c}", "{open", "{}"],
   tip: [[0, 0, 1, 0], [10.25, 3.75, 0, -1], [5, 5, 3, 4], [0, 0, -5, 12], ...Array.from({ length: 200 }, (_, i) => numbers(4, i))],
   n: [0, -.04, .05, .15, .25, .35, .45, .75, -.05, -.25, -.75, 1.25, 1e-9, 99999.95, 2.675, 100, -7, ...numbers(3000)],
@@ -148,6 +174,18 @@ for (const [name, type, used] of [["Wave", Wave, figures.filter(f => f.wave)], [
   }
 }
 
+// An empty caption leaves out its element, and any other caption keeps it.
+for (const [language, results] of [["Python", python.figures], ["JavaScript", script.figures]]) {
+  figures.forEach((f, i) => {
+    if (results[i][0].includes("<figcaption>") !== (f.head[3] !== "")) fail(`${language}: wrong caption element in ${f.head[0]}`);
+  });
+}
+
+// candidates() draws one figure for each place that is not too wide, and the pictures differ.
+const chosen = python.candidates;
+if (chosen.map(c => c[0]).join() !== "c-top,c-top-left,c-stacked,c-right,c-inside,c-inside-top-left") fail(`candidates: wrong names ${chosen.map(c => c[0])}`);
+if (new Set(chosen.map(c => c[2].replace(/c-[a-z-]+|(Title|Legend): [a-z -]+/g, ""))).size !== chosen.length) fail("candidates: two places give the same picture");
+
 // Wrong use must be reported and not drawn.
 const refuse = (what, use) => {
   try {
@@ -159,6 +197,16 @@ const refuse = (what, use) => {
 };
 refuse("an unknown option", () => new Fig().text(0, 0, "x", { colour: "red" }));
 refuse("too many arguments", () => new Fig().dot(0, 0, 3, 4));
+job.places.forEach((place, i) => {
+  let message = "";
+  try {
+    new Fig().legend([0, 100, 0, 100], [["a", "wave"]], place);
+  } catch (e) {
+    message = e.message;
+  }
+  if (!PLACES.every(known => message.includes(known))) fail(`JavaScript: no error that lists the places for legend place "${place}"`);
+  if (!python.refused[i]) fail(`Python: no error that lists the places for legend place "${place}"`);
+});
 refuse("a time outside the scale", () => new Wave("w", "", "", [[0, 0], [10, 100]]).x(11));
 refuse("edges that are too close", () => new Wave("w", "", "", [[0, 0], [100, 100]]).bit("A", 0, [50, 51]));
 refuse("a scale that goes back", () => new Wave("w", "", "", [[0, 0], [10, 100], [5, 200]]));

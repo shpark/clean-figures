@@ -41,10 +41,15 @@ def rich(s):
     return out
 
 
+def full(s):
+    """Number of Korean, Chinese and Japanese characters in s. They are 13 px wide, other letters about 7.4 px."""
+    return len(re.findall(r"[\u1100-\u11ff\u2e80-\u9fff\ua960-\ua97f\uac00-\ud7ff\uf900-\ufaff\uff00-\uff60]", s))
+
+
 def width(s):
-    """Estimated width of a 14 px label. Capitals, m and w are wider than other letters."""
+    """Estimated width of a 14 px label. Capitals, m and w are wider than other letters, and Korean ones wider still."""
     s = re.sub(r"\{([^_}]+)_([^}]+)\}", r"\1\2", s)
-    return len(s) * 7.4 + 2 * len(re.findall("[A-Z]", s)) + 5 * len(re.findall("[mwMW]", s))
+    return len(s) * 7.4 + 2 * len(re.findall("[A-Z]", s)) + 5 * len(re.findall("[mwMW]", s)) + 5.6 * full(s)
 
 
 def tip(x, y, dx, dy):
@@ -230,6 +235,8 @@ class Wave:
 
 
 PAD, LINE = 8, 18      # margin around the drawing; distance between two lines of text
+PLACES = ("top", "top-left", "stacked", "right", "inside")      # of a legend
+CORNERS = ("top-left", "top-right", "bottom-left", "bottom-right")      # for "inside"
 
 
 def n(v):
@@ -307,7 +314,7 @@ class Fig:
 
     # text
     def text(self, x, y, s, anchor="middle", cls="", turn=False):
-        w = len(re.sub(r"\{([^_}]+)_([^}]+)\}", r"\1\2", s)) * (6.4 if "small" in cls else 7.4)
+        w = len(re.sub(r"\{([^_}]+)_([^}]+)\}", r"\1\2", s)) * (6.4 if "small" in cls else 7.4) + 5.6 * full(s)
         if turn:
             self._see((x - 11, y - w / 2), (x + 5, y + w / 2))
         else:
@@ -467,6 +474,50 @@ class Fig:
         """Label inside a plot: it hides the grid behind it."""
         self.text(x, y, s, anchor, "lab")
 
+    def legend(self, frame, items, place="top", dots=False):
+        """Which line is which. frame: (left, right, top, bottom) of the plot, or of all plots that share the legend; top includes their names.
+
+        items: (text, class), with the class of the curve. A class that starts with 'bar' gives a small box.
+        dots=True: the curves have data points. place: 'top' a centred row above the plot, 'top-left' a row from the left edge,
+        'stacked' a column above the left edge (it fits a phone), 'right' a column beside the plot,
+        'inside' a box in the lower right corner, or 'inside top-left' and so on. An inside legend hides what is behind it: draw it last.
+        Its frame is the one plot that holds it, without the name.
+        """
+        spot, _, corner = place.partition(" ")
+        if place not in PLACES and (spot != "inside" or corner not in CORNERS):
+            raise ValueError(f"legend place {place!r}: use one of {', '.join(PLACES)}, or 'inside' and a corner: {', '.join(CORNERS)}")
+        left, right, top, bottom = frame
+        parts, along = [], 0      # (start in a row, width of the sample, text, class)
+        for s, cls in items:
+            sample = 14 if cls.split()[0] == "bar" else 40
+            parts.append((along, sample, s, cls))
+            along += sample + 8 + width(s) + 32
+        x, y, down = left, top - 24, 24
+        if spot == "top":
+            x, down = (left + right - along + 32) / 2, 0
+        elif spot == "top-left":
+            down = 0
+        elif spot == "stacked":
+            y -= 24 * (len(items) - 1)
+        elif spot == "right":
+            x, y = right + 24, top + 12
+        else:
+            w, h = max(p[1] + 8 + width(p[2]) for p in parts) + 24, 24 * len(items) + 8
+            x = left + 12 if corner.endswith("left") else right - 12 - w
+            y = top + 12 if corner.startswith("top") else bottom - 12 - h
+            self.rect(x, y, w, h, "blank")
+            self.rect(x, y, w, h, "axis")
+            x, y = x + 12, y + 16
+        for i, (along, sample, s, cls) in enumerate(parts):
+            a, b = x + (0 if down else along), y + down * i
+            if sample == 14:
+                self.rect(a, b - 7, 14, 14, cls)
+            else:
+                self.line((a, b), (a + 40, b), cls=cls)
+                if dots:
+                    self.dot(a + 20, b, 4)
+            self.text(a + sample + 8, b + 5, s, "start")
+
     # waveforms that are not on an exact time scale
     def steps(self, x0, level, changes, x1, cls="wave"):
         """Level signal with sloped edges. changes: (x at the middle of the edge, new level)."""
@@ -530,6 +581,23 @@ def waveform(name, title, desc, caption, scale, **options):
     return add
 
 
+def candidates(name, title, desc, draw, places=PLACES):
+    """The same figure once for each place of its legend, as NAME-PLACE, so that the user can choose one. draw(f, place).
+
+    The caption names the place. A place that makes the figure too wide is left out, with a message.
+    Only for the moment of choosing: then keep one figure, with that place.
+    """
+    for place in places:
+        ident, f = f"{name}-{place.replace(' ', '-')}", Fig()
+        draw(f, place)
+        try:
+            f.svg("", ident)
+        except AssertionError as e:
+            print(f"left out: {e}, the limit is 780")
+            continue
+        figure(ident, f"{title}: {place}", desc, f"Legend: {place}")(lambda f, place=place: draw(f, place))
+
+
 def render(entry):
     """One figure as (html, svg): an HTML fragment for a page, and the bare svg element."""
     name, title, desc, caption, draw, wave = entry
@@ -543,7 +611,8 @@ def render(entry):
         draw(f)
         svg = f.svg(f'<title id="{name}-t">{escape(title)}</title>\n<desc id="{name}-d">{escape(desc)}</desc>', name)
         low = f.min
-    html = f'<figure class="diagram" style="--min:{low}px">\n{svg}\n<figcaption>{escape(caption)}</figcaption>\n</figure>\n'
+    below = f"<figcaption>{escape(caption)}</figcaption>\n" if caption else ""
+    html = f'<figure class="diagram" style="--min:{low}px">\n{svg}\n{below}</figure>\n'
     assert "\n\n" not in html, f"{name}: an empty line would end the HTML block in Markdown"
     return html, svg
 

@@ -23,7 +23,7 @@ Everything needed is in this folder:
 | Which modes exist, and what changes them? | State machine | `@figure`: `state`, `line`, `bend`, `rim` |
 | What are the parts, and what flows between them? | Block or layer diagram | `@figure`: `box`, `line` |
 | Where is it in memory? What do the bits mean? | Memory map, stack, register, packet | `@figure`: `memory`, `fields` |
-| How does one quantity depend on another? | Plot | `@figure`: `axes`, `line`, `smooth`, `lab` |
+| How does one quantity depend on another? | Plot | `@figure`: `axes`, `line`, `smooth`, `lab`, `legend` |
 | When do signals change? | Waveforms | `@waveform`: `bit`, `bus`, `guide`, `band`, `span` |
 | How are parts stacked or placed? | Section, or slanted view | `@figure`: `rect`, `leader`; `view`, `slab`, `spot`, `leader` |
 | Which number is what in this sum? | Calculation with labelled blocks | `@figure`: `sums` |
@@ -77,7 +77,7 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 ## Style rules
 - Units are pixels, at most 760 wide. Text is 14 px, about 7.4 px per letter: make boxes wide enough. `{V_DD}` gives a subscript in labels inside the picture only.
 - Lines are 1.6 px; axes, dimension lines and guides 1 px. One kind of arrowhead.
-- Black and grey first; see "Colour" below. The second curve is dashed (`cls="wave second"`), the third dotted (`cls="wave third"`). A label or the caption explains every grey area and every dashed line.
+- Black and grey first; see "Colour" below. The second curve is dashed (`cls="wave second"`), the third dotted (`cls="wave third"`). A label, the legend of a plot or the caption explains every grey area and every dashed line.
 - Bold only for names of blocks and states.
 - One direction of reading: left to right or top to bottom. Lines run straight or with right angles, and cross as little as possible. Curves are for state machines.
 - An arrow means one thing in one figure (a call, data, or control). If there are two, make one dashed and explain it.
@@ -90,6 +90,27 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - Stacked parts: a flat section shows layers and connections best, a slanted view shows how parts stand side by side or line up. In a slanted view draw outlines only, from the back to the front and from the bottom to the top. Grey marks one kind of part, never light or shadow. To show what is between layers, draw them apart and say so.
 - Plots use calculated points or measured data. Keep the formula or the data in the script. Axis titles look like "Clock frequency (GHz)".
 - Write numbers as 1,000 and 63.2%. Say "not to scale" when it is not, and "illustrative" when values are invented.
+
+## Legends of plots
+- If a label fits directly on each curve, that is the best choice. One curve needs no legend.
+- Any other plot with two or more kinds of line gets a `legend`, with the default `place="top"` unless there is a reason for another one. The caption then does not explain the lines. It stays when it says what to see, what a grey area means, or that values are illustrative or not to scale. Otherwise make it `""`.
+- Two plots side by side with the same lines share one legend: give the frame around both, with their names. For `"inside"`, give the frame of the one plot that holds the box, without its name.
+
+```python
+f.legend((60, 560, 20, 230), [("{t_RC} = 1 ms", "wave"), ("{t_RC} = 2 ms", "wave second"), ("gained in this ms", "bar")])      # frame: left, right, top, bottom
+```
+
+| `place` | Where | Good for | Weak point |
+|---|---|---|---|
+| `"top"` | centred row above the plot | most plots, also two that share it | cut on a phone |
+| `"top-left"` | row from the left edge | a figure with a left-aligned title | a long row is cut on a phone |
+| `"stacked"` | column above the left edge | phones, long names | takes 24 px of height for each item |
+| `"right"` | column beside the plot | many items, a narrow plot | needs about 75 px and the longest name beside the plot, off the screen on a phone |
+| `"inside"` | box in the lower right corner, `"inside top-left"` for another one | a plot with an empty corner | hides what is behind it: draw it last and look at the picture |
+
+- A wide figure scrolls sideways on a phone, and then only `"stacked"`, or a box in a left corner, is visible at once. Use `"stacked"` when phones matter.
+- In one document use one place where possible.
+- Do not ask the user for the place. Only when they want to choose it, draw the figure once for each place with `candidates("NAME", "Title", "Description.", draw)`, where `draw(f, place)` is the drawing function. The caption names the place, and a place that makes the figure too wide is left out with a message. Leave out yourself a place that cannot work, such as `"inside"` without an empty corner: `places=("top", "stacked")`. Ask for one, keep it with `@figure`, and delete the other figures and their files.
 
 ## Calculations
 - Labelled blocks are for sums whose numbers need names: budgets, delays, margins, sizes. If the units already say what each number is, or there is only one step, write a simple formula. For the same sum in several cases, use a table with one row for each case.
@@ -152,6 +173,6 @@ At which clock edge is D captured wrongly?
 Colours stay out: a solid frame is right, a dashed frame is wrong, and words say the same. For another language, add its line at the top of `quiz.js`; English and Korean are there.
 
 ## Words
-- The title names the figure. The description gives a blind reader all values. The caption tells everybody what to see.
+- The title names the figure. The description gives a blind reader all values. The caption tells everybody what to see; if there is nothing to add, `""` leaves it out.
 - Captions must be true in a dark theme too: write "grey", "shaded", "stronger" or "thick", not "black", "white", "dark", "darker" or "light".
 - Every figure name is unique on its page, and in an mdBook in the whole book, because the ids come from it. Use only letters, digits, - and _.

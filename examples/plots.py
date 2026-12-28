@@ -39,6 +39,25 @@ def _(f):
     f.lab(x(0.12), y(volts) - 9, "final value, 5 V", "start")
 
 
+@figure("charge-discharge", "Charge and discharge of a capacitor",
+        "Capacitor voltage from 0 to 5 ms, for time constants of 1 and 2 ms. Charging to 5 V, it is 3.16 and 1.97 V at 1 ms, 4.32 and 3.16 V at 2 ms, and 4.97 and 4.59 V at 5 ms. "
+        "Discharging from 5 V, it is 1.84 and 3.03 V at 1 ms, 0.68 and 1.84 V at 2 ms, and 0.03 and 0.41 V at 5 ms.",
+        "With twice the time constant, the capacitor needs twice the time to reach the same voltage. Calculated for a 5 V step.")
+def _(f):
+    curves = (1, "wave"), (2, "wave second")      # time constant in ms, class
+    charge, discharge = lambda t, tau: 5 * (1 - math.exp(-t / tau)), lambda t, tau: 5 * math.exp(-t / tau)
+    for left, name, volts in ((0, "Charge", charge), (340, "Discharge", discharge)):
+        x, y = scale(0, 5, left, left + 280), scale(0, 5, 200, 0)
+        f.axes(left, left + 280, 200, 0, [(x(t), str(t)) for t in range(6)], [(y(v), str(v)) for v in range(6)],
+               "Time (ms)", "" if left else "Voltage (V)", grid="y")
+        f.text(left + 140, -14, name, cls="name")
+        for tau, cls in curves:
+            f.line(*[(x(t), y(volts(t, tau))) for t in span(0, 5, 100)], cls=cls)
+            for t in range(6):
+                f.dot(x(t), y(volts(t, tau)), 4)
+    f.legend((0, 620, -26, 200), [(f"time constant {tau} ms", cls) for tau, cls in curves], dots=True)
+
+
 @figure("damping", "Step response for three damping ratios",
         "Step response of a second-order system with final value 1, against ω0 times t from 0 to 15. Damping ratio 0.2 rises to 1.53 at 3.2 and rings. Damping ratio 0.7 peaks at 1.05 at 4.4. Damping ratio 2 does not overshoot and reaches 0.98 at 15.",
         "Low damping is fast but rings. High damping does not overshoot but is slow. All three curves settle at 1.")
@@ -57,13 +76,7 @@ def _(f):
            "Normalized time {ω_0}t", "Output / final value")
     for z, cls in ((0.2, "wave"), (0.7, "wave second"), (2, "wave third")):
         f.line(*[(x(t), y(step(z, t))) for t in span(0, 15, 300)], cls=cls)
-    left, top = x(9), y(0.6)
-    f.rect(left, top, x(15) - left, y(0.1) - top, "blank")
-    f.rect(left, top, x(15) - left, y(0.1) - top, "axis")
-    for i, (s, cls) in enumerate((("damping ratio 0.2", "wave"), ("damping ratio 0.7", "wave second"), ("damping ratio 2", "wave third"))):
-        row = top + 20 + 24 * i
-        f.line((left + 16, row), (left + 72, row), cls=cls)
-        f.text(left + 84, row + 5, s, "start")
+    f.legend((0, 600, 0, 280), [("damping ratio 0.2", "wave"), ("damping ratio 0.7", "wave second"), ("damping ratio 2", "wave third")])
 
 
 # 1000 parts: mean 1000 Ω, standard deviation 25 Ω. The sum of 12 uniform numbers is close to a normal distribution.

@@ -20,6 +20,8 @@
 export const LEFT = 120, ROW = 34, GAP = 26, AMP = 24;      // label column, row height, gap, signal swing
 export const SLOPE = 4;                                     // half the width of a rising or falling edge
 export const PAD = 8, LINE = 18;                            // margin around the drawing; distance between two lines of text
+export const PLACES = ["top", "top-left", "stacked", "right", "inside"];              // of a legend
+export const CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"];      // for "inside"
 
 // ---------- Python behaviour ----------
 
@@ -98,10 +100,13 @@ export function rich(s) {
   return out;
 }
 
-/** Estimated width of a 14 px label. Capitals, m and w are wider than other letters. */
+/** Number of Korean, Chinese and Japanese characters in s. They are 13 px wide, other letters about 7.4 px. */
+const full = s => (s.match(/[\u1100-\u11ff\u2e80-\u9fff\ua960-\ua97f\uac00-\ud7ff\uf900-\ufaff\uff00-\uff60]/g) ?? []).length;
+
+/** Estimated width of a 14 px label. Capitals, m and w are wider than other letters, and Korean ones wider still. */
 export function width(s) {
   s = s.replace(/\{([^_}]+)_([^}]+)\}/g, "$1$2");
-  return [...s].length * 7.4 + 2 * (s.match(/[A-Z]/g) ?? []).length + 5 * (s.match(/[mwMW]/g) ?? []).length;
+  return [...s].length * 7.4 + 2 * (s.match(/[A-Z]/g) ?? []).length + 5 * (s.match(/[mwMW]/g) ?? []).length + 5.6 * full(s);
 }
 
 /** Filled arrowhead with its point at (x, y), looking in the direction (dx, dy). */
@@ -386,7 +391,7 @@ export class Fig {
   // text
   text(x, y, s, ...more) {
     const { anchor, cls, turn } = options(more, { anchor: "middle", cls: "", turn: false });
-    const w = [...s.replace(/\{([^_}]+)_([^}]+)\}/g, "$1$2")].length * (cls.includes("small") ? 6.4 : 7.4);
+    const w = [...s.replace(/\{([^_}]+)_([^}]+)\}/g, "$1$2")].length * (cls.includes("small") ? 6.4 : 7.4) + 5.6 * full(s);
     if (turn) {
       this._see([x - 11, y - w / 2], [x + 5, y + w / 2]);
     } else {
@@ -553,6 +558,48 @@ export class Fig {
     this.text(x, y, s, options(more, { anchor: "middle" }).anchor, "lab");
   }
 
+  /** Which line is which. frame: [left, right, top, bottom] of the plot, or of all plots that share the legend; top includes their names.
+      items: [text, class], with the class of the curve. A class that starts with 'bar' gives a small box.
+      dots: true if the curves have data points. place: 'top' a centred row above the plot, 'top-left' a row from the left edge,
+      'stacked' a column above the left edge (it fits a phone), 'right' a column beside the plot,
+      'inside' a box in the lower right corner, or 'inside top-left' and so on. An inside legend hides what is behind it: draw it last.
+      Its frame is the one plot that holds it, without the name. */
+  legend(frame, items, ...more) {
+    const { place, dots } = options(more, { place: "top", dots: false });
+    const inside = place.startsWith("inside"), corner = inside ? place.slice(7) : "";
+    check(PLACES.includes(place) || CORNERS.some(c => place === `inside ${c}`),
+      `legend place '${place}': use one of ${PLACES.join(", ")}, or 'inside' and a corner: ${CORNERS.join(", ")}`);
+    const [left, right, top, bottom] = frame, parts = [];      // [start in a row, width of the sample, text, class]
+    let along = 0;
+    for (const [s, cls] of items) {
+      const sample = cls.split(" ")[0] === "bar" ? 14 : 40;
+      parts.push([along, sample, s, cls]);
+      along += sample + 8 + width(s) + 32;
+    }
+    let x = left, y = top - 24, down = 24;
+    if (place === "top") [x, down] = [(left + right - along + 32) / 2, 0];
+    else if (place === "top-left") down = 0;
+    else if (place === "stacked") y -= 24 * (items.length - 1);
+    else if (place === "right") [x, y] = [right + 24, top + 12];
+    else {
+      const w = Math.max(...parts.map(p => p[1] + 8 + width(p[2]))) + 24, h = 24 * items.length + 8;
+      x = corner.endsWith("left") ? left + 12 : right - 12 - w;
+      y = corner.startsWith("top") ? top + 12 : bottom - 12 - h;
+      this.rect(x, y, w, h, "blank");
+      this.rect(x, y, w, h, "axis");
+      [x, y] = [x + 12, y + 16];
+    }
+    parts.forEach(([along, sample, s, cls], i) => {
+      const a = x + (down ? 0 : along), b = y + down * i;
+      if (sample === 14) this.rect(a, b - 7, 14, 14, cls);
+      else {
+        this.line([a, b], [a + 40, b], { cls });
+        if (dots) this.dot(a + 20, b, 4);
+      }
+      this.text(a + sample + 8, b + 5, s, "start");
+    });
+  }
+
   // waveforms that are not on an exact time scale
   /** Level signal with sloped edges. changes: [x at the middle of the edge, new level]. */
   steps(x0, level, changes, x1, ...more) {
@@ -626,7 +673,7 @@ export function render([name, title, desc, caption, draw, wave]) {
     svg = f.svg(`<title id="${name}-t">${escape(title)}</title>\n<desc id="${name}-d">${escape(desc)}</desc>`, name);
     low = f.min;
   }
-  const html = `<figure class="diagram" style="--min:${low}px">\n${svg}\n<figcaption>${escape(caption)}</figcaption>\n</figure>\n`;
+  const html = `<figure class="diagram" style="--min:${low}px">\n${svg}\n${caption ? `<figcaption>${escape(caption)}</figcaption>\n` : ""}</figure>\n`;
   check(!html.includes("\n\n"), `${name}: an empty line would end the HTML block in Markdown`);
   return [html, svg];
 }

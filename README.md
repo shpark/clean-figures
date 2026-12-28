@@ -46,7 +46,11 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 ![Frame time at 60 frames per second. 16.7 ms minus 9.0 ms for game logic and 6.2 ms for drawing leaves 1.5 ms. With shadows, drawing takes 8.9 ms and 1.2 ms are missing.](examples/figures/frame-budget.svg)
 
-**State machines, plots, waveforms and circuits:**
+**Plots:** calculated curves or measured data. `legend` says which line is which, once for both plots, and the script chooses its place: above, beside or inside the plot.
+
+![Two plots of the voltage of a capacitor, charge and discharge, over 5 ms. One legend above both: solid is a time constant of 1 ms, dashed is 2 ms.](examples/figures/charge-discharge.svg)
+
+**State machines, waveforms and circuits:**
 
 ![State machine. IDLE goes to SEND on start, SEND goes to WAIT on sent. A timeout leads back to SEND, and an ack leads back to IDLE.](examples/figures/sender-states.svg)
 
@@ -56,7 +60,7 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 **Quizzes:** the reader answers inside the figure or in the list below it, and sees at once why a choice is right or wrong. A second click takes it back.
 
-All values are illustrative. To see all 56 examples and try the quizzes, clone the repository and open `index.html`:
+All values are illustrative. To see all 57 examples and try the quizzes, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/plain-figures
