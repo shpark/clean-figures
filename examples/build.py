@@ -20,7 +20,7 @@ for module, heading in CHAPTERS:
     chapters.append(f'<a href="#{module}">{heading}</a>')
     source = importlib.import_module(module)
     around = getattr(source, "around", lambda name, html: html)   # quizzes.py puts a question around its figures
-    body.append(f'<h2 id="{module}">{heading}</h2>\n<p>Source: <a href="examples/{module}.py">examples/{module}.py</a></p>')
+    body.append(f'<h2 id="{module}">{heading}</h2>\n<p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/{module}.py">examples/{module}.py</a></p>')
     for entry in cleanfig.FIGURES[start:]:
         html = cleanfig.render(entry)[0]
         body.append(f"<h3>{escape(entry[1])}</h3>\n{around(entry[0], html)}")
