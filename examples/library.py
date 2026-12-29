@@ -28,5 +28,5 @@ def body():
         for d in c["designs"]:
             code, usual = html(c["key"], d["id"]), " (the usual choice)" if d["id"] == c["default"] else ""
             out.append(f'<h3 class="design" id="{c["key"]}-{d["id"]}"><b>{d["id"].upper()}</b> {escape(d["name"])}{usual}</h3>\n{code}'
-                       f'<details class="html"><summary>HTML</summary>\n<pre tabindex="0"><code>{escape(code)}</code></pre>\n</details>')
+                       f'<details class="html"><summary>HTML</summary>\n<pre tabindex="0"><code class="language-html">{escape(code)}</code></pre>\n</details>')
     return "\n".join(out)

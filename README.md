@@ -176,6 +176,20 @@ mdBook and GitHub have their own table style. Write a normal Markdown table ther
 
 [SKILL.md](skills/clean-figures/SKILL.md#tables) has the rules, and [examples/tables.py](examples/tables.py) builds the table shown above.
 
+## Code
+
+Give each listing its language. `finish.py`, or `highlight.py` alone, then marks the words when you build the page, so the reader needs no JavaScript:
+
+```html
+<pre tabindex="0"><code class="language-c">int n = 0;   // text</code></pre>
+```
+
+```sh
+python3 skills/clean-figures/scripts/highlight.py page.html
+```
+
+Code stays black and grey: keywords are bold, comments and strings are in italics. The Catppuccin themes add their colours. [SKILL.md](skills/clean-figures/SKILL.md#code) lists the languages, and [the examples page](https://shpark.github.io/clean-figures/#listings) shows six of them. mdBook and GitHub mark code themselves.
+
 ## Components
 
 `components.css` has parts for the pages around the figures: callouts, summaries, terms, code blocks, tabs, code changes, steps, changelogs, links to the previous and next page, key facts, comparisons and status labels. Each has four designs. They need no JavaScript, and work on a phone, on paper and in every colour theme.
@@ -191,7 +205,7 @@ mdBook and GitHub have their own table style. Write a normal Markdown table ther
 
 ## Colour themes
 
-`catppuccin.css` colours a page, with its figures, tables and quizzes, in one of the four [Catppuccin](https://catppuccin.com) flavours. Load it last, and choose the flavour on `<html>`:
+`catppuccin.css` colours a page, with its figures, tables, code and quizzes, in one of the four [Catppuccin](https://catppuccin.com) flavours. Load it last, and choose the flavour on `<html>`:
 
 ```html
 <!doctype html>
@@ -270,6 +284,12 @@ Check the components in every colour theme, on a phone and on paper. This needs 
 
 ```sh
 python3 tests/components.py
+```
+
+Check the marks in code. This needs no browser:
+
+```sh
+python3 tests/highlight.py
 ```
 
 Check the date and the contents list of standalone pages (`scripts/finish.py`). The second one needs Playwright:

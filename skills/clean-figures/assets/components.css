@@ -99,7 +99,7 @@
 /* ---- Code block ---- */
 .cf-code { margin: 1.5em 0; }
 .cf-code :is(figcaption, p, ol) { font-size: .9em; }
-figure.cf-code pre { margin: 0; overflow-x: auto; background: none; border-radius: 0; font-size: 14px; line-height: 22px; }
+figure.cf-code pre { margin: 0; padding: 0; overflow-x: auto; background: none; border-radius: 0; font-size: 14px; line-height: 22px; }
 figure.cf-code pre code { background: none; }
 .cf-code mark { background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; print-color-adjust: exact; }
 .cf-code b { font-weight: 600; }
@@ -134,6 +134,7 @@ figure.cf-code-b pre { margin-left: 34px; padding: 8px 0; line-height: 25px; }
 .cf-code-d figcaption > :last-child { margin-top: 6px; }
 .cf-code-d pre code { color: color-mix(in srgb, currentColor 84%, transparent); }
 .cf-code-d mark { background: none; font-weight: 600; color: var(--ink, CanvasText); }
+.cf-code-d code:has(mark) > [class^="hl-"] { color: inherit; font-weight: inherit; }   /* bold and colours only in the marked lines */
 .cf-code-d p { grid-column: 2; margin: 10px 0 0; }
 @media (max-width: 480px) { .cf-code-d { grid-template-columns: minmax(0, 1fr); gap: 8px; } .cf-code-d p { grid-column: 1; margin: 0; } }
 @media print { figure.cf-code pre { white-space: pre-wrap; } .cf-code-a pre code { width: auto; } }
@@ -141,7 +142,7 @@ figure.cf-code-b pre { margin-left: 34px; padding: 8px 0; line-height: 25px; }
 /* ---- Tabs ---- */
 /* One <div> for each tab: <label><input type="radio">name</label><div>content</div>. Any number of tabs; without CSS every name stands above its content. */
 .cf-tabs { margin: 1.5em 0; }
-div.cf-tabs pre { margin: 0; overflow-x: auto; background: none; border-radius: 0; font-size: 14px; line-height: 22px; }
+div.cf-tabs pre { margin: 0; padding: 0; overflow-x: auto; background: none; border-radius: 0; font-size: 14px; line-height: 22px; }
 div.cf-tabs pre code { background: none; }
 .cf-tabs p { margin: 10px 0 0; font-size: .9em; }
 @media screen {
@@ -193,7 +194,7 @@ div.cf-tabs pre code { background: none; }
 .cf-change figcaption { padding-bottom: 8px; }
 .cf-change p { margin: 10px 0 0; }
 figure.cf-change :is(pre, code) { background: none; font-size: 14px; }
-figure.cf-change pre { margin: 0; border-radius: 0; overflow-x: auto; line-height: 22px; }
+figure.cf-change pre { margin: 0; padding: 0; border-radius: 0; overflow-x: auto; line-height: 22px; }
 .cf-change pre code { display: block; width: max-content; min-width: 100%; }
 .cf-change pre code > * { display: block; padding: 0 10px 0 28px; position: relative; }
 .cf-change pre :is(del, ins)::before { position: absolute; left: 9px; font-weight: 600; }

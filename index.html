@@ -21,7 +21,7 @@ a { color: inherit; }
 <h1>Clean Figures: examples</h1>
 <p class="updated">Last updated: 2026-12-29 23:43 UTC+09:00</p>
 <p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
-<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#swimlanes">Swimlanes over time</a></li><li><a href="#software">Software</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#waveforms">Waveforms</a></li><li><a href="#processor">Processors, caches and address translation</a></li><li><a href="#headers">Headers</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#plots">Plots</a></li><li><a href="#calculations">Calculations with labelled numbers</a></li><li><a href="#tables">Tables</a></li><li><a href="#notes">Side notes</a></li><li><a href="#stacks">Stacked parts</a></li><li><a href="#blocks">Blocks, states and sketches</a></li><li><a href="#quizzes">Quizzes: answer inside the figure</a></li><li><a href="#design">How Clean Figures works</a></li></ol></nav>
+<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#swimlanes">Swimlanes over time</a></li><li><a href="#software">Software</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#waveforms">Waveforms</a></li><li><a href="#processor">Processors, caches and address translation</a></li><li><a href="#headers">Headers</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#plots">Plots</a></li><li><a href="#calculations">Calculations with labelled numbers</a></li><li><a href="#tables">Tables</a></li><li><a href="#listings">Code</a></li><li><a href="#notes">Side notes</a></li><li><a href="#stacks">Stacked parts</a></li><li><a href="#blocks">Blocks, states and sketches</a></li><li><a href="#quizzes">Quizzes: answer inside the figure</a></li><li><a href="#design">How Clean Figures works</a></li></ol></nav>
 <p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server). Notes, steps, code and other parts for pages are in <a href="library.html">the component library</a>.</p>
 <fieldset class="flavour" onchange="event.target.value ? document.documentElement.dataset.theme = event.target.value : delete document.documentElement.dataset.theme">
 <legend>Colours of this page</legend>
@@ -2852,6 +2852,88 @@ a { color: inherit; }
 <tr class="alt"><td class="text">1.5 mm²</td><td>0.46</td><td>0.92</td><td>1.83</td><td>2.75</td><td>3.67</td><td>4.59</td></tr>
 </tbody>
 </table></div>
+
+<h2 id="listings">Code</h2>
+<p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/listings.py">examples/listings.py</a></p>
+<h3>C: read the identity of a flash chip</h3>
+<pre tabindex="0"><code class="language-c"><span class="hl-keyword">#include</span> <span class="hl-string">&lt;stdint.h&gt;</span>
+<span class="hl-keyword">#define</span> <span class="hl-number">CMD_READ_ID</span>  <span class="hl-number">0x9Fu</span>
+
+<span class="hl-comment">/* Returns 0, or -EIO if no chip answers. */</span>
+<span class="hl-keyword">int</span> <span class="hl-function">nor_read_id</span>(<span class="hl-keyword">struct</span> spi *bus, <span class="hl-type">uint8_t</span> id[<span class="hl-number">3</span>])
+{
+    <span class="hl-keyword">const</span> <span class="hl-type">uint8_t</span> cmd = <span class="hl-number">CMD_READ_ID</span>;
+
+    <span class="hl-keyword">if</span> (<span class="hl-function">spi_transfer</span>(bus, &amp;cmd, <span class="hl-number">1</span>, id, <span class="hl-number">3</span>) &lt; <span class="hl-number">0</span>)
+        <span class="hl-keyword">return</span> -<span class="hl-number">EIO</span>;
+    <span class="hl-function">log_info</span>(<span class="hl-string">"chip %02x"</span>, id[<span class="hl-number">0</span>]);
+    <span class="hl-keyword">return</span> id[<span class="hl-number">0</span>] == <span class="hl-number">0xFF</span> ? -<span class="hl-number">EIO</span> : <span class="hl-number">0</span>;   <span class="hl-comment">// all ones: nothing is connected</span>
+}</code></pre>
+
+<h3>Rust: a counter that an interrupt also changes</h3>
+<pre tabindex="0"><code class="language-rust"><span class="hl-keyword">use</span> core::sync::atomic::{<span class="hl-type">AtomicU32</span>, <span class="hl-type">Ordering</span>};
+
+<span class="hl-keyword">static</span> <span class="hl-number">TICKS</span>: <span class="hl-type">AtomicU32</span> = <span class="hl-type">AtomicU32</span>::<span class="hl-function">new</span>(<span class="hl-number">0</span>);
+
+<span class="hl-comment">/// Called by the timer, 1000 times in a second.</span>
+<span class="hl-type">#[no_mangle]</span>
+<span class="hl-keyword">pub</span> <span class="hl-keyword">extern</span> <span class="hl-string">"C"</span> <span class="hl-keyword">fn</span> <span class="hl-function">timer_tick</span>() {
+    <span class="hl-number">TICKS</span>.<span class="hl-function">fetch_add</span>(<span class="hl-number">1</span>, <span class="hl-type">Ordering</span>::<span class="hl-type">Relaxed</span>);
+}
+
+<span class="hl-keyword">pub</span> <span class="hl-keyword">fn</span> <span class="hl-function">elapsed</span>(since: <span class="hl-type">u32</span>) -&gt; <span class="hl-type">u32</span> {
+    <span class="hl-number">TICKS</span>.<span class="hl-function">load</span>(<span class="hl-type">Ordering</span>::<span class="hl-type">Relaxed</span>).<span class="hl-function">wrapping_sub</span>(since)   <span class="hl-comment">// right after a wrap too</span>
+}</code></pre>
+
+<h3>Python: the voltage lost in a cable</h3>
+<pre tabindex="0"><code class="language-python"><span class="hl-number">COPPER</span> = <span class="hl-number">0.0172</span>   <span class="hl-comment"># resistivity, ohm mm2 / m</span>
+
+<span class="hl-keyword">def</span> <span class="hl-function">lost</span>(metres, area, amps):
+    <span class="hl-string">"""Voltage lost in a cable. The current flows there and back."""</span>
+    <span class="hl-keyword">if</span> area &lt;= <span class="hl-number">0</span>:
+        <span class="hl-keyword">raise</span> <span class="hl-type">ValueError</span>(<span class="hl-string">f"no such wire: {area} mm2"</span>)
+    <span class="hl-keyword">return</span> amps * <span class="hl-number">COPPER</span> * <span class="hl-number">2</span> * metres / area
+
+<span class="hl-keyword">for</span> amps <span class="hl-keyword">in</span> (<span class="hl-number">1</span>, <span class="hl-number">4</span>, <span class="hl-number">10</span>):
+    <span class="hl-function">print</span>(<span class="hl-string">f"{amps} A: {lost(20, 0.75, amps):.1f} V"</span>)</code></pre>
+
+<h3>Shell: flash a board</h3>
+<pre tabindex="0"><code class="language-sh"><span class="hl-comment">#!/bin/sh</span>
+<span class="hl-comment"># Build, flash, and read the first lines of the log.</span>
+<span class="hl-keyword">set</span> -eu
+PORT=<span class="hl-type">${1:-/dev/ttyUSB0}</span>
+
+<span class="hl-keyword">if</span> [ ! -e <span class="hl-string">"$PORT"</span> ]; <span class="hl-keyword">then</span>
+    <span class="hl-function">echo</span> <span class="hl-string">"no board on $PORT"</span> &gt;&amp;2
+    <span class="hl-keyword">exit</span> 1
+<span class="hl-keyword">fi</span>
+<span class="hl-function">make</span> -j8 firmware.bin
+<span class="hl-function">esptool</span> --port <span class="hl-string">"$PORT"</span> write_flash 0x10000 firmware.bin
+<span class="hl-function">timeout</span> 5 cat <span class="hl-string">"$PORT"</span> | <span class="hl-function">head</span> -n 20</code></pre>
+
+<h3>SystemVerilog: two flip-flops against an undecided value</h3>
+<pre tabindex="0"><code class="language-systemverilog"><span class="hl-keyword">module</span> <span class="hl-type">synchronizer</span> (
+    <span class="hl-keyword">input</span>  <span class="hl-type">logic</span> clk, rst_n,
+    <span class="hl-keyword">input</span>  <span class="hl-type">logic</span> d,          <span class="hl-comment">// from another clock domain</span>
+    <span class="hl-keyword">output</span> <span class="hl-type">logic</span> q
+);
+    <span class="hl-type">logic</span> first;             <span class="hl-comment">// may be undecided for a moment</span>
+
+    <span class="hl-keyword">always_ff</span> @(<span class="hl-keyword">posedge</span> clk <span class="hl-keyword">or</span> <span class="hl-keyword">negedge</span> rst_n)
+        <span class="hl-keyword">if</span> (!rst_n) {q, first} &lt;= <span class="hl-number">2'b00</span>;
+        <span class="hl-keyword">else</span>        {q, first} &lt;= {first, d};
+<span class="hl-keyword">endmodule</span></code></pre>
+
+<h3>Device tree: a flash chip on a bus</h3>
+<pre tabindex="0"><code class="language-dts"><span class="hl-type">&amp;spi0</span> {
+    <span class="hl-function">status</span> = <span class="hl-string">"okay"</span>;
+
+    flash@0 {
+        <span class="hl-function">compatible</span> = <span class="hl-string">"jedec,spi-nor"</span>;
+        <span class="hl-function">reg</span> = &lt;<span class="hl-number">0</span>&gt;;                        <span class="hl-comment">/* chip select 0 */</span>
+        <span class="hl-function">spi-max-frequency</span> = &lt;<span class="hl-number">50000000</span>&gt;;
+    };
+};</code></pre>
 
 <h2 id="notes">Side notes</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/notes.py">examples/notes.py</a></p>

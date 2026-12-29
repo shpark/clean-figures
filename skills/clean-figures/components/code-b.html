@@ -1,6 +1,6 @@
 <figure class="cf-code cf-code-b">
 <figcaption><b>drivers/nor.c</b></figcaption>
-<pre tabindex="0"><code>int nor_wait(uint32_t limit_ms) {
+<pre tabindex="0"><code class="language-c">int nor_wait(uint32_t limit_ms) {
     uint32_t t0 = ticks_ms();
     while (nor_status() &amp; <mark>SR_WIP</mark>) {
         if (<mark>ticks_ms() - t0</mark> &gt; limit_ms)

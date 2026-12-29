@@ -11,11 +11,12 @@ Everything needed is in this folder:
 - `scripts/cleanfig.py`: the drawing library (Python standard library only). Read the comments of its methods before drawing.
 - `scripts/symbols.py`: circuit symbols for `Fig`: capacitor, inductor, diode, switch, source, supply, transistors, gates, flip-flop. The connection points are listed at its top. End every wire exactly there.
 - `scripts/cleanfig.js`: the same library for a figure that changes in the browser. Python keyword arguments go into an object at the end: `f.text(150, 50, "start", {cls: "small"})`. The page must come from a web server. Under node, `render(waveform(...))` returns `[html, svg]`. Use the Python one for all other figures.
-- `assets/clean-figures.css`: the style of the figures, of tables (see "Tables" below) and of `<details>` (see "Text to open"). Load it once per page.
+- `assets/clean-figures.css`: the style of the figures, of tables (see "Tables" below), of code (see "Code" below) and of `<details>` (see "Text to open"). Load it once per page.
 - `assets/components.css` and `components/`: notes, summaries, code, tabs, steps and other parts of a page, see "Components" below.
 - `assets/catppuccin.css`: the four Catppuccin colour themes. Latte is the default for standalone HTML pages, see "Colour themes" below.
 - `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
-- `scripts/finish.py`: adds "Last updated" and a contents list to a standalone page, see "Contents and date" below. It puts `scripts/beside.js` into a page with wide blocks.
+- `scripts/highlight.py`: marks keywords, comments, strings and so on in code, see "Code" below. `finish.py` calls it.
+- `scripts/finish.py`: adds "Last updated" and a contents list to a standalone page, see "Contents and date" below, and marks its code. It puts `scripts/beside.js` into a page with wide blocks.
 - `scripts/check_figures.py`: finds label problems, and quizzes that were not built, in a browser.
 
 ## Choose the kind of figure
@@ -166,6 +167,20 @@ First ask if the target already gives tables a look:
 - A wide table scrolls sideways on a phone, and the row names then leave the screen. On paper, columns that do not fit are lost. Keep tables narrow.
 - `check_figures.py` looks at figures, not at tables, and stops at a page without figures. Look at a table yourself: light, dark and on a phone.
 
+## Code
+Write the language on every listing, and nothing else. Do not mark words by hand, and load no highlighter from the web.
+
+```html
+<pre tabindex="0"><code class="language-c">int n = 0;   // text</code></pre>
+```
+
+- `python3 scripts/finish.py page.html` marks the words. For a page that `finish.py` is not for, run `python3 scripts/highlight.py page.html`, or call `highlight(page)` in the script that builds it. After a change of the code, run it again.
+- Without a theme, code stays black and grey: keywords bold, comments and strings in italics, comments a little grey. A Catppuccin theme adds its colours. Paper is always black and grey.
+- Languages: `c`, `cpp`, `rust`, `go`, `python`, `js`, `ts`, `sh`, `asm`, `verilog`, `systemverilog`, `dts`, `ini` (also systemd), `toml`, `yaml`, `json`, `html`, `xml`, `css`. For another one, add its rules to `scripts/highlight.py` and a case to the test, or leave the code plain. Program output and logs get `language-text`.
+- `<mark>`, `<ins>`, `<del>` and `<span>` inside the code stay as they are, so this works in all components with code. In `code-d`, only the marked lines get bold words and colours.
+- It knows words, not grammar. Look at the listing: a rare word may get the wrong kind.
+- mdBook and GitHub mark code themselves. Write a normal Markdown code block there.
+
 ## Components
 Parts of a page around the figures. Each has four designs, a to d, in ink and grey and without a script. `components/KEY-DESIGN.html` has the HTML of each, for example `components/steps-a.html`: copy it and put your text in. Load `assets/components.css` after `clean-figures.css`. All of them can be seen at https://shpark.github.io/clean-figures/library.html
 
@@ -189,7 +204,7 @@ Parts of a page around the figures. Each has four designs, a to d, in ink and gr
 - Callouts: `is-warning` and `is-danger` stand beside the class of the design. Danger is for harm that cannot be undone. Keep the word (Note, Warning, Danger) in the text.
 - Every group of tabs needs its own `name` for its radio buttons. Every `id` occurs once on a page: change those of `term-a`, `term-c` and `summary-b`. Paper shows all tabs and all meanings.
 - `code-b`: at most one `<mark>` in a line, and one list item for each. `steps-c`: up to five steps. `compare-a`: exactly two ways.
-- Give a `<pre>` `tabindex="0"`, so that the keyboard can scroll it.
+- Give a `<pre>` `tabindex="0"`, so that the keyboard can scroll it, and its `<code>` the language, see "Code" above.
 - mdBook and GitHub have their own notes, code blocks and page links. Use theirs there.
 
 ## Text to open
@@ -202,7 +217,7 @@ Put what only some readers need (how to repeat a test, a list of serial numbers,
 ```
 
 ## Contents and date
-A standalone HTML page says when it was last changed, and a long one has a contents list. `python3 scripts/finish.py page.html` adds what is missing. A script that builds the page can call `finish(page)` before it writes the file. Do not write either by hand, and no CSS for them in the page. In mdBook and on GitHub use neither: they have their own.
+A standalone HTML page says when it was last changed, and a long one has a contents list. `python3 scripts/finish.py page.html` adds what is missing. It also marks the words of code, see "Code" above. A script that builds the page can call `finish(page)` before it writes the file. Do not write either by hand, and no CSS for them in the page. In mdBook and on GitHub use neither: they have their own.
 
 - The date stands right below the title. If the title already has a line below it, draw no second one above the date. A paragraph `<p class="meta">` below the title (author, version, link to the source) gets the date at its end.
 - The list appears with four or more `h2`, and names only those. A shorter page needs none. Shorten a heading that needs more than two lines in the list, on the page too.
@@ -234,7 +249,7 @@ When colour is justified:
 
 - Use another flavour, or no theme, only when the user asks. "Dark" without a name means `catppuccin-mocha`.
 - mdBook, GitHub and pages with their own look keep their own colours. `NAME.svg` files and paper stay black on white.
-- A theme only changes what ink, paper and the three highlights look like. The rules under "Colour" stay: a figure is still drawn in ink and grey first, with `blue`, `orange` and `red` as rare exceptions. Do not use other Catppuccin colours in figures.
+- A theme only changes what ink, paper and the three highlights look like. The rules under "Colour" stay: a figure is still drawn in ink and grey first, with `blue`, `orange` and `red` as rare exceptions. Do not use other Catppuccin colours in figures. Only code has more: mauve, green, peach, yellow and blue.
 - The flavour is fixed, so the light and dark pictures of the checker look the same.
 
 This makes one file that needs nothing beside it. It is also the page for the checker:

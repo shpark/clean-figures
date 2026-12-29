@@ -15,7 +15,7 @@ import library
 from finish import finish
 
 CHAPTERS = [("swimlanes", "Swimlanes over time"), ("software", "Software"), ("firmware", "Firmware"),
-            ("waveforms", "Waveforms"), ("processor", "Processors, caches and address translation"), ("headers", "Headers"), ("circuits", "Circuits"), ("plots", "Plots"), ("calculations", "Calculations with labelled numbers"), ("tables", "Tables"), ("notes", "Side notes"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches"), ("quizzes", "Quizzes: answer inside the figure"), ("design", "How Clean Figures works")]
+            ("waveforms", "Waveforms"), ("processor", "Processors, caches and address translation"), ("headers", "Headers"), ("circuits", "Circuits"), ("plots", "Plots"), ("calculations", "Calculations with labelled numbers"), ("tables", "Tables"), ("listings", "Code"), ("notes", "Side notes"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches"), ("quizzes", "Quizzes: answer inside the figure"), ("design", "How Clean Figures works")]
 body = []
 for module, heading in CHAPTERS:
     if not (HERE / f"{module}.py").exists():
@@ -29,7 +29,7 @@ for module, heading in CHAPTERS:
         body.append(f"<h3>{escape(entry[1])}</h3>\n{around(entry[0], html)}")
     for name, title, _, html, _ in getattr(source, "TABLES", []):
         body.append(f"<h3>{escape(title)}</h3>\n{html}")
-    for title, html in getattr(source, "NOTES", []):
+    for title, html in getattr(source, "NOTES", []) + getattr(source, "LISTINGS", []):
         body.append(f"<h3>{escape(title)}</h3>\n{html}")
 cleanfig.main(HERE / "figures")
 importlib.import_module("tables").write(HERE / "figures")

@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
-"""Add "Last updated" and a contents list to a standalone HTML page, where it does not have them yet.
+"""Add "Last updated" and a contents list to a standalone HTML page, where it does not have them yet, and mark the words of its code.
 
     python3 finish.py PAGE.html ...      # changes the files
     page = finish(page)                  # in a script that builds a page, just before it writes the file
 
-The date goes below the h1. The list goes after the first paragraph, if there are four or more h2. Nothing else changes.
+The date goes below the h1. The list goes after the first paragraph, if there are four or more h2. In <code class="language-c">, highlight.py marks the words. Nothing else changes.
 A page that a script builds gets a new date each time. In a page that you edit by hand, change the date yourself."""
 import datetime
 import re
 import sys
 from pathlib import Path
 
+from highlight import blank, highlight
+
 CONTENTS = {"en": "Contents", "ko": "목차"}      # by <html lang>; add a language here
 PARAGRAPH = r"\s*<p\b[^>]*>.*?</p>"
 ID = r'(?<![\w-])id="?([^"\s>]+)'      # not data-id
-
-
-def blank(page):
-    """The page with scripts, styles, figures and comments as blanks of the same length, so that positions stay right."""
-    return re.sub(r"<(script|style|svg)\b.*?</\1>|<!--.*?-->", lambda m: " " * len(m[0]), page, flags=re.S)
 
 
 def finish(page, updated=None):
@@ -31,7 +28,7 @@ def finish(page, updated=None):
         date = f"Last updated: {updated or datetime.datetime.now().astimezone():%Y-%m-%d %H:%M %Z}"
         about = re.compile(r'\s*<p class="meta">.*?(?=</p>)', re.S).match(seen, at)      # author, version, link to the source
         page = page[:about.end()] + f" · {date}" + page[about.end():] if about else page[:at] + f'\n<p class="updated">{date}</p>' + page[at:]
-    return page if re.search(r'<nav class="toc\b', seen) else contents(page)
+    return highlight(page if re.search(r'<nav class="toc\b', seen) else contents(page))
 
 
 def has_wide_block(page):

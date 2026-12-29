@@ -1,6 +1,6 @@
 <figure class="cf-code cf-code-d">
 <figcaption><b>Listing 3</b> <span>Wait until the flash chip is ready</span> <span>drivers/nor.c</span></figcaption>
-<pre tabindex="0"><code>int nor_wait(uint32_t limit_ms) {
+<pre tabindex="0"><code class="language-c">int nor_wait(uint32_t limit_ms) {
     uint32_t t0 = ticks_ms();
     while (nor_status() &amp; SR_WIP) {
 <mark>        if (ticks_ms() - t0 &gt; limit_ms)

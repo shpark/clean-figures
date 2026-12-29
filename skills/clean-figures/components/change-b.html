@@ -1,14 +1,14 @@
 <figure class="cf-change cf-change-b">
 <figcaption><b>sensord.service</b></figcaption>
 <div><p><b>Before</b></p>
-<pre tabindex="0"><code><span>[Service]
+<pre tabindex="0"><code class="language-ini"><span>[Service]
 </span><del>Type=forking
 </del><del>PIDFile=/run/sensord.pid
 </del><span>ExecStart=/usr/bin/sensord
 </span><i></i><span>Restart=on-failure
 </span></code></pre></div>
 <div><p><b>After</b></p>
-<pre tabindex="0"><code><span>[Service]
+<pre tabindex="0"><code class="language-ini"><span>[Service]
 </span><ins>Type=notify
 </ins><i></i><span>ExecStart=/usr/bin/sensord
 </span><ins>WatchdogSec=10
