@@ -1,0 +1,20 @@
+/* Catppuccin colours (https://catppuccin.com, palette 1.8.0, MIT) for a page and its figures, tables and quizzes.
+   Load it after clean-figures.css and quiz.css, and choose a flavour: <html data-theme="catppuccin-latte">.
+   Latte is light; frappe, macchiato and mocha are dark, from the least to the most. The flavour is fixed: it does not follow the system of the reader.
+   Only colours stand here. orange is the peach of Catppuccin. SVG files stay black on white. */
+[data-theme="catppuccin-latte"] { color-scheme: light; --figure-bg: #eff1f5; --ink: #4c4f69; --panel: #e6e9ef; --edge: #bcc0cc;
+  --figure-blue: #1e66f5; --figure-orange: #fe640b; --figure-red: #d20f39; }
+[data-theme="catppuccin-frappe"] { color-scheme: dark; --figure-bg: #303446; --ink: #c6d0f5; --panel: #292c3c; --edge: #51576d;
+  --figure-blue: #8caaee; --figure-orange: #ef9f76; --figure-red: #e78284; }
+[data-theme="catppuccin-macchiato"] { color-scheme: dark; --figure-bg: #24273a; --ink: #cad3f5; --panel: #1e2030; --edge: #494d64;
+  --figure-blue: #8aadf4; --figure-orange: #f5a97f; --figure-red: #ed8796; }
+[data-theme="catppuccin-mocha"] { color-scheme: dark; --figure-bg: #1e1e2e; --ink: #cdd6f4; --panel: #181825; --edge: #45475a;
+  --figure-blue: #89b4fa; --figure-orange: #fab387; --figure-red: #f38ba8; }
+[data-theme^="catppuccin-"] { --links: var(--figure-blue); background: var(--figure-bg); color: var(--ink); }
+[data-theme^="catppuccin-"] a { color: var(--links); }
+[data-theme^="catppuccin-"] :is(pre, code) { background: var(--panel); border-radius: 4px; }
+[data-theme^="catppuccin-"] :is(hr, blockquote) { border-color: var(--edge); }
+/* Paper is black on white in every flavour; "initial" gives the highlights their usual light colours back. */
+@media print {
+  [data-theme^="catppuccin-"] { color-scheme: light; --figure-bg: #fff; --ink: #000; --panel: #fff; --edge: #999; --figure-blue: initial; --figure-orange: initial; --figure-red: initial; --links: currentColor; }
+}

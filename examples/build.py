@@ -37,14 +37,22 @@ importlib.import_module("tables").write(HERE / "figures")
 <link rel="stylesheet" href="skills/clean-figures/assets/quiz.css">
 <style>
 :root {{ color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }}
-@media print {{ :root {{ color-scheme: light; }} h2, h3, h2 + p {{ break-after: avoid; }} }}
+@media print {{ :root {{ color-scheme: light; }} h2, h3, h2 + p {{ break-after: avoid; }} .flavour {{ display: none; }} }}
 body {{ max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: var(--figure-bg); color: var(--ink); font: 16px/1.5 "Open Sans", system-ui, sans-serif; }}
 a {{ color: inherit; }}
 </style>
+<link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
 <h1>Clean Figures: examples</h1>
 <p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
 <p>{" · ".join(chapters)}</p>
 <p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server).</p>
+<p class="flavour"><label>Colours of this page: <select autocomplete="off" onchange="this.value ? document.documentElement.dataset.theme = this.value : delete document.documentElement.dataset.theme">
+<option value="">black and white, light or dark like your system</option>
+<option value="catppuccin-latte">Catppuccin Latte</option>
+<option value="catppuccin-frappe">Catppuccin Frappé</option>
+<option value="catppuccin-macchiato">Catppuccin Macchiato</option>
+<option value="catppuccin-mocha">Catppuccin Mocha</option>
+</select></label></p>
 {chr(10).join(body)}
 <script src="skills/clean-figures/scripts/quiz.js"></script>
 </html>

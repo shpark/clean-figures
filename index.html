@@ -7,14 +7,22 @@
 <link rel="stylesheet" href="skills/clean-figures/assets/quiz.css">
 <style>
 :root { color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }
-@media print { :root { color-scheme: light; } h2, h3, h2 + p { break-after: avoid; } }
+@media print { :root { color-scheme: light; } h2, h3, h2 + p { break-after: avoid; } .flavour { display: none; } }
 body { max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: var(--figure-bg); color: var(--ink); font: 16px/1.5 "Open Sans", system-ui, sans-serif; }
 a { color: inherit; }
 </style>
+<link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
 <h1>Clean Figures: examples</h1>
 <p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
 <p><a href="#swimlanes">Swimlanes over time</a> · <a href="#software">Software</a> · <a href="#firmware">Firmware</a> · <a href="#waveforms">Waveforms</a> · <a href="#processor">Processors, caches and address translation</a> · <a href="#headers">Headers</a> · <a href="#circuits">Circuits</a> · <a href="#plots">Plots</a> · <a href="#calculations">Calculations with labelled numbers</a> · <a href="#tables">Tables</a> · <a href="#stacks">Stacked parts</a> · <a href="#blocks">Blocks, states and sketches</a> · <a href="#quizzes">Quizzes: answer inside the figure</a> · <a href="#design">How Clean Figures works</a></p>
 <p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server).</p>
+<p class="flavour"><label>Colours of this page: <select autocomplete="off" onchange="this.value ? document.documentElement.dataset.theme = this.value : delete document.documentElement.dataset.theme">
+<option value="">black and white, light or dark like your system</option>
+<option value="catppuccin-latte">Catppuccin Latte</option>
+<option value="catppuccin-frappe">Catppuccin Frappé</option>
+<option value="catppuccin-macchiato">Catppuccin Macchiato</option>
+<option value="catppuccin-mocha">Catppuccin Mocha</option>
+</select></label></p>
 <h2 id="swimlanes">Swimlanes over time</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/swimlanes.py">examples/swimlanes.py</a></p>
 <h3>An interrupt wakes a task</h3>

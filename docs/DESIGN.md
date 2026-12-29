@@ -76,10 +76,15 @@ A few colours need a second value on a dark page: the blue, orange and red highl
 | follows the system of the reader | `:root { color-scheme: light dark; }` |
 | has its own switch | `color-scheme: dark` or `light`, set by the switch |
 | is an mdBook | nothing, its themes do it |
+| uses `catppuccin.css` | nothing, each flavour does it |
 
 `color-scheme` is used instead of `@media (prefers-color-scheme)` because the media query knows only the system of the reader, not a switch in the page. If a dark page does not set it, the lines and letters are still right, because they take the text colour of the page. Only the greys and highlights are then the ones for a light page.
 
 SVG files contain only the light values, and paper gets them too.
+
+### Colour themes
+
+A theme is a second CSS file that sets variables and never touches a class of the figures: `--figure-bg`, the text colour, `color-scheme`, and `--figure-blue`, `--figure-orange` and `--figure-red`. The greys follow by themselves, because they are the text colour made partly transparent. `catppuccin.css` does this for four flavours. It is a separate file, so pages without a theme, mdBooks and SVG files do not change.
 
 ## Keeping both languages the same
 

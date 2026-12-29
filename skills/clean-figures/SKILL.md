@@ -12,6 +12,7 @@ Everything needed is in this folder:
 - `scripts/symbols.py`: circuit symbols for `Fig`: capacitor, inductor, diode, switch, source, supply, transistors, gates, flip-flop. The connection points are listed at its top. End every wire exactly there.
 - `scripts/cleanfig.js`: the same library for a figure that changes in the browser. Python keyword arguments go into an object at the end: `f.text(150, 50, "start", {cls: "small"})`. The page must come from a web server. Under node, `render(waveform(...))` returns `[html, svg]`. Use the Python one for all other figures.
 - `assets/clean-figures.css`: the style of the figures, and of tables (see "Tables" below). Load it once per page.
+- `assets/catppuccin.css`: the four Catppuccin colour themes. Latte is the default for standalone HTML pages, see "Colour themes" below.
 - `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
 - `scripts/check_figures.py`: finds label problems, and quizzes that were not built, in a browser.
 
@@ -66,11 +67,8 @@ main("figures")
 ```
 
 This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/NAME.svg` (a file for an image link, black on white).
-- Any HTML page: load the CSS, paste the fragment, and set `--figure-bg` to the page background. A page that can be dark must set `color-scheme`, also when it has its own dark switch: the figures choose their dark greys and highlight colours by it. Smallest page, also good for the checker:
-
-  ```sh
-  { echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="PATH/TO/clean-figures/assets/clean-figures.css"><style>:root{color-scheme:light dark;--figure-bg:light-dark(#fff,#181818)}body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px;background:var(--figure-bg);color:light-dark(#111,#ddd)}</style>'; cat figures/*.html; } > page.html
-  ```
+- Standalone HTML page, one that you write yourself: use Catppuccin Latte, unless the user asks for another look. See "Colour themes" below for the page to start from.
+- HTML page that already has a look: load the CSS, paste the fragment, and set `--figure-bg` to the page background. Do not add a theme. A page that can be dark must set `color-scheme`, also when it has its own dark switch: the figures choose their dark greys and highlight colours by it.
 - mdBook: list the CSS in `additional-css`, and write `{{#include figures/NAME.html}}` on its own line with an empty line before and after. Its dark themes work without further settings.
 - GitHub README: `![what it shows](figures/NAME.svg)`, with the caption as text below it, because the file does not contain it. An image cannot scroll on a phone: keep it below about 500 px wide if you can.
 
@@ -159,6 +157,33 @@ When colour is justified:
 - Add `blue`, `orange` or `red` to the class of an area, a curve or a point: `cls="bar red"`, `cls="wave second blue"`, or `"wait red"` as the kind of a lane part. Red is for a problem. Use no other colours. All other lines, all arrows and all text stay black.
 - One colour has one meaning in the whole document.
 - Colour never carries the meaning alone. A label, a dash or the caption says the same, so the figure still works in black-and-white print and for colour-blind readers.
+
+## Colour themes
+`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. Choose the flavour with `data-theme` on `<html>`:
+
+| `data-theme` | Look |
+|---|---|
+| `catppuccin-latte` | light, **the default for every standalone HTML page** |
+| `catppuccin-frappe` | dark, the softest |
+| `catppuccin-macchiato` | dark, in between |
+| `catppuccin-mocha` | dark, the deepest |
+
+- Use another flavour, or no theme, only when the user asks. "Dark" without a name means `catppuccin-mocha`.
+- mdBook, GitHub and pages with their own look keep their own colours. `NAME.svg` files and paper stay black on white.
+- A theme only changes what ink, paper and the three highlights look like. The rules under "Colour" stay: a figure is still drawn in ink and grey first, with `blue`, `orange` and `red` as rare exceptions. Do not use other Catppuccin colours in figures.
+- The flavour is fixed, so the light and dark pictures of the checker look the same.
+
+This makes one file that needs nothing beside it. It is also the page for the checker:
+
+```sh
+A=PATH/TO/clean-figures/assets
+{ echo '<!doctype html><html lang="en" data-theme="catppuccin-latte"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TITLE</title><style>'
+  cat $A/clean-figures.css $A/catppuccin.css
+  echo 'body{font:16px/1.5 "Open Sans",system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px}</style>'
+  cat figures/*.html; } > page.html
+```
+
+With quizzes, add `$A/quiz.css` before `$A/catppuccin.css`, and at the end of the page the text of `scripts/quiz.js` inside `<script>`.
 
 ## Quizzes
 For exercises in a book or a manual. The reader chooses, sees at once if it is right and why, and takes the choice back with a second click. The right answer opens all explanations. The best ones let the reader choose *in the figure*: a clock edge, a block, a field in memory.

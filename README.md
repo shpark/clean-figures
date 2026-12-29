@@ -176,6 +176,21 @@ mdBook and GitHub have their own table style. Write a normal Markdown table ther
 
 [SKILL.md](skills/clean-figures/SKILL.md#tables) has the rules, and [examples/tables.py](examples/tables.py) builds the table shown above.
 
+## Colour themes
+
+`catppuccin.css` colours a page, with its figures, tables and quizzes, in one of the four [Catppuccin](https://catppuccin.com) flavours. Load it last, and choose the flavour on `<html>`:
+
+```html
+<!doctype html>
+<html data-theme="catppuccin-latte">
+<link rel="stylesheet" href="skills/clean-figures/assets/clean-figures.css">
+<link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
+```
+
+`catppuccin-latte` is light. `catppuccin-frappe`, `catppuccin-macchiato` and `catppuccin-mocha` are dark. Without `data-theme` nothing changes. SVG files and paper stay black on white. The [examples page](https://shpark.github.io/clean-figures/) shows them all: choose one at its top.
+
+An agent that uses the skill gives Latte to every standalone HTML page, unless you ask for another look. [SKILL.md](skills/clean-figures/SKILL.md#colour-themes) has a command that puts everything into one file.
+
 ## Install the skill
 
 The folder `skills/clean-figures` is complete in itself. Copy it into the skills folder of your agent. For Claude Code:
@@ -243,7 +258,7 @@ python3 tests/quiz.py
 
 - No automatic layout. You give the positions or the times. Only waveforms and swimlanes place their rows themselves.
 - No sequence diagrams or simple flowcharts. [Mermaid](https://mermaid.js.org) does them better, and GitHub shows them directly.
-- No colour themes, icons or animation, and no shaded or rotating 3D. Slanted line drawings of stacked parts are possible.
+- No icons or animation, and no shaded or rotating 3D. Slanted line drawings of stacked parts are possible.
 - No circuit simulation, and no check that a figure is correct.
 - No import of netlists, waveform files or Mermaid, and no PNG or PDF files.
 - No figures wider than 760 px. Split them.
