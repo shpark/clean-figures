@@ -1,7 +1,7 @@
 /* Catppuccin colours (https://catppuccin.com, palette 1.8.0, MIT) for a page and its figures, tables and quizzes.
    Load it after clean-figures.css and quiz.css, and choose a flavour: <html data-theme="catppuccin-latte">.
    Latte is light; frappe, macchiato and mocha are dark, from the least to the most. The flavour is fixed: it does not follow the system of the reader.
-   Fonts: Lexend for headings, Atkinson Hyperlegible Next for text, Geist for figures, Geist Mono for code; in Korean Pretendard, and Sarasa Term K for code.
+   Fonts: Lexend for headings, Atkinson Hyperlegible Next for text, Open Sans for figures, Geist Mono for code; in Korean Pretendard, and Sarasa Term K for code.
    catppuccin-fonts.css brings them, and catppuccin-fonts-ko.css the Korean ones; without these files, a page takes them from the system or falls back.
    orange is the peach of Catppuccin. SVG files stay black on white. */
 [data-theme="catppuccin-latte"] { color-scheme: light; --figure-bg: #eff1f5; --ink: #4c4f69; --panel: #e6e9ef; --edge: #bcc0cc;
@@ -13,7 +13,7 @@
 [data-theme="catppuccin-mocha"] { color-scheme: dark; --figure-bg: #1e1e2e; --ink: #cdd6f4; --panel: #181825; --edge: #45475a;
   --figure-blue: #89b4fa; --figure-orange: #fab387; --figure-red: #f38ba8; }
 [data-theme^="catppuccin-"] { --links: var(--figure-blue); background: var(--figure-bg); color: var(--ink);
-  --text-font: "Atkinson Hyperlegible Next", Pretendard, system-ui, sans-serif; --figure-font: Geist, Pretendard, system-ui, sans-serif; }
+  --text-font: "Atkinson Hyperlegible Next", Pretendard, system-ui, sans-serif; --figure-font: "Open Sans", Pretendard, system-ui, sans-serif; }
 [data-theme^="catppuccin-"] body { font-family: var(--text-font); }
 [data-theme^="catppuccin-"] :is(h1, h2, h3, h4, .toc b) { font-family: Lexend, var(--text-font); }
 [data-theme^="catppuccin-"] :is(pre, code, kbd, samp) { font-family: "Geist Mono", "Sarasa Term K", ui-monospace, monospace; }

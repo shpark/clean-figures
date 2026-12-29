@@ -196,7 +196,7 @@ When colour is justified:
 - Colour never carries the meaning alone. A label, a dash or the caption says the same, so the figure still works in black-and-white print and for colour-blind readers.
 
 ## Colour themes
-`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. It also sets the fonts: Lexend for headings, Atkinson Hyperlegible Next for text, Geist for figures, Geist Mono for code. Korean is in Pretendard, and in Sarasa Term K in code. `assets/catppuccin-fonts.css` brings the Latin fonts inside the file; load it too. For a page with Korean, also load `assets/catppuccin-fonts-ko.css` (about 1 MB). Choose the flavour with `data-theme` on `<html>`:
+`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. It also sets the fonts: Lexend for headings, Atkinson Hyperlegible Next for text, Open Sans for figures, Geist Mono for code. Korean is in Pretendard, and in Sarasa Term K in code. `assets/catppuccin-fonts.css` brings the Latin fonts inside the file; load it too. For a page with Korean, also load `assets/catppuccin-fonts-ko.css` (about 1 MB). Choose the flavour with `data-theme` on `<html>`:
 
 | `data-theme` | Look |
 |---|---|
