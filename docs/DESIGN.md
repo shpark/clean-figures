@@ -24,7 +24,7 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `scripts/check_figures.py` | Python | Opens a page in a real browser and looks for label problems |
 | `scripts/quiz.js` | JavaScript | Turns a list of choices and explanations into a quiz, also inside a figure. Independent of the two libraries |
 | `assets/quiz.css` | CSS | The look of the quizzes |
-| `assets/clean-figures.css` | CSS | All line widths, letter sizes, greys and colours, and a table style for pages that have none |
+| `assets/clean-figures.css` | CSS | All line widths, letter sizes, greys and colours, a table style for pages that have none, and a thin box around `<details>` |
 | `SKILL.md` | Text | Tells an AI agent which figure to choose, and the style rules |
 | `examples/` | Python | The gallery. `build.py` draws it and writes `index.html` |
 | `tests/same.mjs` | JavaScript | Compares the two libraries |

@@ -57,6 +57,10 @@ table.data thead th { border-bottom: 1.6px solid; vertical-align: bottom; }
 table.data tbody tr.group:not(:first-child) > * { border-top: 1px solid; }
 table.data tr.alt > td { background: color-mix(in srgb, currentColor 9%, transparent); }
 table.data th small { display: block; font-size: .8em; font-weight: 400; opacity: .75; }
+/* <details>: a thin box, so that the reader sees that there is more to open. The whole closed box can be clicked. A quiz has its own style. */
+details:not(.quiz details) { margin: 20px 0; border: 1px solid; padding: 8px 14px; }
+details:not(.quiz details) > summary { cursor: pointer; margin: -8px -14px; padding: 8px 14px; }
+details[open]:not(.quiz details) > summary { margin-bottom: 0; }
 /* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
 @media print {
   .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; color-scheme: light; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }

@@ -11,7 +11,7 @@ Everything needed is in this folder:
 - `scripts/cleanfig.py`: the drawing library (Python standard library only). Read the comments of its methods before drawing.
 - `scripts/symbols.py`: circuit symbols for `Fig`: capacitor, inductor, diode, switch, source, supply, transistors, gates, flip-flop. The connection points are listed at its top. End every wire exactly there.
 - `scripts/cleanfig.js`: the same library for a figure that changes in the browser. Python keyword arguments go into an object at the end: `f.text(150, 50, "start", {cls: "small"})`. The page must come from a web server. Under node, `render(waveform(...))` returns `[html, svg]`. Use the Python one for all other figures.
-- `assets/clean-figures.css`: the style of the figures, and of tables (see "Tables" below). Load it once per page.
+- `assets/clean-figures.css`: the style of the figures, of tables (see "Tables" below) and of `<details>` (see "Text to open"). Load it once per page.
 - `assets/catppuccin.css`: the four Catppuccin colour themes. Latte is the default for standalone HTML pages, see "Colour themes" below.
 - `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
 - `scripts/check_figures.py`: finds label problems, and quizzes that were not built, in a browser.
@@ -144,6 +144,15 @@ First ask if the target already gives tables a look:
 - The caption above the table names the unit, and says what grey, an empty cell and each mark mean.
 - A wide table scrolls sideways on a phone, and the row names then leave the screen. On paper, columns that do not fit are lost. Keep tables narrow.
 - `check_figures.py` looks at figures, not at tables, and stops at a page without figures. Look at a table yourself: light, dark and on a phone.
+
+## Text to open
+Put what only some readers need (how to repeat a test, a list of serial numbers, raw logs) in `<details><summary>What is inside</summary>...</details>`. The stylesheet draws a thin box around it, so that it is not missed. Do not write CSS for `details` or `summary` in the page. The summary names the content ("Boards measured"), not the action ("Click here"). What every reader needs stays outside.
+
+```html
+<details><summary>Boards measured</summary>
+<p>Board A, board B and board C, one run each.</p>
+</details>
+```
 
 ## Colour
 Always draw the figure in black and grey first, and look at it. Consider colour only in two cases:
