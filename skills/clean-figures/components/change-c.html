@@ -1,0 +1,12 @@
+<figure class="cf-change cf-change-c">
+<figcaption><b>sensord.service</b></figcaption>
+<table>
+<thead><tr><th scope="col">Setting</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>Type</code></th><td><code>forking</code></td><td><code>notify</code></td></tr>
+<tr><th scope="row"><code>PIDFile</code></th><td><code>/run/<wbr>sensord.pid</code></td><td>removed</td></tr>
+<tr><th scope="row"><code>WatchdogSec</code></th><td>not set</td><td><code>10</code></td></tr>
+</tbody>
+</table>
+<p>The program now stays in the foreground. It tells systemd when it is ready, and regularly that it is alive. After 10 s of silence, systemd starts it again.</p>
+</figure>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw all examples into examples/figures/ and make the gallery index.html. Run: python3 examples/build.py"""
+"""Draw all examples into examples/figures/ and make the pages index.html and library.html. Run: python3 examples/build.py"""
 import datetime
 import importlib
 import subprocess
@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "skills" / "clean-figures" / "scripts")]
 import cleanfig
+import library
 from finish import finish
 
 CHAPTERS = [("swimlanes", "Swimlanes over time"), ("software", "Software"), ("firmware", "Firmware"),
@@ -32,13 +33,18 @@ for module, heading in CHAPTERS:
         body.append(f"<h3>{escape(title)}</h3>\n{html}")
 cleanfig.main(HERE / "figures")
 importlib.import_module("tables").write(HERE / "figures")
-page = f"""<!doctype html>
+A = "skills/clean-figures/assets"
+
+
+def page(title, intro, content, css=("quiz.css",), style="", end=""):
+    """A whole page. The choice of colours is the same on every page."""
+    links = "\n".join(f'<link rel="stylesheet" href="{A}/{name}">' for name in ("clean-figures.css", *css))
+    return f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Clean Figures: examples</title>
-<link rel="stylesheet" href="skills/clean-figures/assets/clean-figures.css">
-<link rel="stylesheet" href="skills/clean-figures/assets/quiz.css">
+<title>{title}</title>
+{links}
 <style>
 :root {{ color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }}
 @media print {{ :root {{ color-scheme: light; }} h2, h3, h2 + p {{ break-after: avoid; }} }}
@@ -49,12 +55,11 @@ a {{ color: inherit; }}
 .flavour label {{ cursor: pointer; }}
 .flavour input {{ margin: 0 7px 0 0; accent-color: currentColor; }}
 @media print {{ .flavour {{ display: none; }} }}
-</style>
-<link rel="stylesheet" href="skills/clean-figures/assets/catppuccin-fonts.css">
-<link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
-<h1>Clean Figures: examples</h1>
-<p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
-<p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server).</p>
+{style}</style>
+<link rel="stylesheet" href="{A}/catppuccin-fonts.css">
+<link rel="stylesheet" href="{A}/catppuccin.css">
+<h1>{title}</h1>
+{intro}
 <fieldset class="flavour" onchange="event.target.value ? document.documentElement.dataset.theme = event.target.value : delete document.documentElement.dataset.theme">
 <legend>Colours of this page</legend>
 <label><input type="radio" name="flavour" value="" autocomplete="off" checked>Black and white</label>
@@ -63,10 +68,19 @@ a {{ color: inherit; }}
 <label><input type="radio" name="flavour" value="catppuccin-macchiato" autocomplete="off">Macchiato</label>
 <label><input type="radio" name="flavour" value="catppuccin-mocha" autocomplete="off">Mocha</label>
 </fieldset>
-{chr(10).join(body)}
-<script src="skills/clean-figures/scripts/quiz.js"></script>
-</html>
+{content}
+{end}</html>
 """
-# The date of the last commit of the examples, so that a build that changes nothing leaves index.html as it was.
-when = subprocess.run(["git", "log", "-1", "--format=%cI", "--", "examples/*.py"], cwd=HERE.parent, capture_output=True, text=True).stdout.strip()
-(HERE.parent / "index.html").write_text(finish(page, datetime.datetime.fromisoformat(when) if when else None), encoding="utf-8")
+
+
+def write(name, text, *sources):
+    """The date is that of the last commit of the sources, so that a build that changes nothing leaves the page as it was."""
+    when = subprocess.run(["git", "log", "-1", "--format=%cI", "--", *sources], cwd=HERE.parent, capture_output=True, text=True).stdout.strip()
+    (HERE.parent / name).write_text(finish(text, datetime.datetime.fromisoformat(when) if when else None), encoding="utf-8")
+
+
+intro = """<p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
+<p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server). Notes, steps, code and other parts for pages are in <a href="library.html">the component library</a>.</p>"""
+write("index.html", page("Clean Figures: examples", intro, "\n".join(body), end='<script src="skills/clean-figures/scripts/quiz.js"></script>\n'), "examples/*.py")
+write("library.html", page("Clean Figures: component library", library.INTRO, library.body(), css=("components.css",), style=library.STYLE + "\n"),
+      "examples/library.py", "skills/clean-figures/components", "skills/clean-figures/assets/components.css")

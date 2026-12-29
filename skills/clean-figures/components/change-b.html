@@ -1,0 +1,18 @@
+<figure class="cf-change cf-change-b">
+<figcaption><b>sensord.service</b></figcaption>
+<div><p><b>Before</b></p>
+<pre tabindex="0"><code><span>[Service]
+</span><del>Type=forking
+</del><del>PIDFile=/run/sensord.pid
+</del><span>ExecStart=/usr/bin/sensord
+</span><i></i><span>Restart=on-failure
+</span></code></pre></div>
+<div><p><b>After</b></p>
+<pre tabindex="0"><code><span>[Service]
+</span><ins>Type=notify
+</ins><i></i><span>ExecStart=/usr/bin/sensord
+</span><ins>WatchdogSec=10
+</ins><span>Restart=on-failure
+</span></code></pre></div>
+<p>The program now stays in the foreground. It tells systemd when it is ready, and regularly that it is alive. After 10 s of silence, systemd starts it again.</p>
+</figure>

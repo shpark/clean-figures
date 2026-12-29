@@ -27,15 +27,18 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `scripts/beside.js` | JavaScript | Hides the contents list beside the text while a wide block passes. `finish.py` puts it into pages that need it |
 | `assets/quiz.css` | CSS | The look of the quizzes |
 | `assets/clean-figures.css` | CSS | All line widths, letter sizes, greys and colours, a table style for pages that have none, and a thin box around `<details>` |
+| `assets/components.css` | CSS | Notes, summaries, code, tabs, steps and other parts for pages, each in four designs. Independent of the figures |
+| `components/` | HTML, JSON | The HTML of each design, and `components.json`, the list of them all |
 | `assets/catppuccin.css`, `assets/catppuccin-fonts.css`, `assets/catppuccin-fonts-ko.css` | CSS | Four colour themes, and their fonts inside two files: Latin and Korean |
 | `SKILL.md` | Text | Tells an AI agent which figure to choose, and the style rules |
-| `examples/` | Python | The gallery. `build.py` draws it and writes `index.html` |
+| `examples/` | Python | The gallery. `build.py` draws it and writes `index.html` and `library.html` |
 | `tests/same.mjs` | JavaScript | Compares the two libraries |
 | `tests/quiz.py` | Python | Clicks every choice of every quiz |
+| `tests/components.py` | Python | Opens the component library in all themes, on a phone and on paper |
 | `tests/contents.py` | Python | Checks what `finish.py` writes |
 | `tests/beside.py` | Python | Scrolls past wide blocks and checks the contents list |
 
-The first ten are in `skills/clean-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker, the quiz test and `tests/beside.py` need something extra: Playwright and a browser.
+The first thirteen are in `skills/clean-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker, `tests/quiz.py`, `tests/components.py` and `tests/beside.py` need something extra: Playwright and a browser.
 
 ## From a function to a file
 
@@ -115,6 +118,7 @@ To change a method:
 | A label is cut, crossed by a line, on top of another one, or wider than its box | `check_figures.py` |
 | A quiz was not built, or its places do not fit its choices | `check_figures.py` |
 | A choice does not react, or cannot be taken back | `tests/quiz.py` |
+| A component has text that is hard to read, is too wide for a phone, or loses something on paper | `tests/components.py` |
 | The contents list differs from the headings, or lies on a wide block | `tests/contents.py`, `tests/beside.py` |
 | An arrow points the wrong way, or a statement is wrong | Only a person or an agent who looks at the figure |
 

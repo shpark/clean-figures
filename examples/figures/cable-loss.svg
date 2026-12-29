@@ -11,7 +11,7 @@ table.data :is(tbody th, thead th:first-child, .text) { text-align: left; }
 table.data thead th { border-bottom: 1.6px solid; vertical-align: bottom; }
 table.data tbody tr.group:not(:first-child) > * { border-top: 1px solid; }
 table.data tr.alt > td { background: color-mix(in srgb, currentColor 9%, transparent); }
-table.data th small { display: block; font-size: .8em; font-weight: 400; opacity: .75; }
+table.data th small { display: block; font-size: .8em; font-weight: 400; opacity: .88; }
 </style>
 <rect width="620" height="236" fill="#fff"/>
 <foreignObject width="620" height="236">

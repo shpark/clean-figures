@@ -1,0 +1,6 @@
+<ol class="cf-steps-b" role="list">
+<li><b>Enter the boot loader</b> <p>Hold <code>BOOT0</code> high and press RESET.</p></li>
+<li><b>Erase the flash</b> <p>Every byte then reads <code>0xFF</code>.</p></li>
+<li><b>Write the image</b> <p>Send <code>app.bin</code> in blocks of 2&nbsp;KB.</p></li>
+<li><b>Verify and start</b> <p>Compare the checksum, set <code>BOOT0</code> low, reset.</p></li>
+</ol>

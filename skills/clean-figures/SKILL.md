@@ -1,6 +1,6 @@
 ---
 name: clean-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one clean datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure, and one clean style for tables of values on HTML pages that have none. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one clean datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure, and one clean style for tables of values on HTML pages that have none, and page parts to match: notes and warnings, summaries, explained code, tabs, steps, changelogs, key facts, comparisons, status labels. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
 # Clean figures
@@ -12,6 +12,7 @@ Everything needed is in this folder:
 - `scripts/symbols.py`: circuit symbols for `Fig`: capacitor, inductor, diode, switch, source, supply, transistors, gates, flip-flop. The connection points are listed at its top. End every wire exactly there.
 - `scripts/cleanfig.js`: the same library for a figure that changes in the browser. Python keyword arguments go into an object at the end: `f.text(150, 50, "start", {cls: "small"})`. The page must come from a web server. Under node, `render(waveform(...))` returns `[html, svg]`. Use the Python one for all other figures.
 - `assets/clean-figures.css`: the style of the figures, of tables (see "Tables" below) and of `<details>` (see "Text to open"). Load it once per page.
+- `assets/components.css` and `components/`: notes, summaries, code, tabs, steps and other parts of a page, see "Components" below.
 - `assets/catppuccin.css`: the four Catppuccin colour themes. Latte is the default for standalone HTML pages, see "Colour themes" below.
 - `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
 - `scripts/finish.py`: adds "Last updated" and a contents list to a standalone page, see "Contents and date" below. It puts `scripts/beside.js` into a page with wide blocks.
@@ -164,6 +165,32 @@ First ask if the target already gives tables a look:
 - The caption above the table names the unit, and says what grey, an empty cell and each mark mean.
 - A wide table scrolls sideways on a phone, and the row names then leave the screen. On paper, columns that do not fit are lost. Keep tables narrow.
 - `check_figures.py` looks at figures, not at tables, and stops at a page without figures. Look at a table yourself: light, dark and on a phone.
+
+## Components
+Parts of a page around the figures. Each has four designs, a to d, in ink and grey and without a script. `components/KEY-DESIGN.html` has the HTML of each, for example `components/steps-a.html`: copy it and put your text in. Load `assets/components.css` after `clean-figures.css`. All of them can be seen at https://shpark.github.io/clean-figures/library.html
+
+| The page needs | KEY | Usual | Designs |
+|---|---|---|---|
+| A note, a warning or a danger that must not be missed | `callout` | b | a: side line, heavier with each level; b: frame with the word on its edge; c: label with its own field for the word; d: rule in large text, reason below |
+| What a reader in a hurry needs, at the top | `summary` | c | a: main message in large text; b: box of points, each with its section; c: fixed rows: problem, solution, result, limit; d: result as large numbers, old values below |
+| The meaning of a term or an abbreviation | `term` | d | a: meaning opens with a click on the word; b: dictionary entry: large word, full name, meaning; c: glossary in two columns, at the end; d: small notes below the paragraph |
+| A listing with explained lines or places | `code` | b | a: frame with line numbers, one line marked; b: numbered places, explained below; c: each part explained beside it; d: title at the left, other lines in grey |
+| The same thing for several languages or systems | `tabs` | a | a: names on a line, the open one underlined; b: names at the left of the content; c: radio buttons, content opens below the name; d: folder: the open name joins the frame |
+| Code or settings before and after a change | `change` | a | a: one listing with plus and minus signs; b: before and after side by side; c: table with only the values that changed; d: new version with bars and words |
+| A procedure in a fixed order | `steps` | a | a: numbered blocks, joined like a flow chart; b: large numbers, as high as the text; c: strip from left to right, for few steps; d: check list, to tick off while working |
+| What changed in each version | `changelog` | a | a: heading for each version, kind of change beside; b: revision history table, as in a datasheet; c: time line, dates at the left; d: newest version open, older ones folded |
+| Links to the pages before and after | `pager` | a | a: dimension line with the page position inside; b: one frame in two halves; c: next page large, previous one small; d: three rows from the contents list |
+| Four to six values, too few for a table | `facts` | a | a: rating plate: one frame, divided into cells; b: dotted lines from name to value; c: first value large, the others beside it; d: small line of text, for below a title |
+| Two or more ways, one of them chosen | `compare` | d | a: question in the middle, answers on both sides; b: for and against, frame around the chosen one; c: decision first and large, rejected way below; d: table with a grey column for the choice |
+| The state of an item: stable, draft, removed | `status` | a | a: frame: solid, dashed, or none for removed; b: circle before the item: full, half, crossed; c: block on a line, from draft to removed; d: state as a side heading, said once |
+
+- Take the usual design when the user names none. In one document, stay with one design of each component.
+- Use a component only where plain text or a list is not enough. A page full of frames has no emphasis left: at most one or two callouts in a chapter.
+- Callouts: `is-warning` and `is-danger` stand beside the class of the design. Danger is for harm that cannot be undone. Keep the word (Note, Warning, Danger) in the text.
+- Every group of tabs needs its own `name` for its radio buttons. Every `id` occurs once on a page: change those of `term-a`, `term-c` and `summary-b`. Paper shows all tabs and all meanings.
+- `code-b`: at most one `<mark>` in a line, and one list item for each. `steps-c`: up to five steps. `compare-a`: exactly two ways.
+- Give a `<pre>` `tabindex="0"`, so that the keyboard can scroll it.
+- mdBook and GitHub have their own notes, code blocks and page links. Use theirs there.
 
 ## Text to open
 Put what only some readers need (how to repeat a test, a list of serial numbers, raw logs) in `<details><summary>What is inside</summary>...</details>`. The stylesheet draws a thin box around it, so that it is not missed. Do not write CSS for `details` or `summary` in the page. The summary names the content ("Boards measured"), not the action ("Click here"). What every reader needs stays outside.

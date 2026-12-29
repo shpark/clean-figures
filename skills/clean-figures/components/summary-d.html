@@ -1,0 +1,10 @@
+<h3>Receive UART data with DMA</h3>
+<div class="cf-summary-d">
+<p>The DMA controller copies the received bytes into a ring buffer. Short messages also need the idle line interrupt.</p>
+<dl>
+<div><dt>CPU load</dt><dd><b>0.5%</b> instead of 19%</dd></div>
+<div><dt>Interrupts per second</dt><dd><b>720</b> instead of 92,160</dd></div>
+<div><dt>Ring buffer</dt><dd><b>256</b> bytes</dd></div>
+</dl>
+</div>
+<p>The UART raises a flag for each received byte. Without DMA, the CPU has to read the byte before the next one is complete, that is within 10.8&nbsp;µs.</p>

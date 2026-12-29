@@ -1,0 +1,5 @@
+<p>The boot loader writes the new image into flash bank 2, checks it and then swaps the banks.</p>
+<aside role="note" class="cf-callout-d"><b>Note</b><p><strong>An erase always clears at least one page of 2&nbsp;KB.</strong> To change a single byte, first copy the page to RAM.</p></aside>
+<aside role="note" class="cf-callout-d is-warning"><b>Warning</b><p><strong>Do not reset the chip during an erase.</strong> The page can then read as blank, but lose new data later.</p></aside>
+<p>Set the read protection only when the product is ready for delivery.</p>
+<aside role="note" class="cf-callout-d is-danger"><b>Danger</b><p><strong>Read protection level 2 cannot be undone.</strong> It closes the debug port for good, so you can never load a repaired image through it.</p></aside>

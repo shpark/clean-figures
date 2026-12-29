@@ -1,0 +1,19 @@
+<div class="cf-compare-b">
+  <div>
+    <h3>Polling</h3>
+    <ul>
+      <li>One loop, no shared data</li>
+      <li class="con">CPU always awake</li>
+      <li class="con">Bytes get lost during a long task</li>
+    </ul>
+  </div>
+  <div class="chosen">
+    <h3>Interrupt</h3>
+    <small>chosen</small>
+    <ul>
+      <li class="con">Needs a shared buffer</li>
+      <li>CPU can sleep between bytes</li>
+      <li>Bytes wait in the buffer during a long task</li>
+    </ul>
+  </div>
+</div>

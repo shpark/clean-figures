@@ -1,0 +1,6 @@
+<ol class="cf-steps-d" role="list">
+<li><label><input type="checkbox" autocomplete="off" checked> <b>Enter the boot loader</b></label> <p>Hold <code>BOOT0</code> high and press RESET.</p></li>
+<li><label><input type="checkbox" autocomplete="off" checked> <b>Erase the flash</b></label> <p>Every byte then reads <code>0xFF</code>.</p></li>
+<li><label><input type="checkbox" autocomplete="off"> <b>Write the image</b></label> <p>Send <code>app.bin</code> in blocks of 2&nbsp;KB.</p></li>
+<li><label><input type="checkbox" autocomplete="off"> <b>Verify and start</b></label> <p>Compare the checksum, set <code>BOOT0</code> low, reset.</p></li>
+</ol>

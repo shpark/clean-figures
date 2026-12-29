@@ -1,0 +1,10 @@
+<dl class="cf-compare-c">
+  <div class="chosen">
+    <dt>Chosen</dt>
+    <dd><b>Interrupt</b><p>The CPU can sleep between bytes, and bytes wait in the buffer during a long task. The price: it needs a buffer that is shared with the main loop.</p></dd>
+  </div>
+  <div>
+    <dt>Rejected</dt>
+    <dd><b>Polling</b><p>One loop and no shared data. But the CPU is always awake, and bytes get lost during a long task.</p></dd>
+  </div>
+</dl>

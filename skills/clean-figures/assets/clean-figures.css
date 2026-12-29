@@ -64,13 +64,13 @@ table.data :is(tbody th, thead th:first-child, .text) { text-align: left; }
 table.data thead th { border-bottom: 1.6px solid; vertical-align: bottom; }
 table.data tbody tr.group:not(:first-child) > * { border-top: 1px solid; }
 table.data tr.alt > td { background: color-mix(in srgb, currentColor 9%, transparent); }
-table.data th small { display: block; font-size: .8em; font-weight: 400; opacity: .75; }
+table.data th small { display: block; font-size: .8em; font-weight: 400; opacity: .88; }
 /* <details>: a thin box, so that the reader sees that there is more to open. The whole closed box can be clicked. A quiz has its own style. */
 details:not(.quiz details) { margin: 20px 0; border: 1px solid; padding: 8px 14px; }
 details:not(.quiz details) > summary { cursor: pointer; margin: -8px -14px; padding: 8px 14px; }
 details[open]:not(.quiz details) > summary { margin-bottom: 0; }
 /* <p class="updated">Last updated: 2026-01-31 14:00 UTC</p> right below the h1. scripts/finish.py writes it. */
-.updated { font-size: 13px; margin: 0 0 1.2em; opacity: .75; }
+.updated { font-size: 13px; margin: 0 0 1.2em; opacity: .88; }
 /* Contents list: <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#id">heading</a></li></ol></nav> after the first paragraph. scripts/finish.py writes it.
    In a wide window it stands in the free space to the left of a centred text column of at most 820 px, and stays there while the reader scrolls.
    class="toc in-text": it stays in the text, for a page with a block that is wider than the text and would pass under it. scripts/beside.js takes in-text away again. */
@@ -98,7 +98,7 @@ h2[id] { scroll-margin-top: 16px; }
 .with-note > :first-child { margin-block: 0; }
 .with-note > :is(div, aside) > :first-child { margin-top: 0; }
 .with-note > :is(div, aside) > :last-child { margin-bottom: 0; }
-.with-note > aside { margin-top: .7em; padding-left: 12px; border-left: 1px solid; font-size: .82em; line-height: 1.6; color: color-mix(in srgb, currentColor 78%, transparent); }
+.with-note > aside { margin-top: .7em; padding-left: 12px; border-left: 1px solid; font-size: .82em; line-height: 1.6; color: color-mix(in srgb, currentColor 88%, transparent); }
 @media (min-width: 1400px) {
   .with-note { display: grid; grid-template-columns: 100% 240px; column-gap: 28px; align-items: start; }
   .with-note > aside { margin-top: .25em; }

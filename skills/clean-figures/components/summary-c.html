@@ -1,0 +1,8 @@
+<h3>Receive UART data with DMA</h3>
+<dl class="cf-summary-c">
+<div><dt>Problem</dt><dd>At 921,600 baud, one interrupt per byte takes 19% of the CPU time.</dd></div>
+<div><dt>Solution</dt><dd>The DMA controller copies the received bytes into a ring buffer.</dd></div>
+<div><dt>Result</dt><dd>The CPU load falls to 0.5%.</dd></div>
+<div><dt>Limit</dt><dd>Short messages also need the idle line interrupt.</dd></div>
+</dl>
+<p>The UART raises a flag for each received byte. Without DMA, the CPU has to read the byte before the next one is complete, that is within 10.8&nbsp;µs.</p>

@@ -1,0 +1,8 @@
+<p>The first access to a page usually misses in the <a class="cf-term-c-link" href="#cf-term-c-tlb">TLB</a>. The <a class="cf-term-c-link" href="#cf-term-c-mmu">MMU</a> then walks the page table in memory, and that can take more than 100 clock cycles.</p>
+<h4 id="cf-term-c-head">Glossary</h4>
+<dl class="cf-term-c" aria-labelledby="cf-term-c-head">
+<div id="cf-term-c-mmu"><dt>MMU</dt><dd>Memory management unit: the part of the CPU that translates every virtual address and checks the access rights.</dd></div>
+<div id="cf-term-c-fault"><dt>Page fault</dt><dd>The exception that the CPU raises when the page table has no valid entry for an address or forbids the access.</dd></div>
+<div id="cf-term-c-table"><dt>Page table</dt><dd>The table in memory where the kernel stores the physical page for each virtual page.</dd></div>
+<div id="cf-term-c-tlb"><dt>TLB</dt><dd>Translation lookaside buffer: a small cache in the CPU that keeps recent translations from virtual to physical pages.</dd></div>
+</dl>

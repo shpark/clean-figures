@@ -1,0 +1,16 @@
+<figure class="cf-code cf-code-b">
+<figcaption><b>drivers/nor.c</b></figcaption>
+<pre tabindex="0"><code>int nor_wait(uint32_t limit_ms) {
+    uint32_t t0 = ticks_ms();
+    while (nor_status() &amp; <mark>SR_WIP</mark>) {
+        if (<mark>ticks_ms() - t0</mark> &gt; limit_ms)
+            return <mark>-ETIMEDOUT</mark>;
+    }
+    return 0;
+}</code></pre>
+<ol>
+<li>The chip keeps this bit at 1 while it erases or writes.</li>
+<li>The unsigned subtraction is right even after the counter has wrapped.</li>
+<li>The chip may still be busy. The caller must not send a new write.</li>
+</ol>
+</figure>

@@ -2,7 +2,7 @@
 
 A small kit, and a skill for AI agents, to draw technical figures for software, firmware, hardware and systems in one clean style: that of a datasheet or a textbook. Thin black lines, one letter size, and grey only where it means something. Black and grey come first; colour is only for a real highlight, or when a figure is hard to read without it.
 
-**[See all examples](https://shpark.github.io/clean-figures/)**, with the quizzes and [a figure with sliders](https://shpark.github.io/clean-figures/examples/interactive.html).
+**[See all examples](https://shpark.github.io/clean-figures/)**, with the quizzes and [a figure with sliders](https://shpark.github.io/clean-figures/examples/interactive.html). Notes, steps, code blocks and other parts for pages are in **[the component library](https://shpark.github.io/clean-figures/library.html)**.
 
 Figures are short scripts with real numbers. The result is inline SVG that follows the text colour of the page, or an `.svg` file. The Python and JavaScript libraries have no dependencies.
 
@@ -176,6 +176,19 @@ mdBook and GitHub have their own table style. Write a normal Markdown table ther
 
 [SKILL.md](skills/clean-figures/SKILL.md#tables) has the rules, and [examples/tables.py](examples/tables.py) builds the table shown above.
 
+## Components
+
+`components.css` has parts for the pages around the figures: callouts, summaries, terms, code blocks, tabs, code changes, steps, changelogs, links to the previous and next page, key facts, comparisons and status labels. Each has four designs. They need no JavaScript, and work on a phone, on paper and in every colour theme.
+
+**[See the component library](https://shpark.github.io/clean-figures/library.html)**, with the HTML to copy below each design. The same HTML is in [skills/clean-figures/components](skills/clean-figures/components), and [SKILL.md](skills/clean-figures/SKILL.md#components) says which one to choose.
+
+```html
+<link rel="stylesheet" href="skills/clean-figures/assets/clean-figures.css">
+<link rel="stylesheet" href="skills/clean-figures/assets/components.css">
+
+<aside role="note" class="cf-callout-b is-warning"><b>Warning</b><p>Do not reset the chip during an erase.</p></aside>
+```
+
 ## Colour themes
 
 `catppuccin.css` colours a page, with its figures, tables and quizzes, in one of the four [Catppuccin](https://catppuccin.com) flavours. Load it last, and choose the flavour on `<html>`:
@@ -225,7 +238,7 @@ Use each figure name once in the whole book. The print page joins all chapters, 
 
 ## Examples, checker and test
 
-Draw all examples again and build `index.html`, which is also [the examples page](https://shpark.github.io/clean-figures/). GitHub Pages publishes it after each push to `main`:
+Draw all examples again and build `index.html` and `library.html`, which are also [the examples page](https://shpark.github.io/clean-figures/) and [the component library](https://shpark.github.io/clean-figures/library.html). GitHub Pages publishes them after each push to `main`:
 
 ```sh
 python3 examples/build.py
@@ -251,6 +264,12 @@ Click every choice of every quiz, with the mouse, with the keyboard and in the f
 
 ```sh
 python3 tests/quiz.py
+```
+
+Check the components in every colour theme, on a phone and on paper. This needs Playwright too:
+
+```sh
+python3 tests/components.py
 ```
 
 Check the date and the contents list of standalone pages (`scripts/finish.py`). The second one needs Playwright:

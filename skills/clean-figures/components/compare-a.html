@@ -1,0 +1,8 @@
+<table class="cf-compare-a">
+  <thead><tr><td></td><th scope="col">Polling</th><th scope="col" class="chosen">Interrupt <small>chosen</small></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Code</th><td>One loop, no shared data</td><td>Needs a shared buffer</td></tr>
+    <tr><th scope="row">CPU</th><td>Always awake</td><td>Can sleep between bytes</td></tr>
+    <tr><th scope="row">Long task</th><td>Bytes get lost</td><td>Bytes wait in the buffer</td></tr>
+  </tbody>
+</table>
