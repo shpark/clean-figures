@@ -2,7 +2,7 @@
 <title id="request-trace-t">Trace of one request</title>
 <desc id="request-trace-d">The gateway works from 0 to 10 ms, calls the login service, which works from 10 to 30 ms, works again from 30 to 40 ms and calls the product service. That works from 40 to 50 ms and then calls three services at the same time. Stock works from 50 to 110 ms, prices from 50 to 80 ms, reviews from 50 to 95 ms. The product service continues when all three have answered, from 110 to 125 ms. The gateway answers the request at 140 ms. The longest path is gateway 10, login 20, gateway 10, product 10, stock 60, product 15 and gateway 15 ms.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

@@ -2,7 +2,7 @@
 <title id="service-layers-t">Layers of a service</title>
 <desc id="service-layers-d">Three layers in one process, from top to bottom. Entry points: web API, command line, timer jobs. Business rules: orders, stock, invoices. Clients: database client, broker client, mail client. Each layer calls the one below it. All three use the shared code: log, settings, metrics. Each client talks over the network to its own system: database, message broker, mail server.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

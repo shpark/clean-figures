@@ -2,7 +2,7 @@
 <title id="priority-inversion-t">Priority inversion</title>
 <desc id="priority-inversion-d">Three tasks share one CPU. Low runs from 0 ms and takes the lock at 2 ms. High starts at 5 ms, takes the CPU, and asks for the lock at 7 ms. Low has the lock, so High waits and Low runs again. Medium starts at 8 ms, takes the CPU and runs until 20 ms, because its priority is above Low. Low then runs until 22 ms and releases the lock. High runs from 22 to 27 ms, and has the lock until 25 ms. Low runs from 27 to 29 ms.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

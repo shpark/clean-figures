@@ -2,7 +2,7 @@
 <title id="priority-inheritance-t">Priority inheritance</title>
 <desc id="priority-inheritance-d">The same three tasks. High asks for the lock at 7 ms. Low has the lock, so Low now runs with the priority of High. Medium starts at 8 ms but must wait. Low releases the lock at 10 ms. High runs from 10 to 15 ms, and has the lock until 13 ms. Medium runs from 15 to 27 ms, and Low from 27 to 29 ms.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

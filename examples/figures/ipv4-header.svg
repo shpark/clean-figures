@@ -2,7 +2,7 @@
 <title id="ipv4-header-t">IPv4 header</title>
 <desc id="ipv4-header-d">Rows of 32 bits, bit 0 at the left. Byte 0: Version (4 bits), IHL (4 bits), DSCP (6 bits), ECN (2 bits), Total length (16 bits). Byte 4: Identification (16 bits), Flags (3 bits), Fragment offset (13 bits). Byte 8: Time to live (8 bits), Protocol (8 bits), Header checksum (16 bits). Byte 12: Source address (32 bits). Byte 16: Destination address (32 bits). Byte 20: Options and padding (optional) (32 bits).</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

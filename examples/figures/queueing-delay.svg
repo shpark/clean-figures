@@ -2,7 +2,7 @@
 <title id="queueing-delay-t">Response time and load</title>
 <desc id="queueing-delay-d">Mean response time of one server against its load. Every request needs 10 ms of work on average. With varying work the response time is 20 ms at 50% load, 50 ms at 80% and 100 ms at 90%. With equal work it is 15 ms at 50%, 30 ms at 80% and 55 ms at 90%.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

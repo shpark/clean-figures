@@ -2,7 +2,7 @@
 <title id="design-test-t">How the test compares both languages</title>
 <desc id="design-test-d">tests/same.mjs holds one list of drawing calls. cleanfig.py and cleanfig.js both draw it, and the test compares the two texts line by line.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

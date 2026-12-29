@@ -2,7 +2,7 @@
 <title id="design-paths-t">Python draws once, JavaScript draws again</title>
 <desc id="design-paths-d">Above: your script calls cleanfig.py, which writes NAME.svg for a README and NAME.html for a web page. Below: a script in the page calls cleanfig.js, which puts a figure into the page. The reader moves a slider, and the script in the page draws the figure again. The style file clean-figures.css is copied into NAME.svg by cleanfig.py, and both web pages load it.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

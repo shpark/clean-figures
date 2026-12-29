@@ -2,7 +2,7 @@
 <title id="setup-hold-t">Setup and hold time</title>
 <desc id="setup-hold-d">CLK rises at 6 ns and falls at 11 ns. D must be stable from 4 ns (setup 2 ns) to 7 ns (hold 1 ns). D is stable from 3 to 13 ns.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

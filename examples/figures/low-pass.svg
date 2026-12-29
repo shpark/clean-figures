@@ -2,7 +2,7 @@
 <title id="low-pass-t">Gain of an RC low-pass filter on a logarithmic axis</title>
 <desc id="low-pass-d">Gain in dB against frequency from 1 Hz to 100 kHz on a logarithmic axis, for R = 10 kΩ and C = 100 nF. The gain is 0 dB at low frequency, −3 dB at 159 Hz, −16 dB at 1 kHz, −36 dB at 10 kHz and −56 dB at 100 kHz.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

@@ -2,7 +2,7 @@
 <title id="full-adder-t">Full adder from two half adders</title>
 <desc id="full-adder-d">Half adder 1 adds A and B with an XOR gate and an AND gate. Half adder 2 adds the carry input CI to the sum of the first in the same way and gives S. An OR gate joins the two carries into CO.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

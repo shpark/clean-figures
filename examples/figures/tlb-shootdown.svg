@@ -2,7 +2,7 @@
 <title id="tlb-shootdown-t">TLB shootdown on three cores</title>
 <desc id="tlb-shootdown-d">Core 0 changes a page table, executes a fence and interrupts cores 1 and 2. Then it removes its own TLB entry and waits. Cores 1 and 2 remove their entries and report back. Core 0 goes on after the last report.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

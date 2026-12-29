@@ -2,7 +2,7 @@
 <title id="quiet-interval-t">Periodic measurement with a long quiet interval</title>
 <desc id="quiet-interval-d">START rises at 20 µs and again at 1,020 µs, for 10 µs each time. BUSY is high from 20 to 60 µs and from 1,020 to 1,060 µs. RESULT changes from sample S0 to S1 at 60 µs, and to S2 at 1,060 µs.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

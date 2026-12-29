@@ -2,7 +2,7 @@
 <title id="vector-views-t">Names for parts of one 128-bit vector register</title>
 <desc id="vector-views-d">Q is all 128 bits, D bits 63 to 0, S bits 31 to 0, H bits 15 to 0 and B bits 7 to 0. A write to a smaller part sets all higher bits to zero.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

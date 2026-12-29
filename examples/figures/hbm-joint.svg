@@ -2,7 +2,7 @@
 <title id="hbm-joint-t">Joint between two stacked DRAM dies</title>
 <desc id="hbm-joint-d">Section through two thinned dies. Vertical vias (TSVs) pass through each die. A microbump joins each via of the upper die to a via of the lower die. Underfill fills the gap.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

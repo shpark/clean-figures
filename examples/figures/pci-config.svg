@@ -2,7 +2,7 @@
 <title id="pci-config-t">PCI configuration space: header of a device</title>
 <desc id="pci-config-d">Sixteen rows of 32 bits, bit 31 at the left, at the offsets 0x00 to 0x3C. 0x00: Device ID, Vendor ID. 0x04: Status, Command. 0x08: Class code, Revision ID. 0x0C: BIST, Header type, Latency timer, Cache line size. 0x10: Base address register 0. 0x14: Base address register 1. 0x18: Base address register 2. 0x1C: Base address register 3. 0x20: Base address register 4. 0x24: Base address register 5. 0x28: CardBus CIS pointer. 0x2C: Subsystem ID, Subsystem vendor ID. 0x30: Expansion ROM base address. 0x34: reserved, Capabilities pointer. 0x38: reserved. 0x3C: Max latency, Min grant, Interrupt pin, Interrupt line.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

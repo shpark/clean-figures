@@ -2,7 +2,7 @@
 <title id="index-tree-t">Search in an index tree</title>
 <desc id="index-tree-d">A tree with three levels. The root holds 50. The inner nodes hold 20, 35 and 65, 80. The leaves hold 5, 12; 20, 28; 35, 41; 50, 58; 65, 72; 80, 93. Each leaf points to the next one. The search for 72 goes from the root to the node 65, 80 and to the leaf 65, 72.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

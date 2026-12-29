@@ -2,7 +2,7 @@
 <title id="charge-discharge-t">Charge and discharge of a capacitor</title>
 <desc id="charge-discharge-d">Capacitor voltage from 0 to 5 ms, for time constants of 1 and 2 ms. Charging to 5 V, it is 3.16 and 1.97 V at 1 ms, 4.32 and 3.16 V at 2 ms, and 4.97 and 4.59 V at 5 ms. Discharging from 5 V, it is 1.84 and 3.03 V at 1 ms, 0.68 and 1.84 V at 2 ms, and 0.03 and 0.41 V at 5 ms.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

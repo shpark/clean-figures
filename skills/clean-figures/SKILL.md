@@ -196,7 +196,7 @@ When colour is justified:
 - Colour never carries the meaning alone. A label, a dash or the caption says the same, so the figure still works in black-and-white print and for colour-blind readers.
 
 ## Colour themes
-`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. It also sets the fonts: Lexend for headings, Atkinson Hyperlegible Next for text and figure labels, Geist Mono for code. `assets/catppuccin-fonts.css` brings these fonts inside the file; load it too. Choose the flavour with `data-theme` on `<html>`:
+`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. It also sets the fonts: Lexend for headings, Atkinson Hyperlegible Next for text, Geist for figures, Geist Mono for code. Korean is in Pretendard, and in Sarasa Term K in code. `assets/catppuccin-fonts.css` brings the Latin fonts inside the file; load it too. For a page with Korean, also load `assets/catppuccin-fonts-ko.css` (about 1 MB). Choose the flavour with `data-theme` on `<html>`:
 
 | `data-theme` | Look |
 |---|---|
@@ -221,7 +221,7 @@ A=PATH/TO/clean-figures/assets
 python3 PATH/TO/clean-figures/scripts/finish.py page.html
 ```
 
-With quizzes, add `$A/quiz.css` before `$A/catppuccin.css`, and at the end of the page the text of `scripts/quiz.js` inside `<script>`.
+With Korean, write `lang="ko"` and add `$A/catppuccin-fonts-ko.css` before `$A/catppuccin.css`. With quizzes, add `$A/quiz.css` before `$A/catppuccin.css`, and at the end of the page the text of `scripts/quiz.js` inside `<script>`.
 
 ## Quizzes
 For exercises in a book or a manual. The reader chooses, sees at once if it is right and why, and takes the choice back with a second click. The right answer opens all explanations. The best ones let the reader choose *in the figure*: a clock edge, a block, a field in memory.

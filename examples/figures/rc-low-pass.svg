@@ -2,7 +2,7 @@
 <title id="rc-low-pass-t">RC low-pass filter</title>
 <desc id="rc-low-pass-d">A voltage source feeds a series resistor R of 1.6 kilohm. A capacitor C of 100 nF goes from the output to ground. The corner frequency is 995 Hz.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

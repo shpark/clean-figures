@@ -16,8 +16,9 @@
   display: block; overflow: hidden; position: sticky; left: 0; font-size: .85em; line-height: 1.6; font-style: italic;
   max-height: clamp(0px, (var(--min) - 100cqw) * 999, 3.2em); }
 /* One style for all figures, like a datasheet: one letter size, one line width, black and grey first. */
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
-svg.dia text { font-family: var(--figure-font, "Open Sans", system-ui, sans-serif); }   /* a theme may set the font; SVG files do not get this line */
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
+svg.dia text { font-family: var(--figure-font, "Open Sans", Pretendard, system-ui, sans-serif); }   /* a theme may set the font; SVG files do not get this line */
+.diagram { font-family: var(--figure-font, inherit); }   /* the caption, like the labels */
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

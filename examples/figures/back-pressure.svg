@@ -2,7 +2,7 @@
 <title id="back-pressure-t">Pipeline with back pressure</title>
 <desc id="back-pressure-d">A reader puts records into a queue with 8 slots. Three workers take records from it and pass results to one writer. 6 slots are full and 2 are empty. The queue tells the reader to pause when 6 slots are full and to resume when only 2 are full.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

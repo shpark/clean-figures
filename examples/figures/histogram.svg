@@ -2,7 +2,7 @@
 <title id="histogram-t">Histogram of resistor values</title>
 <desc id="histogram-d">1,000 simulated resistors in bins of 10 Ω from 900 to 1,100 Ω. Parts in each bin, from the lowest: 0, 0, 2, 4, 16, 37, 71, 96, 112, 159, 154, 144, 98, 49, 32, 17, 7, 2, 0, 0. 48 parts are below 950 or above 1,050 Ω.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

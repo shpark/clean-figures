@@ -2,7 +2,7 @@
 <title id="hbm-package-t">Package with four HBM stacks</title>
 <desc id="hbm-package-d">A package substrate carries an interposer. On the interposer, one processor stands between four HBM stacks, two on each side. Each stack has a base die and four DRAM dies.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

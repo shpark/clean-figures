@@ -38,7 +38,7 @@ def picture(name, title, desc, html, height, width=620):
     return (f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="{name}-t {name}-d" xmlns="http://www.w3.org/2000/svg">\n'
             f'<title id="{name}-t">{escape(title)}</title>\n<desc id="{name}-d">{escape(desc)}</desc>\n<style>\n{css}\n</style>\n'
             f'<rect width="{width}" height="{height}" fill="#fff"/>\n<foreignObject width="{width}" height="{height}">\n'
-            f'<div xmlns="http://www.w3.org/1999/xhtml" style="color:#000;font:16px/1.4 \'Open Sans\',system-ui,sans-serif">\n{html}</div>\n</foreignObject>\n</svg>\n')
+            f'<div xmlns="http://www.w3.org/1999/xhtml" style="color:#000;font:16px/1.4 \'Open Sans\',Pretendard,system-ui,sans-serif">\n{html}</div>\n</foreignObject>\n</svg>\n')
 
 
 def write(out):

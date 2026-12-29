@@ -2,7 +2,7 @@
 <title id="quiz-late-answer-t">Three requests and their answers</title>
 <desc id="quiz-late-answer-d">REQ rises at 5, 35 and 65 ns. ACK rises at 13, 49 and 72 ns. Both fall 8 ns after ACK rises.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

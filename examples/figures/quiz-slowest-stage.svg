@@ -2,7 +2,7 @@
 <title id="quiz-slowest-stage-t">Four stages of a video pipeline</title>
 <desc id="quiz-slowest-stage-d">Capture takes 4 ms, Decode 6 ms, Scale 9 ms and Encode 7 ms for each frame. Frames go from one stage to the next.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

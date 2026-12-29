@@ -2,7 +2,7 @@
 <title id="undecided-output-t">Undecided flip-flop output</title>
 <desc id="undecided-output-d">CLK rises at 6 ns and falls at 11 ns. D must be stable from 4 to 7 ns, but it rises at 5 ns. Q keeps its old value until 7 ns, is undecided from 7 to 12 ns, and then settles to 0 or 1.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

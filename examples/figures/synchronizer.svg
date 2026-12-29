@@ -2,7 +2,7 @@
 <title id="synchronizer-t">Two-flip-flop synchronizer</title>
 <desc id="synchronizer-d">Input async goes to D of flip-flop FF1. Q of FF1, named meta, goes to D of FF2. Q of FF2 is the output sync. Both flip-flops use the rising edge of clk.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

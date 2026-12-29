@@ -2,7 +2,7 @@
 <title id="cmos-inverter-t">CMOS inverter</title>
 <desc id="cmos-inverter-d">A PMOS transistor from VDD to output Y and an NMOS transistor from Y to ground. Input A drives both gates. A = 0 turns on the PMOS transistor and Y is 1. A = 1 turns on the NMOS transistor and Y is 0.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

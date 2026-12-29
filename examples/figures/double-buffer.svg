@@ -2,7 +2,7 @@
 <title id="double-buffer-t">Double buffering between DMA and CPU</title>
 <desc id="double-buffer-d">The DMA engine fills buffer A from 0 to 10 ms, B from 10 to 20 ms, A from 20 to 30 ms and B from 30 to 40 ms. After each full buffer it interrupts the CPU. The CPU processes A from 11 to 18 ms, B from 21 to 28 ms and A from 31 to 38 ms. Each time it is ready 2 ms before the DMA engine needs the buffer again.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

@@ -2,7 +2,7 @@
 <title id="image-size-t">Size of a firmware image</title>
 <desc id="image-size-d">48 KiB of code, 12 KiB of constants and 4 KiB of start values make 64 KiB. The slot has 96 KiB, so 32 KiB are free.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

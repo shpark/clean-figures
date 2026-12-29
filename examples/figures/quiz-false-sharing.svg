@@ -2,7 +2,7 @@
 <title id="quiz-false-sharing-t">A structure in two cache lines</title>
 <desc id="quiz-false-sharing-d">Cache line 0, bytes 0 to 63: head at 0, tail at 8, unused bytes from 16, lock at 56. Cache line 1, bytes 64 to 127: stats at 64, buffer at 80.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

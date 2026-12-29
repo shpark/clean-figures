@@ -2,7 +2,7 @@
 <title id="load-switch-t">Voltage divider and load switch</title>
 <desc id="load-switch-d">A 12 V source feeds a rail. Switch S, R1 of 10 kilohm and R2 of 10 kilohm are in series from the rail to ground. The gate of an NMOS transistor is between R1 and R2. The load is a relay coil, drawn as L of 100 mH in series with RL of 240 ohm, from the rail to the drain. Diode D1 is parallel to the coil and points to the rail. With S closed the gate is at 6 V and the coil current settles at about 50 mA.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

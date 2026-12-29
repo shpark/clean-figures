@@ -42,7 +42,7 @@ page = f"""<!doctype html>
 <style>
 :root {{ color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }}
 @media print {{ :root {{ color-scheme: light; }} h2, h3, h2 + p {{ break-after: avoid; }} }}
-body {{ max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: var(--figure-bg); color: var(--ink); font: 16px/1.5 "Open Sans", system-ui, sans-serif; }}
+body {{ max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: var(--figure-bg); color: var(--ink); font: 16px/1.5 "Open Sans", Pretendard, system-ui, sans-serif; }}
 a {{ color: inherit; }}
 .flavour {{ border: 0; margin: 1em 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }}
 .flavour legend {{ padding: 0; margin-bottom: 4px; }}

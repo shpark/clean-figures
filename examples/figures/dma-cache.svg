@@ -2,7 +2,7 @@
 <title id="dma-cache-t">Why a receive buffer is invalidated twice</title>
 <desc id="dma-cache-d">The CPU invalidates the buffer in its cache and starts the DMA. While the DMA engine writes the buffer, a speculative read brings old data from memory into the cache. After the DMA has finished, the CPU invalidates the buffer again and then reads the new data from memory.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

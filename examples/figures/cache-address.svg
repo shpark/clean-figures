@@ -2,7 +2,7 @@
 <title id="cache-address-t">Address fields of a small cache</title>
 <desc id="cache-address-d">A 32-bit address has three fields. Bits 31 to 12 are the tag, bits 11 to 6 the index, bits 5 to 0 the byte number. The index selects one of 64 lines. Each line holds a valid bit V, a tag and 64 bytes of data. The stored tag is compared with the tag of the address. The byte number selects one byte of the line.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

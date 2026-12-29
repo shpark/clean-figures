@@ -2,7 +2,7 @@
 <title id="interrupt-latency-t">An interrupt wakes a task</title>
 <desc id="interrupt-latency-d">The device raises its interrupt at 10 µs. The handler runs from 12 to 16 µs and wakes the driver task. The scheduler needs until 20 µs to start it, and the driver task runs from 20 to 34 µs. The logger task runs from 0 to 12 µs, waits, and runs again from 34 to 50 µs.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

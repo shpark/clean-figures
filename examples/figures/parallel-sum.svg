@@ -2,7 +2,7 @@
 <title id="parallel-sum-t">Work on three cores with one lock</title>
 <desc id="parallel-sum-d">Core 0 splits the work from 0 to 5 µs. It starts core 2 at 2 µs and core 1 at 4 µs. Core 0 computes its part from 5 to 19 µs, core 1 from 4 to 22 µs, core 2 from 2 to 34 µs. Each core then adds its result to the shared total for 6 µs, with the lock. Core 0 has the lock from 19 to 25 µs. Core 1 asks at 22 µs and waits until 25 µs, then has it until 31 µs. Core 2 has it from 34 to 40 µs. Core 0 waits for all parts from 25 to 40 µs and prints the total from 40 to 46 µs.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

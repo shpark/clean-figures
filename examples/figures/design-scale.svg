@@ -2,7 +2,7 @@
 <title id="design-scale-t">From time to position in a Wave</title>
 <desc id="design-scale-d">The horizontal position over time, with the knots 0 ns at 0 px, 20 ns at 250 px, 80 ns at 370 px and 100 ns at 620 px. Between two knots the line is straight.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }

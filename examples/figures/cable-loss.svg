@@ -15,7 +15,7 @@ table.data th small { display: block; font-size: .8em; font-weight: 400; opacity
 </style>
 <rect width="620" height="236" fill="#fff"/>
 <foreignObject width="620" height="236">
-<div xmlns="http://www.w3.org/1999/xhtml" style="color:#000;font:16px/1.4 'Open Sans',system-ui,sans-serif">
+<div xmlns="http://www.w3.org/1999/xhtml" style="color:#000;font:16px/1.4 'Open Sans',Pretendard,system-ui,sans-serif">
 <div class="scroll"><table class="data">
 <caption>Voltage lost in the cable, in V, by current (A). Copper, 20 °C. Grey: the thicker wire.</caption>
 <thead><tr><th>Cable</th><th class="text">Wire</th><th>1</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead>

@@ -2,7 +2,7 @@
 <title id="power-up-t">From power to firmware</title>
 <desc id="power-up-d">The 3.3 V supply is on at 1 ms and the 1.1 V supply at 3 ms. Power good rises at 5 ms, and the reset is released at 8 ms. The boot ROM runs from 8 to 14 ms, the loader from 14 to 24 ms, and the firmware from 24 ms on. It sets the ready pin at 32 ms.</desc>
 <style>
-.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }
