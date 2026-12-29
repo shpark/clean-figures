@@ -1,4 +1,4 @@
-<svg width="660" height="333" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-48 -15 660 333" role="img" aria-labelledby="rc-step-t rc-step-d" xmlns="http://www.w3.org/2000/svg">
+<svg width="661" height="333" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-48 -15 661 333" role="img" aria-labelledby="rc-step-t rc-step-d" xmlns="http://www.w3.org/2000/svg">
 <title id="rc-step-t">RC step response</title>
 <desc id="rc-step-d">Capacitor voltage from 0 to 5 ms for a 5 V step, with R = 10 kΩ and C = 100 nF. It is 0 V at 0 ms, 3.16 V at 1 ms, 4.32 V at 2 ms, 4.75 V at 3 ms, 4.91 V at 4 ms and 4.97 V at 5 ms.</desc>
 <style>
@@ -24,7 +24,7 @@
 .dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
 .dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
 </style>
-<rect x="-48" y="-15" width="660" height="333" fill="#fff"/>
+<rect x="-48" y="-15" width="661" height="333" fill="#fff"/>
 <path class="grid" fill="none" d="M 120 260 L 120 0"/>
 <path class="grid" fill="none" d="M 240 260 L 240 0"/>
 <path class="grid" fill="none" d="M 360 260 L 360 0"/>

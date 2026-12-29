@@ -7,23 +7,30 @@
 <link rel="stylesheet" href="skills/clean-figures/assets/quiz.css">
 <style>
 :root { color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }
-@media print { :root { color-scheme: light; } h2, h3, h2 + p { break-after: avoid; } .flavour { display: none; } }
+@media print { :root { color-scheme: light; } h2, h3, h2 + p { break-after: avoid; } }
 body { max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: var(--figure-bg); color: var(--ink); font: 16px/1.5 "Open Sans", system-ui, sans-serif; }
 a { color: inherit; }
+.flavour { border: 0; margin: 1em 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.flavour legend { padding: 0; margin-bottom: 4px; }
+.flavour label { cursor: pointer; }
+.flavour input { margin: 0 7px 0 0; accent-color: currentColor; }
+@media print { .flavour { display: none; } }
 </style>
+<link rel="stylesheet" href="skills/clean-figures/assets/catppuccin-fonts.css">
 <link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
 <h1>Clean Figures: examples</h1>
 <p class="updated">Last updated: 2026-12-29 22:14 UTC+09:00</p>
 <p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
-<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#swimlanes">Swimlanes over time</a></li><li><a href="#software">Software</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#waveforms">Waveforms</a></li><li><a href="#processor">Processors, caches and address translation</a></li><li><a href="#headers">Headers</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#plots">Plots</a></li><li><a href="#calculations">Calculations with labelled numbers</a></li><li><a href="#tables">Tables</a></li><li><a href="#stacks">Stacked parts</a></li><li><a href="#blocks">Blocks, states and sketches</a></li><li><a href="#quizzes">Quizzes: answer inside the figure</a></li><li><a href="#design">How Clean Figures works</a></li></ol></nav>
+<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#swimlanes">Swimlanes over time</a></li><li><a href="#software">Software</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#waveforms">Waveforms</a></li><li><a href="#processor">Processors, caches and address translation</a></li><li><a href="#headers">Headers</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#plots">Plots</a></li><li><a href="#calculations">Calculations with labelled numbers</a></li><li><a href="#tables">Tables</a></li><li><a href="#notes">Side notes</a></li><li><a href="#stacks">Stacked parts</a></li><li><a href="#blocks">Blocks, states and sketches</a></li><li><a href="#quizzes">Quizzes: answer inside the figure</a></li><li><a href="#design">How Clean Figures works</a></li></ol></nav>
 <p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server).</p>
-<p class="flavour"><label>Colours of this page: <select autocomplete="off" onchange="this.value ? document.documentElement.dataset.theme = this.value : delete document.documentElement.dataset.theme">
-<option value="">black and white, light or dark like your system</option>
-<option value="catppuccin-latte">Catppuccin Latte</option>
-<option value="catppuccin-frappe">Catppuccin Frappé</option>
-<option value="catppuccin-macchiato">Catppuccin Macchiato</option>
-<option value="catppuccin-mocha">Catppuccin Mocha</option>
-</select></label></p>
+<fieldset class="flavour" onchange="event.target.value ? document.documentElement.dataset.theme = event.target.value : delete document.documentElement.dataset.theme">
+<legend>Colours of this page</legend>
+<label><input type="radio" name="flavour" value="" autocomplete="off" checked>Black and white</label>
+<label><input type="radio" name="flavour" value="catppuccin-latte" autocomplete="off">Catppuccin Latte</label>
+<label><input type="radio" name="flavour" value="catppuccin-frappe" autocomplete="off">Frappé</label>
+<label><input type="radio" name="flavour" value="catppuccin-macchiato" autocomplete="off">Macchiato</label>
+<label><input type="radio" name="flavour" value="catppuccin-mocha" autocomplete="off">Mocha</label>
+</fieldset>
 <h2 id="swimlanes">Swimlanes over time</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/swimlanes.py">examples/swimlanes.py</a></p>
 <h3>An interrupt wakes a task</h3>
@@ -890,8 +897,8 @@ a { color: inherit; }
 </figure>
 
 <h3>Memory map of a small firmware</h3>
-<figure class="diagram" style="--min:635px">
-<svg class="dia" viewBox="-97 -34 710 514" style="max-width:710px" role="img" aria-labelledby="memory-map-t memory-map-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:649px">
+<svg class="dia" viewBox="-112 -34 725 514" style="max-width:725px" role="img" aria-labelledby="memory-map-t memory-map-d" xmlns="http://www.w3.org/2000/svg">
 <title id="memory-map-t">Memory map of a small firmware</title>
 <desc id="memory-map-d">Flash, from address 0x0000_0000 up: vector table, code from 0x0000_0400, constants from 0x0003_0000, initial values from 0x0003_8000, unused from 0x0003_9000 to the end at 0x0008_0000. SRAM, from address 0x2000_0000 up: .data, .bss from 0x2000_1000, heap from 0x2000_3000 to 0x2000_6000, free memory up to 0x2001_F000, stack up to the end at 0x2002_0000. The startup code copies the initial values from flash to .data. The stack grows down and the heap grows up.</desc>
 <text class="name" x="75" y="-14" text-anchor="middle">Flash, 512 KB</text>
@@ -1914,8 +1921,8 @@ a { color: inherit; }
 <h2 id="headers">Headers</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/headers.py">examples/headers.py</a></p>
 <h3>PCI configuration space: header of a device</h3>
-<figure class="diagram" style="--min:625px">
-<svg class="dia" viewBox="-49 -28 698 517" style="max-width:698px" role="img" aria-labelledby="pci-config-t pci-config-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:630px">
+<svg class="dia" viewBox="-55 -28 704 517" style="max-width:704px" role="img" aria-labelledby="pci-config-t pci-config-d" xmlns="http://www.w3.org/2000/svg">
 <title id="pci-config-t">PCI configuration space: header of a device</title>
 <desc id="pci-config-d">Sixteen rows of 32 bits, bit 31 at the left, at the offsets 0x00 to 0x3C. 0x00: Device ID, Vendor ID. 0x04: Status, Command. 0x08: Class code, Revision ID. 0x0C: BIST, Header type, Latency timer, Cache line size. 0x10: Base address register 0. 0x14: Base address register 1. 0x18: Base address register 2. 0x1C: Base address register 3. 0x20: Base address register 4. 0x24: Base address register 5. 0x28: CardBus CIS pointer. 0x2C: Subsystem ID, Subsystem vendor ID. 0x30: Expansion ROM base address. 0x34: reserved, Capabilities pointer. 0x38: reserved. 0x3C: Max latency, Min grant, Interrupt pin, Interrupt line.</desc>
 <text class="small" x="3" y="-8" text-anchor="start">31</text>
@@ -2271,7 +2278,7 @@ a { color: inherit; }
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/plots.py">examples/plots.py</a></p>
 <h3>RC step response</h3>
 <figure class="diagram" style="--min:591px">
-<svg class="dia" viewBox="-48 -15 660 333" style="max-width:660px" role="img" aria-labelledby="rc-step-t rc-step-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-48 -15 661 333" style="max-width:661px" role="img" aria-labelledby="rc-step-t rc-step-d" xmlns="http://www.w3.org/2000/svg">
 <title id="rc-step-t">RC step response</title>
 <desc id="rc-step-d">Capacitor voltage from 0 to 5 ms for a 5 V step, with R = 10 kΩ and C = 100 nF. It is 0 V at 0 ms, 3.16 V at 1 ms, 4.32 V at 2 ms, 4.75 V at 3 ms, 4.91 V at 4 ms and 4.97 V at 5 ms.</desc>
 <path class="grid" fill="none" d="M 120 260 L 120 0"/>
@@ -2435,7 +2442,7 @@ a { color: inherit; }
 
 <h3>Step response for three damping ratios</h3>
 <figure class="diagram" style="--min:608px">
-<svg class="dia" viewBox="-63 -39 679 377" style="max-width:679px" role="img" aria-labelledby="damping-t damping-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-63 -39 680 377" style="max-width:680px" role="img" aria-labelledby="damping-t damping-d" xmlns="http://www.w3.org/2000/svg">
 <title id="damping-t">Step response for three damping ratios</title>
 <desc id="damping-d">Step response of a second-order system with final value 1, against ω0 times t from 0 to 15. Damping ratio 0.2 rises to 1.53 at 3.2 and rings. Damping ratio 0.7 peaks at 1.05 at 4.4. Damping ratio 2 does not overshoot and reaches 0.98 at 15.</desc>
 <path class="grid" fill="none" d="M 120 280 L 120 0"/>
@@ -2498,8 +2505,8 @@ a { color: inherit; }
 </figure>
 
 <h3>Histogram of resistor values</h3>
-<figure class="diagram" style="--min:617px">
-<svg class="dia" viewBox="-63 -15 690 333" style="max-width:690px" role="img" aria-labelledby="histogram-t histogram-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:621px">
+<svg class="dia" viewBox="-63 -15 694 333" style="max-width:694px" role="img" aria-labelledby="histogram-t histogram-d" xmlns="http://www.w3.org/2000/svg">
 <title id="histogram-t">Histogram of resistor values</title>
 <desc id="histogram-d">1,000 simulated resistors in bins of 10 Ω from 900 to 1,100 Ω. Parts in each bin, from the lowest: 0, 0, 2, 4, 16, 37, 71, 96, 112, 159, 154, 144, 98, 49, 32, 17, 7, 2, 0, 0. 48 parts are below 950 or above 1,050 Ω.</desc>
 <path class="grid" fill="none" d="M 0 195 L 600 195"/>
@@ -2578,8 +2585,8 @@ a { color: inherit; }
 </figure>
 
 <h3>Shmoo plot: supply voltage and clock frequency</h3>
-<figure class="diagram" style="--min:591px">
-<svg class="dia" viewBox="-63 -39 660 403" style="max-width:660px" role="img" aria-labelledby="shmoo-t shmoo-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:593px">
+<svg class="dia" viewBox="-63 -39 663 403" style="max-width:663px" role="img" aria-labelledby="shmoo-t shmoo-d" xmlns="http://www.w3.org/2000/svg">
 <title id="shmoo-t">Shmoo plot: supply voltage and clock frequency</title>
 <desc id="shmoo-d">Pass/fail map for supply voltages from 0.80 to 1.20 V and clock frequencies from 160 to 320 MHz. The highest passing frequency is 180 MHz at 0.80 V, 220 MHz at 0.90 V, 250 MHz at 1.00 V, 280 MHz at 1.10 V and 300 MHz at 1.20 V. The nominal setting is 1.00 V and 200 MHz.</desc>
 <path class="wave" fill="none" d="M 0 0 L 0 306 L 588 306"/>
@@ -2656,8 +2663,8 @@ a { color: inherit; }
 </figure>
 
 <h3>Gain of an RC low-pass filter on a logarithmic axis</h3>
-<figure class="diagram" style="--min:617px">
-<svg class="dia" viewBox="-63 -15 690 353" style="max-width:690px" role="img" aria-labelledby="low-pass-t low-pass-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:621px">
+<svg class="dia" viewBox="-63 -15 694 353" style="max-width:694px" role="img" aria-labelledby="low-pass-t low-pass-d" xmlns="http://www.w3.org/2000/svg">
 <title id="low-pass-t">Gain of an RC low-pass filter on a logarithmic axis</title>
 <desc id="low-pass-d">Gain in dB against frequency from 1 Hz to 100 kHz on a logarithmic axis, for R = 10 kΩ and C = 100 nF. The gain is 0 dB at low frequency, −3 dB at 159 Hz, −16 dB at 1 kHz, −36 dB at 10 kHz and −56 dB at 100 kHz.</desc>
 <path class="grid" fill="none" d="M 36.1 280 L 36.1 0"/>
@@ -2845,6 +2852,14 @@ a { color: inherit; }
 <tr class="alt"><td class="text">1.5 mm²</td><td>0.46</td><td>0.92</td><td>1.83</td><td>2.75</td><td>3.67</td><td>4.59</td></tr>
 </tbody>
 </table></div>
+
+<h2 id="notes">Side notes</h2>
+<p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/notes.py">examples/notes.py</a></p>
+<h3>What a term means</h3>
+<div class="with-note"><p>A signal from another clock domain goes through two flip-flops in a row. The output of the first one can be undecided for a moment after the clock edge. The second one samples it a full clock period later, when it has almost certainly settled.</p><aside><b>Undecided</b>: the usual word is <i>metastable</i>. It can happen when the input changes within the setup and hold time.</aside></div>
+
+<h3>Where a number comes from</h3>
+<div class="with-note"><p>A cable of 20 m with copper wires of 0.75 mm² loses 9.2 V at 10 A. From a 12 V supply, only 2.8 V would reach the load. A thicker wire or a higher supply voltage solves this.</p><aside><b>20 m</b>: the current flows there and back, so the calculation uses 40 m of wire.</aside></div>
 
 <h2 id="stacks">Stacked parts</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/stacks.py">examples/stacks.py</a></p>
@@ -3619,8 +3634,8 @@ a { color: inherit; }
 </figure>
 
 <h3>From time to position in a Wave</h3>
-<figure class="diagram" style="--min:486px">
-<svg class="dia" viewBox="-63 -2 543 290" style="max-width:543px" role="img" aria-labelledby="design-scale-t design-scale-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:488px">
+<svg class="dia" viewBox="-63 -2 545 290" style="max-width:545px" role="img" aria-labelledby="design-scale-t design-scale-d" xmlns="http://www.w3.org/2000/svg">
 <title id="design-scale-t">From time to position in a Wave</title>
 <desc id="design-scale-d">The horizontal position over time, with the knots 0 ns at 0 px, 20 ns at 250 px, 80 ns at 370 px and 100 ns at 620 px. Between two knots the line is straight.</desc>
 <path class="grid" fill="none" d="M 92 230 L 92 13"/>

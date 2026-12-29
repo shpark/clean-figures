@@ -27,6 +27,7 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `scripts/beside.js` | JavaScript | Hides the contents list beside the text while a wide block passes. `finish.py` puts it into pages that need it |
 | `assets/quiz.css` | CSS | The look of the quizzes |
 | `assets/clean-figures.css` | CSS | All line widths, letter sizes, greys and colours, a table style for pages that have none, and a thin box around `<details>` |
+| `assets/catppuccin.css`, `assets/catppuccin-fonts.css` | CSS | Four colour themes, and their fonts inside a file |
 | `SKILL.md` | Text | Tells an AI agent which figure to choose, and the style rules |
 | `examples/` | Python | The gallery. `build.py` draws it and writes `index.html` |
 | `tests/same.mjs` | JavaScript | Compares the two libraries |
@@ -88,7 +89,7 @@ SVG files contain only the light values, and paper gets them too.
 
 ### Colour themes
 
-A theme is a second CSS file that sets variables and never touches a class of the figures: `--figure-bg`, the text colour, `color-scheme`, and `--figure-blue`, `--figure-orange` and `--figure-red`. The greys follow by themselves, because they are the text colour made partly transparent. `catppuccin.css` does this for four flavours. It is a separate file, so pages without a theme, mdBooks and SVG files do not change.
+A theme is a second CSS file that sets variables and never touches a class of the figures: `--figure-bg`, the text colour, `color-scheme`, `--figure-font`, and `--figure-blue`, `--figure-orange` and `--figure-red`. The greys follow by themselves, because they are the text colour made partly transparent. `catppuccin.css` does this for four flavours. It is a separate file, so pages without a theme, mdBooks and SVG files do not change.
 
 ## Keeping both languages the same
 

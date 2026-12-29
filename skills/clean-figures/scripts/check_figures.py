@@ -26,6 +26,8 @@ for(const l of L){const C=B.filter(r=>l.compareDocumentPosition(r[0])&4).map(r=>
 for(const t of hit)o.push(id+' LINE THROUGH TEXT '+t)}});
 return [document.querySelectorAll('figure.diagram').length,o]}"""
 
+FONTS = "document.fonts.ready.then(() => 0)"      # a web font can come after the page, and changes every width
+
 args = argparse.ArgumentParser()
 args.add_argument("pages", nargs="+")
 args.add_argument("--shots", type=Path)
@@ -40,6 +42,7 @@ with sync_playwright() as p:
         for width in (1200, 390):
             page = browser.new_page(viewport={"width": width, "height": 850})
             page.goto(address)
+            page.evaluate(FONTS)
             count, problems = page.evaluate(JS)
             if not count:
                 problems.append("NO FIGURES: only inline <figure class=\"diagram\"> is checked, not images")
@@ -50,6 +53,7 @@ with sync_playwright() as p:
             args.shots.mkdir(parents=True, exist_ok=True)
             page = browser.new_page(viewport={"width": width, "height": 850}, color_scheme=scheme)
             page.goto(address)
+            page.evaluate(FONTS)
             shot = args.shots / f"{file.stem}-{look}.png"
             page.screenshot(path=shot, full_page=True)
             print("picture:", shot)

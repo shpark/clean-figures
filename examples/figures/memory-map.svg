@@ -1,4 +1,4 @@
-<svg width="710" height="514" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-97 -34 710 514" role="img" aria-labelledby="memory-map-t memory-map-d" xmlns="http://www.w3.org/2000/svg">
+<svg width="725" height="514" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-112 -34 725 514" role="img" aria-labelledby="memory-map-t memory-map-d" xmlns="http://www.w3.org/2000/svg">
 <title id="memory-map-t">Memory map of a small firmware</title>
 <desc id="memory-map-d">Flash, from address 0x0000_0000 up: vector table, code from 0x0000_0400, constants from 0x0003_0000, initial values from 0x0003_8000, unused from 0x0003_9000 to the end at 0x0008_0000. SRAM, from address 0x2000_0000 up: .data, .bss from 0x2000_1000, heap from 0x2000_3000 to 0x2000_6000, free memory up to 0x2001_F000, stack up to the end at 0x2002_0000. The startup code copies the initial values from flash to .data. The stack grows down and the heap grows up.</desc>
 <style>
@@ -24,7 +24,7 @@
 .dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
 .dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
 </style>
-<rect x="-97" y="-34" width="710" height="514" fill="#fff"/>
+<rect x="-112" y="-34" width="725" height="514" fill="#fff"/>
 <text class="name" x="75" y="-14" text-anchor="middle">Flash, 512 KB</text>
 <text class="name" x="385" y="-14" text-anchor="middle">SRAM, 128 KB</text>
 <rect class="bar" x="0" y="0" width="150" height="264"/>

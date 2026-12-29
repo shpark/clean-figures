@@ -396,7 +396,7 @@ export class Fig {
   // text
   text(x, y, s, ...more) {
     const { anchor, cls, turn } = options(more, { anchor: "middle", cls: "", turn: false });
-    const w = [...s.replace(/\{([^_}]+)_([^}]+)\}/g, "$1$2")].length * (cls.includes("small") ? 6.4 : 7.4) + 5.6 * full(s);
+    const w = [...s.replace(/\{([^_}]+)_([^}]+)\}/g, "$1$2")].length * (cls.includes("small") ? 6.4 : cls.includes("num") ? 8.8 : 7.4) + 5.6 * full(s);      // num: digits and addresses, wide in many fonts
     if (turn) {
       this._see([x - 11, y - w / 2], [x + 5, y + w / 2]);
     } else {

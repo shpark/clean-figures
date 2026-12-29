@@ -1,4 +1,4 @@
-<svg width="543" height="290" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-63 -2 543 290" role="img" aria-labelledby="design-scale-t design-scale-d" xmlns="http://www.w3.org/2000/svg">
+<svg width="545" height="290" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-63 -2 545 290" role="img" aria-labelledby="design-scale-t design-scale-d" xmlns="http://www.w3.org/2000/svg">
 <title id="design-scale-t">From time to position in a Wave</title>
 <desc id="design-scale-d">The horizontal position over time, with the knots 0 ns at 0 px, 20 ns at 250 px, 80 ns at 370 px and 100 ns at 620 px. Between two knots the line is straight.</desc>
 <style>
@@ -24,7 +24,7 @@
 .dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
 .dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
 </style>
-<rect x="-63" y="-2" width="543" height="290" fill="#fff"/>
+<rect x="-63" y="-2" width="545" height="290" fill="#fff"/>
 <path class="grid" fill="none" d="M 92 230 L 92 13"/>
 <path class="grid" fill="none" d="M 368 230 L 368 13"/>
 <path class="grid" fill="none" d="M 460 230 L 460 13"/>

@@ -17,6 +17,7 @@
   max-height: clamp(0px, (var(--min) - 100cqw) * 999, 3.2em); }
 /* One style for all figures, like a datasheet: one letter size, one line width, black and grey first. */
 .dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+svg.dia text { font-family: var(--figure-font, "Open Sans", system-ui, sans-serif); }   /* a theme may set the font; SVG files do not get this line */
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
 .dia .small, .dia .sub { font-size: 12px; }
@@ -77,8 +78,8 @@ details[open]:not(.quiz details) > summary { margin-bottom: 0; }
 .toc ol { margin: 4px 0 0; padding-left: 2.2em; }   /* room for two digits: beside the text, what stands out is cut */
 .toc ol.own { list-style: none; padding-left: 0; }   /* the headings bring their own numbers */
 .toc li { margin: 5px 0; }
-.toc a { color: inherit; text-decoration: none; }
-.toc a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+nav.toc a { color: inherit; text-decoration: none; }   /* nav: stronger than the link colour of catppuccin.css, which loads later */
+nav.toc a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
 h2[id] { scroll-margin-top: 16px; }
 @media screen and (min-width: 1400px) {
   .toc:not(.in-text) { position: fixed; top: 32px; right: calc(50% + 434px); width: 200px; margin: 0; padding: 0; border: 0; max-height: calc(100vh - 64px); overflow-y: auto; }

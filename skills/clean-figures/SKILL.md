@@ -196,7 +196,7 @@ When colour is justified:
 - Colour never carries the meaning alone. A label, a dash or the caption says the same, so the figure still works in black-and-white print and for colour-blind readers.
 
 ## Colour themes
-`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. Choose the flavour with `data-theme` on `<html>`:
+`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. It also sets the fonts: Lexend for headings, Atkinson Hyperlegible Next for text and figure labels, Geist Mono for code. `assets/catppuccin-fonts.css` brings these fonts inside the file; load it too. Choose the flavour with `data-theme` on `<html>`:
 
 | `data-theme` | Look |
 |---|---|
@@ -215,8 +215,8 @@ This makes one file that needs nothing beside it. It is also the page for the ch
 ```sh
 A=PATH/TO/clean-figures/assets
 { echo '<!doctype html><html lang="en" data-theme="catppuccin-latte"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TITLE</title><style>'
-  cat $A/clean-figures.css $A/catppuccin.css
-  echo 'body{font:16px/1.5 "Open Sans",system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px}</style><h1>TITLE</h1>'
+  cat $A/clean-figures.css $A/catppuccin-fonts.css $A/catppuccin.css
+  echo 'body{font-size:16px;line-height:1.5;max-width:760px;margin:20px auto;padding:0 12px}</style><h1>TITLE</h1>'
   cat figures/*.html; } > page.html
 python3 PATH/TO/clean-figures/scripts/finish.py page.html
 ```

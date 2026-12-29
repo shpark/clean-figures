@@ -1,7 +1,8 @@
 /* Catppuccin colours (https://catppuccin.com, palette 1.8.0, MIT) for a page and its figures, tables and quizzes.
    Load it after clean-figures.css and quiz.css, and choose a flavour: <html data-theme="catppuccin-latte">.
    Latte is light; frappe, macchiato and mocha are dark, from the least to the most. The flavour is fixed: it does not follow the system of the reader.
-   Only colours stand here. orange is the peach of Catppuccin. SVG files stay black on white. */
+   Fonts: Lexend for headings, Atkinson Hyperlegible Next for text and figures, Geist Mono for code. catppuccin-fonts.css brings them; without it, a page takes them from the system or falls back.
+   orange is the peach of Catppuccin. SVG files stay black on white. */
 [data-theme="catppuccin-latte"] { color-scheme: light; --figure-bg: #eff1f5; --ink: #4c4f69; --panel: #e6e9ef; --edge: #bcc0cc;
   --figure-blue: #1e66f5; --figure-orange: #fe640b; --figure-red: #d20f39; }
 [data-theme="catppuccin-frappe"] { color-scheme: dark; --figure-bg: #303446; --ink: #c6d0f5; --panel: #292c3c; --edge: #51576d;
@@ -10,7 +11,12 @@
   --figure-blue: #8aadf4; --figure-orange: #f5a97f; --figure-red: #ed8796; }
 [data-theme="catppuccin-mocha"] { color-scheme: dark; --figure-bg: #1e1e2e; --ink: #cdd6f4; --panel: #181825; --edge: #45475a;
   --figure-blue: #89b4fa; --figure-orange: #fab387; --figure-red: #f38ba8; }
-[data-theme^="catppuccin-"] { --links: var(--figure-blue); background: var(--figure-bg); color: var(--ink); }
+[data-theme^="catppuccin-"] { --links: var(--figure-blue); background: var(--figure-bg); color: var(--ink);
+  --figure-font: "Atkinson Hyperlegible Next", "Open Sans", system-ui, sans-serif; }
+[data-theme^="catppuccin-"] body { font-family: var(--figure-font); }
+[data-theme^="catppuccin-"] :is(h1, h2, h3, h4, .toc b) { font-family: Lexend, var(--figure-font); }
+[data-theme^="catppuccin-"] :is(pre, code, kbd, samp) { font-family: "Geist Mono", ui-monospace, monospace; }
+:where([data-theme^="catppuccin-"]) :where(pre, :not(pre) > code, kbd, samp) { font-size: .9em; }
 [data-theme^="catppuccin-"] a { color: var(--links); }
 [data-theme^="catppuccin-"] :is(pre, code) { background: var(--panel); border-radius: 4px; }
 [data-theme^="catppuccin-"] :is(hr, blockquote) { border-color: var(--edge); }

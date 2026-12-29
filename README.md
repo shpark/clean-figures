@@ -184,10 +184,11 @@ mdBook and GitHub have their own table style. Write a normal Markdown table ther
 <!doctype html>
 <html data-theme="catppuccin-latte">
 <link rel="stylesheet" href="skills/clean-figures/assets/clean-figures.css">
+<link rel="stylesheet" href="skills/clean-figures/assets/catppuccin-fonts.css">
 <link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
 ```
 
-`catppuccin-latte` is light. `catppuccin-frappe`, `catppuccin-macchiato` and `catppuccin-mocha` are dark. Without `data-theme` nothing changes. SVG files and paper stay black on white. The [examples page](https://shpark.github.io/clean-figures/) shows them all: choose one at its top.
+`catppuccin-latte` is light. `catppuccin-frappe`, `catppuccin-macchiato` and `catppuccin-mocha` are dark. The themes also set the fonts: Lexend for headings, Atkinson Hyperlegible Next for text and figures, and Geist Mono for code. `catppuccin-fonts.css` contains them (Latin letters, SIL Open Font License). Without `data-theme` nothing changes. SVG files and paper stay black on white. The [examples page](https://shpark.github.io/clean-figures/) shows them all: choose one at its top.
 
 An agent that uses the skill gives Latte to every standalone HTML page, unless you ask for another look. [SKILL.md](skills/clean-figures/SKILL.md#colour-themes) has a command that puts everything into one file.
 
@@ -272,4 +273,4 @@ python3 tests/beside.py
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The fonts in `catppuccin-fonts.css` are under the [SIL Open Font License](skills/clean-figures/assets/catppuccin-fonts-LICENSE.txt).

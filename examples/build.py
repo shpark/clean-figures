@@ -14,7 +14,7 @@ import cleanfig
 from finish import finish
 
 CHAPTERS = [("swimlanes", "Swimlanes over time"), ("software", "Software"), ("firmware", "Firmware"),
-            ("waveforms", "Waveforms"), ("processor", "Processors, caches and address translation"), ("headers", "Headers"), ("circuits", "Circuits"), ("plots", "Plots"), ("calculations", "Calculations with labelled numbers"), ("tables", "Tables"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches"), ("quizzes", "Quizzes: answer inside the figure"), ("design", "How Clean Figures works")]
+            ("waveforms", "Waveforms"), ("processor", "Processors, caches and address translation"), ("headers", "Headers"), ("circuits", "Circuits"), ("plots", "Plots"), ("calculations", "Calculations with labelled numbers"), ("tables", "Tables"), ("notes", "Side notes"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches"), ("quizzes", "Quizzes: answer inside the figure"), ("design", "How Clean Figures works")]
 body = []
 for module, heading in CHAPTERS:
     if not (HERE / f"{module}.py").exists():
@@ -28,6 +28,8 @@ for module, heading in CHAPTERS:
         body.append(f"<h3>{escape(entry[1])}</h3>\n{around(entry[0], html)}")
     for name, title, _, html, _ in getattr(source, "TABLES", []):
         body.append(f"<h3>{escape(title)}</h3>\n{html}")
+    for title, html in getattr(source, "NOTES", []):
+        body.append(f"<h3>{escape(title)}</h3>\n{html}")
 cleanfig.main(HERE / "figures")
 importlib.import_module("tables").write(HERE / "figures")
 page = f"""<!doctype html>
@@ -39,21 +41,28 @@ page = f"""<!doctype html>
 <link rel="stylesheet" href="skills/clean-figures/assets/quiz.css">
 <style>
 :root {{ color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }}
-@media print {{ :root {{ color-scheme: light; }} h2, h3, h2 + p {{ break-after: avoid; }} .flavour {{ display: none; }} }}
+@media print {{ :root {{ color-scheme: light; }} h2, h3, h2 + p {{ break-after: avoid; }} }}
 body {{ max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: var(--figure-bg); color: var(--ink); font: 16px/1.5 "Open Sans", system-ui, sans-serif; }}
 a {{ color: inherit; }}
+.flavour {{ border: 0; margin: 1em 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }}
+.flavour legend {{ padding: 0; margin-bottom: 4px; }}
+.flavour label {{ cursor: pointer; }}
+.flavour input {{ margin: 0 7px 0 0; accent-color: currentColor; }}
+@media print {{ .flavour {{ display: none; }} }}
 </style>
+<link rel="stylesheet" href="skills/clean-figures/assets/catppuccin-fonts.css">
 <link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
 <h1>Clean Figures: examples</h1>
 <p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
 <p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server).</p>
-<p class="flavour"><label>Colours of this page: <select autocomplete="off" onchange="this.value ? document.documentElement.dataset.theme = this.value : delete document.documentElement.dataset.theme">
-<option value="">black and white, light or dark like your system</option>
-<option value="catppuccin-latte">Catppuccin Latte</option>
-<option value="catppuccin-frappe">Catppuccin Frappé</option>
-<option value="catppuccin-macchiato">Catppuccin Macchiato</option>
-<option value="catppuccin-mocha">Catppuccin Mocha</option>
-</select></label></p>
+<fieldset class="flavour" onchange="event.target.value ? document.documentElement.dataset.theme = event.target.value : delete document.documentElement.dataset.theme">
+<legend>Colours of this page</legend>
+<label><input type="radio" name="flavour" value="" autocomplete="off" checked>Black and white</label>
+<label><input type="radio" name="flavour" value="catppuccin-latte" autocomplete="off">Catppuccin Latte</label>
+<label><input type="radio" name="flavour" value="catppuccin-frappe" autocomplete="off">Frappé</label>
+<label><input type="radio" name="flavour" value="catppuccin-macchiato" autocomplete="off">Macchiato</label>
+<label><input type="radio" name="flavour" value="catppuccin-mocha" autocomplete="off">Mocha</label>
+</fieldset>
 {chr(10).join(body)}
 <script src="skills/clean-figures/scripts/quiz.js"></script>
 </html>
