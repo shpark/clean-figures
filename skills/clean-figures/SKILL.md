@@ -72,8 +72,27 @@ This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/N
 - mdBook: list the CSS in `additional-css`, and write `{{#include figures/NAME.html}}` on its own line with an empty line before and after. Its dark themes work without further settings.
 - GitHub README: `![what it shows](figures/NAME.svg)`, with the caption as text below it, because the file does not contain it. An image cannot scroll on a phone: keep it below about 500 px wide if you can.
 
+## Side notes
+A side note holds what helps some readers at one place, but would interrupt the text: what a term means, where a number comes from, a small exception. Write one to three short sentences, and name the word it belongs to in bold at the start.
+
+```html
+<div class="with-note"><p>The text of the paragraph.</p><aside><b>Term</b>: what it means here.</aside></div>
+```
+
+- In a window of 1400 px or more, the note stands to the right of the text column, level with the first line of the block. In a narrow window it follows the block. So the text must not say "see right".
+- Several paragraphs or a table with one note: put them into one `<div>` before the `<aside>`. A note that is longer than its text leaves a gap below the text: shorten it, or wrap more of the text.
+- What every reader needs stays in the text. What is long goes into `<details>`.
+- At most one note for each block, and only a few on a page. The page needs one centred column of at most 820 px.
+
 ## Style rules
-- Units are pixels, at most 760 wide. Text is 14 px, about 7.4 px per letter: make boxes wide enough. `{V_DD}` gives a subscript in labels inside the picture only.
+- Units are pixels. Start with at most 760 wide: that fits a text column of about 780 px.
+- A block with figures may be wider than the text column when it needs the room: for two or more columns of figures, or for a figure that is too complex for 760 px, so that labels would be cut, broken over lines or left out. The text keeps its width.
+  - One large figure: call `f.wide()` first (`width=` of a `@waveform`), then draw up to 1200 px.
+  - Columns: put the figures into `<div class="side-by-side">`. `style="--column:440px"` sets the smallest width of a column (700 px without it), and `--max` the width of the block (1560 px).
+  - The CSS centres the block on the text column and lets it stand out on both sides. In a narrow window the columns go below each other, and a large figure scrolls.
+  - Use the room for content, not for longer lines and bigger empty boxes.
+  - This needs a page with one centred column. In an mdBook with a side bar and in a README, stay at 760 px.
+- Text is 14 px, about 7.4 px per letter: make boxes wide enough. `{V_DD}` gives a subscript in labels inside the picture only.
 - Lines are 1.6 px; axes, dimension lines and guides 1 px. One kind of arrowhead.
 - Black and grey first; see "Colour" below. The second curve is dashed (`cls="wave second"`), the third dotted (`cls="wave third"`). A label, the legend of a plot or the caption explains every grey area and every dashed line.
 - Bold only for names of blocks and states.

@@ -244,12 +244,17 @@ def n(v):
 
 
 class Fig:
-    """Plot, block diagram, state machine, circuit or sketch, in pixels, y down, at most 760 wide.
+    """Plot, block diagram, state machine, circuit or sketch, in pixels, y down, at most 760 wide, or 1200 after wide().
 
     svg() cuts the picture to its contents, so all margins are equal.
     """
     def __init__(self):
         self.o, self.xs, self.ys = [], [], []
+        self.most = 760
+
+    def wide(self):
+        """Allow up to 1200 px, for a figure that is hard to read in 760. The page shows it wider than the text column."""
+        self.most = 1200
 
     def _see(self, *pts):
         self.xs += [p[0] for p in pts]
@@ -554,7 +559,8 @@ class Fig:
     def svg(self, title_desc, ident):
         x0, y0 = int(min(self.xs) - PAD), int(min(self.ys) - PAD)
         w, h = int(max(self.xs) + PAD + 1) - x0, int(max(self.ys) + PAD + 1) - y0
-        assert w <= 780, f"{ident} is {w} px wide"
+        assert w <= self.most + 20, f"{ident} is {w} px wide"
+        self.width = w
         self.min = round(w * 680 / 760)
         return (f'<svg class="dia" viewBox="{x0} {y0} {w} {h}" style="max-width:{w}px" role="img" '
                 f'aria-labelledby="{ident}-t {ident}-d" xmlns="http://www.w3.org/2000/svg">\n{title_desc}\n' + "\n".join(self.o) + "\n</svg>")
@@ -593,7 +599,7 @@ def candidates(name, title, desc, draw, places=PLACES):
         try:
             f.svg("", ident)
         except AssertionError as e:
-            print(f"left out: {e}, the limit is 780")
+            print(f"left out: {e}, the limit is {f.most + 20}")
             continue
         figure(ident, f"{title}: {place}", desc, f"Legend: {place}")(lambda f, place=place: draw(f, place))
 
@@ -605,14 +611,15 @@ def render(entry):
     if wave:
         w = Wave(name, title, desc, wave[0], **wave[1])
         draw(w)
-        low, svg = 680 * w.width // 760, w.svg().rstrip()
+        low, size, svg = 680 * w.width // 760, w.width, w.svg().rstrip()
     else:
         f = Fig()
         draw(f)
         svg = f.svg(f'<title id="{name}-t">{escape(title)}</title>\n<desc id="{name}-d">{escape(desc)}</desc>', name)
-        low = f.min
+        low, size = f.min, f.width
+    wide, most = (" wide", f";--max:{size}px") if size > 780 else ("", "")
     below = f"<figcaption>{escape(caption)}</figcaption>\n" if caption else ""
-    html = f'<figure class="diagram" style="--min:{low}px">\n{svg}\n{below}</figure>\n'
+    html = f'<figure class="diagram{wide}" style="--min:{low}px{most}">\n{svg}\n{below}</figure>\n'
     assert "\n\n" not in html, f"{name}: an empty line would end the HTML block in Markdown"
     return html, svg
 

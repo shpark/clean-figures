@@ -261,7 +261,7 @@ python3 tests/quiz.py
 - No icons or animation, and no shaded or rotating 3D. Slanted line drawings of stacked parts are possible.
 - No circuit simulation, and no check that a figure is correct.
 - No import of netlists, waveform files or Mermaid, and no PNG or PDF files.
-- No figures wider than 760 px. Split them.
+- No single figure wider than 1,200 px, and none wider than 760 px without `f.wide()`. Split them.
 
 ## Licence
 

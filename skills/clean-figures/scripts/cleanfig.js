@@ -309,11 +309,16 @@ export class Wave {
 
 // ---------- everything else ----------
 
-/** Plot, block diagram, state machine, circuit or sketch, in pixels, y down, at most 760 wide.
+/** Plot, block diagram, state machine, circuit or sketch, in pixels, y down, at most 760 wide, or 1200 after wide().
     svg() cuts the picture to its contents, so all margins are equal. */
 export class Fig {
   constructor() {
-    Object.assign(this, { o: [], xs: [], ys: [] });
+    Object.assign(this, { o: [], xs: [], ys: [], most: 760 });
+  }
+
+  /** Allow up to 1200 px, for a figure that is hard to read in 760. The page shows it wider than the text column. */
+  wide() {
+    this.most = 1200;
   }
 
   _see(...pts) {
@@ -643,7 +648,8 @@ export class Fig {
   svg(titleDesc, ident) {
     const x0 = Math.trunc(Math.min(...this.xs) - PAD), y0 = Math.trunc(Math.min(...this.ys) - PAD);
     const w = Math.trunc(Math.max(...this.xs) + PAD + 1) - x0, h = Math.trunc(Math.max(...this.ys) + PAD + 1) - y0;
-    check(w <= 780, `${ident} is ${w} px wide`);
+    check(w <= this.most + 20, `${ident} is ${w} px wide`);
+    this.width = w;
     this.min = round(w * 680 / 760, 0);
     return `<svg class="dia" viewBox="${x0} ${y0} ${w} ${h}" style="max-width:${w}px" role="img" ` +
       `aria-labelledby="${ident}-t ${ident}-d" xmlns="http://www.w3.org/2000/svg">\n${titleDesc}\n${this.o.join("\n")}\n</svg>`;
@@ -661,19 +667,22 @@ export const waveform = (name, title, desc, caption, { scale, ...more }, draw) =
 /** One figure as [html, svg]: an HTML fragment for a page, and the bare svg element. */
 export function render([name, title, desc, caption, draw, wave]) {
   check(/^[A-Za-z0-9_-]+$/.test(name), `${name}: use only letters, digits, - and _ in a figure name`);
-  let low, svg;
+  let low, size, svg;
   if (wave) {
     const w = new Wave(name, title, desc, wave[0], wave[1]);
     draw(w);
     low = Math.floor(680 * w.width / 760);
+    size = w.width;
     svg = w.svg().trimEnd();
   } else {
     const f = new Fig();
     draw(f);
     svg = f.svg(`<title id="${name}-t">${escape(title)}</title>\n<desc id="${name}-d">${escape(desc)}</desc>`, name);
     low = f.min;
+    size = f.width;
   }
-  const html = `<figure class="diagram" style="--min:${low}px">\n${svg}\n${caption ? `<figcaption>${escape(caption)}</figcaption>\n` : ""}</figure>\n`;
+  const [wide, most] = size > 780 ? [" wide", `;--max:${size}px`] : ["", ""];
+  const html = `<figure class="diagram${wide}" style="--min:${low}px${most}">\n${svg}\n${caption ? `<figcaption>${escape(caption)}</figcaption>\n` : ""}</figure>\n`;
   check(!html.includes("\n\n"), `${name}: an empty line would end the HTML block in Markdown`);
   return [html, svg];
 }

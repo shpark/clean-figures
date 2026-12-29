@@ -5,6 +5,12 @@
 .diagram { --min: 680px; container-type: inline-size; margin: 1.5em 0; overflow-x: auto; }
 .diagram svg { display: block; width: 100%; min-width: var(--min); height: auto; color: inherit; }
 .diagram figcaption { font-size: .85em; opacity: .85; margin-top: .4em; position: sticky; left: 0; }
+/* Blocks wider than a centred text column. They leave it on both sides, as far as the window allows; the text keeps its width.
+   .wide: one large figure, see Fig.wide(). .side-by-side: figures in two or more columns, and below each other in a narrow window. */
+.diagram.wide, .side-by-side { width: min(var(--max, 1560px), 100vw - 28px); margin-left: 50%; transform: translateX(-50%); }
+.diagram.wide figcaption { max-width: 760px; margin-inline: auto; }
+.side-by-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column, 700px)), 1fr)); gap: 0 40px; }
+.side-by-side > .diagram.wide { width: auto; margin-left: 0; transform: none; }   /* stays in its column, and scrolls there */
 /* Scroll hint. Its height is 0 unless the column (100cqw) is narrower than --min. */
 .diagram::before { content: "Scroll sideways to see the whole figure."; content: "Scroll sideways to see the whole figure." / "";
   display: block; overflow: hidden; position: sticky; left: 0; font-size: .85em; line-height: 1.6; font-style: italic;
@@ -66,4 +72,15 @@ details[open]:not(.quiz details) > summary { margin-bottom: 0; }
   .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; color-scheme: light; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }
   .diagram::before { display: none; }
   .scroll:has(> table.data) { overflow: visible; }   /* paper cannot scroll: the browser makes the page smaller */
+}
+/* Side note: <div class="with-note"><p>text</p><aside>note</aside></div>. In a wide window the note stands in the free space to the right of a centred
+   text column, level with the first line. In a narrow window it follows the text. Several paragraphs or a table: put them into one <div> before the <aside>. */
+.with-note { margin: 1em 0; }
+.with-note > :first-child { margin-block: 0; }
+.with-note > :is(div, aside) > :first-child { margin-top: 0; }
+.with-note > :is(div, aside) > :last-child { margin-bottom: 0; }
+.with-note > aside { margin-top: .7em; padding-left: 12px; border-left: 1px solid; font-size: .82em; line-height: 1.6; color: color-mix(in srgb, currentColor 78%, transparent); }
+@media (min-width: 1400px) {
+  .with-note { display: grid; grid-template-columns: 100% 240px; column-gap: 28px; align-items: start; }
+  .with-note > aside { margin-top: .25em; }
 }
