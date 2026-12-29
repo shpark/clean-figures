@@ -67,6 +67,23 @@ table.data th small { display: block; font-size: .8em; font-weight: 400; opacity
 details:not(.quiz details) { margin: 20px 0; border: 1px solid; padding: 8px 14px; }
 details:not(.quiz details) > summary { cursor: pointer; margin: -8px -14px; padding: 8px 14px; }
 details[open]:not(.quiz details) > summary { margin-bottom: 0; }
+/* <p class="updated">Last updated: 2026-01-31 14:00 UTC</p> right below the h1. scripts/finish.py writes it. */
+.updated { font-size: 13px; margin: 0 0 1.2em; opacity: .75; }
+/* Contents list: <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#id">heading</a></li></ol></nav> after the first paragraph. scripts/finish.py writes it.
+   In a wide window it stands in the free space to the left of a centred text column of at most 820 px, and stays there while the reader scrolls.
+   class="toc in-text": it stays in the text, for a page with a block that is wider than the text and would pass under it. scripts/beside.js takes in-text away again. */
+.toc { margin: 1.6em 0; padding: 10px 0; border-block: 1px solid; font-size: .88em; line-height: 1.5; }
+.toc b { font-weight: 600; }
+.toc ol { margin: 4px 0 0; padding-left: 2.2em; }   /* room for two digits: beside the text, what stands out is cut */
+.toc ol.own { list-style: none; padding-left: 0; }   /* the headings bring their own numbers */
+.toc li { margin: 5px 0; }
+.toc a { color: inherit; text-decoration: none; }
+.toc a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+h2[id] { scroll-margin-top: 16px; }
+@media screen and (min-width: 1400px) {
+  .toc:not(.in-text) { position: fixed; top: 32px; right: calc(50% + 434px); width: 200px; margin: 0; padding: 0; border: 0; max-height: calc(100vh - 64px); overflow-y: auto; }
+}
+@media screen and (min-width: 1400px) { .toc.away { visibility: hidden; } }      /* scripts/beside.js sets it */
 /* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
 @media print {
   .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; color-scheme: light; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }

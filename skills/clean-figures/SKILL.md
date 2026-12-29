@@ -14,6 +14,7 @@ Everything needed is in this folder:
 - `assets/clean-figures.css`: the style of the figures, of tables (see "Tables" below) and of `<details>` (see "Text to open"). Load it once per page.
 - `assets/catppuccin.css`: the four Catppuccin colour themes. Latte is the default for standalone HTML pages, see "Colour themes" below.
 - `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
+- `scripts/finish.py`: adds "Last updated" and a contents list to a standalone page, see "Contents and date" below. It puts `scripts/beside.js` into a page with wide blocks.
 - `scripts/check_figures.py`: finds label problems, and quizzes that were not built, in a browser.
 
 ## Choose the kind of figure
@@ -173,6 +174,14 @@ Put what only some readers need (how to repeat a test, a list of serial numbers,
 </details>
 ```
 
+## Contents and date
+A standalone HTML page says when it was last changed, and a long one has a contents list. `python3 scripts/finish.py page.html` adds what is missing. A script that builds the page can call `finish(page)` before it writes the file. Do not write either by hand, and no CSS for them in the page. In mdBook and on GitHub use neither: they have their own.
+
+- The date stands right below the title. If the title already has a line below it, draw no second one above the date. A paragraph `<p class="meta">` below the title (author, version, link to the source) gets the date at its end.
+- The list appears with four or more `h2`, and names only those. A shorter page needs none. Shorten a heading that needs more than two lines in the list, on the page too.
+- In a window of 1,400 px or more the list stands to the left of the text and stays there. In a narrow window it stays in the text, after the first paragraph.
+- This needs one centred column of at most 820 px. A block may stand out of the column: the list is then away while the block passes. `finish()` adds the script for it when the page has a `wide` figure or a `side-by-side` block, or `100vw` or `margin-left: calc(50% ...)` of its own. If the block is made wide in another way, or comes into the page later, write `<nav class="toc in-text">` yourself and load `scripts/beside.js` at the end of the page.
+
 ## Colour
 Always draw the figure in black and grey first, and look at it. Consider colour only in two cases:
 - One thing in the figure deserves a real highlight: the reader should see it before anything else.
@@ -207,8 +216,9 @@ This makes one file that needs nothing beside it. It is also the page for the ch
 A=PATH/TO/clean-figures/assets
 { echo '<!doctype html><html lang="en" data-theme="catppuccin-latte"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TITLE</title><style>'
   cat $A/clean-figures.css $A/catppuccin.css
-  echo 'body{font:16px/1.5 "Open Sans",system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px}</style>'
+  echo 'body{font:16px/1.5 "Open Sans",system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 12px}</style><h1>TITLE</h1>'
   cat figures/*.html; } > page.html
+python3 PATH/TO/clean-figures/scripts/finish.py page.html
 ```
 
 With quizzes, add `$A/quiz.css` before `$A/catppuccin.css`, and at the end of the page the text of `scripts/quiz.js` inside `<script>`.

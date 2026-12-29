@@ -252,6 +252,13 @@ Click every choice of every quiz, with the mouse, with the keyboard and in the f
 python3 tests/quiz.py
 ```
 
+Check the date and the contents list of standalone pages (`scripts/finish.py`). The second one needs Playwright:
+
+```sh
+python3 tests/contents.py
+python3 tests/beside.py
+```
+
 [docs/DESIGN.md](docs/DESIGN.md) explains how the kit is built: what Python does, what JavaScript does, and how they stay the same.
 
 ## What it does not do

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Draw all examples into examples/figures/ and make the gallery index.html. Run: python3 examples/build.py"""
+import datetime
 import importlib
+import subprocess
 import sys
 from html import escape
 from pathlib import Path
@@ -9,15 +11,15 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "skills" / "clean-figures" / "scripts")]
 import cleanfig
+from finish import finish
 
 CHAPTERS = [("swimlanes", "Swimlanes over time"), ("software", "Software"), ("firmware", "Firmware"),
             ("waveforms", "Waveforms"), ("processor", "Processors, caches and address translation"), ("headers", "Headers"), ("circuits", "Circuits"), ("plots", "Plots"), ("calculations", "Calculations with labelled numbers"), ("tables", "Tables"), ("stacks", "Stacked parts"), ("blocks", "Blocks, states and sketches"), ("quizzes", "Quizzes: answer inside the figure"), ("design", "How Clean Figures works")]
-body, chapters = [], []
+body = []
 for module, heading in CHAPTERS:
     if not (HERE / f"{module}.py").exists():
         continue
     start = len(cleanfig.FIGURES)
-    chapters.append(f'<a href="#{module}">{heading}</a>')
     source = importlib.import_module(module)
     around = getattr(source, "around", lambda name, html: html)   # quizzes.py puts a question around its figures
     body.append(f'<h2 id="{module}">{heading}</h2>\n<p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/{module}.py">examples/{module}.py</a></p>')
@@ -28,7 +30,7 @@ for module, heading in CHAPTERS:
         body.append(f"<h3>{escape(title)}</h3>\n{html}")
 cleanfig.main(HERE / "figures")
 importlib.import_module("tables").write(HERE / "figures")
-(HERE.parent / "index.html").write_text(f"""<!doctype html>
+page = f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
@@ -44,7 +46,6 @@ a {{ color: inherit; }}
 <link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
 <h1>Clean Figures: examples</h1>
 <p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
-<p>{" · ".join(chapters)}</p>
 <p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server).</p>
 <p class="flavour"><label>Colours of this page: <select autocomplete="off" onchange="this.value ? document.documentElement.dataset.theme = this.value : delete document.documentElement.dataset.theme">
 <option value="">black and white, light or dark like your system</option>
@@ -56,4 +57,7 @@ a {{ color: inherit; }}
 {chr(10).join(body)}
 <script src="skills/clean-figures/scripts/quiz.js"></script>
 </html>
-""", encoding="utf-8")
+"""
+# The date of the last commit of the examples, so that a build that changes nothing leaves index.html as it was.
+when = subprocess.run(["git", "log", "-1", "--format=%cI", "--", "examples/*.py"], cwd=HERE.parent, capture_output=True, text=True).stdout.strip()
+(HERE.parent / "index.html").write_text(finish(page, datetime.datetime.fromisoformat(when) if when else None), encoding="utf-8")
