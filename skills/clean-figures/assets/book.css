@@ -1,7 +1,7 @@
 /* mdBook 0.5 in the look of the figures: black and grey, light or dark. scripts/book.py loads it after clean-figures.css, components.css and quiz.css.
-   mdBook sets 1rem = 10 px. Headings are in Funnel Display. Its own fonts stay for the rest (Open Sans is also the font of the figures); Korean is in Pretendard, and in Sarasa Term K in code. */
+   mdBook sets 1rem = 10 px. Headings are in Funnel Display and code is in Geist Mono; arrows and other signs that it lacks come from Source Code Pro, which is as wide. The text stays in Open Sans, also the font of the figures; Korean is in Pretendard, and in Sarasa Term K in code. */
 html:is(.light, .rust, .coal, .navy, .ayu) {
-  --content-max-width: 780px; --mono-font: "Source Code Pro", "Sarasa Term K", Consolas, monospace;
+  --content-max-width: 780px; --mono-font: "Geist Mono", "Source Code Pro", "Sarasa Term K", Consolas, monospace;
   --bg: light-dark(#fff, #161923); --fg: light-dark(#111, #ccd); --ink: var(--fg); --figure-bg: var(--bg);
   --sidebar-bg: light-dark(#f5f5f5, #1d202b); --sidebar-fg: var(--fg); --sidebar-active: var(--fg); --sidebar-non-existant: light-dark(#666, #99a); --sidebar-header-border-color: currentColor; --sidebar-spacer: light-dark(#ddd, #333846);
   --links: light-dark(#1f5f94, #7dbbea); --inline-code-color: inherit; --icons: light-dark(#666, #99a); --icons-hover: var(--fg);

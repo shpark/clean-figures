@@ -317,7 +317,7 @@ When colour is justified:
 | `catppuccin-mocha` | dark, the deepest |
 
 - Use another flavour, or no theme, only when the user asks. "Dark" without a name means `catppuccin-mocha`.
-- GitHub and pages with their own look keep their own colours. An mdBook of `book.py` has these colours and this heading font too, but keeps its own fonts for text and code. `NAME.svg` files and paper stay black on white.
+- GitHub and pages with their own look keep their own colours. An mdBook of `book.py` has these colours and these fonts for headings and code too, but keeps its own font for text. `NAME.svg` files and paper stay black on white.
 - A theme only changes what ink, paper and the three highlights look like. The rules under "Colour" stay: a figure is still drawn in ink and grey first, with `blue`, `orange` and `red` as rare exceptions. Do not use other Catppuccin colours in figures. Only code and the components have more. Code: mauve, green, peach, yellow and blue. Components: a blue note, a yellow warning, a red danger, a green key point, mauve for the marked line and the open tab, and red and green lines in a change. The theme does this alone: write no colours in the page. The sign, the word and the plus or minus say the same.
 - The flavour is fixed, so the light and dark pictures of the checker look the same.
 

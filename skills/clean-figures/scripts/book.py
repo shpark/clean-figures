@@ -319,9 +319,9 @@ def build(book, out, draft=False, theme="catppuccin"):
         css = (["catppuccin-fonts-ko.css"] if korean else []) + CSS      # only the letters: Pretendard, and Sarasa Term K for code
         for f in [ASSETS / name for name in css] + [HERE / name for name in JS]:
             shutil.copy(f, work)
-        # the heading font alone, out of the file with all fonts of the themes
-        (work / "heading-font.css").write_text(re.search(r"^@font-face \{ font-family: 'Funnel Display'.*$", (ASSETS / "catppuccin-fonts.css").read_text(encoding="utf-8"), re.M)[0] + "\n", encoding="utf-8")
-        css.append("heading-font.css")
+        # the fonts of headings and code, out of the file with all fonts of the themes
+        (work / "book-fonts.css").write_text("\n".join(re.findall(r"^@font-face \{ font-family: '(?:Funnel Display|Geist Mono)'.*$", (ASSETS / "catppuccin-fonts.css").read_text(encoding="utf-8"), re.M)) + "\n", encoding="utf-8")
+        css.append("book-fonts.css")
         if tinted:
             (work / "theme-colours.css").write_text(catppuccin(), encoding="utf-8")
             css.append("theme-colours.css")

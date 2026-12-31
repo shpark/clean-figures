@@ -118,7 +118,11 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     page.goto(base + "02-blocked.html")
     check(page.locator(".quiz-choice").count() == 3, "a quiz was not built")
     page.goto(base + "index.html")
-    check(page.evaluate("document.fonts.ready.then(f => [...f].some(x => x.family.includes('Funnel Display') && x.status === 'loaded'))"), "the heading font is not loaded")
+    for name, family in (("index.html", "Funnel Display"), ("04-elements.html", "Geist Mono")):
+        page.goto(base + name)
+        check(page.evaluate("family => document.fonts.ready.then(f => [...f].some(x => x.family.includes(family) && x.status === 'loaded'))", family), f"{name}: {family} is not loaded")
+    check(page.evaluate("[...document.querySelectorAll('main code')].every(e => getComputedStyle(e).fontFamily.startsWith('\"Geist Mono\"'))"), "code is not in Geist Mono")
+    page.goto(base + "index.html")
     check(not page.locator("dl.terms").is_visible() and "3 terms" in page.locator("summary").first.inner_text(), "the glossary is not closed")
     check(page.locator("button.theme").count() == 5, "the menu does not have five themes")
     for word, expected in (("잠금", "한국어"), ("우편함", "한국어"), ("doorbell", "One mailbox")):
