@@ -1,5 +1,5 @@
 <figure class="diagram" style="--min:645px">
-<svg class="dia" viewBox="-8 -20 721 401" style="max-width:721px" role="img" aria-labelledby="control-register-t control-register-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -20 721 401" style="max-width:824px" role="img" aria-labelledby="control-register-t control-register-d" xmlns="http://www.w3.org/2000/svg">
 <title id="control-register-t">Control register of a serial port</title>
 <desc id="control-register-d">A 16-bit register. DIV: 8 bits, RW, 3 after reset. Bit clock = module clock / (2 × (DIV + 1)). MODE: 2 bits, RW, 0 after reset. Bit 7: clock level when idle. Bit 6: 0 = sample on the first edge, 1 = second. SIZE: 2 bits, RW, 0 after reset. Word length: 0 = 8, 1 = 16, 2 = 32 bits. 3 = not allowed. Reserved: 1 bit, R, 0 after reset. Reserved, write 0. DMA: 1 bit, RW, 0 after reset. 1 = request a DMA transfer for each word. IE: 1 bit, RW, 0 after reset. 1 = interrupt when a word is complete. EN: 1 bit, RW, 0 after reset. 1 = module on.</desc>
 <text class="name" x="0" y="0" text-anchor="start">CTRL, offset 0x00, reset value 0x0300</text>

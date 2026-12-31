@@ -679,7 +679,8 @@ export class Fig {
     check(w <= this.most + 20, `${ident} is ${w} px wide`);
     this.width = w;
     this.min = round(w * 680 / 760, 0);
-    return `<svg class="dia" viewBox="${x0} ${y0} ${w} ${h}" style="max-width:${w}px" role="img" ` +
+    const most = w > 780 ? w : round(w * 8 / 7, 0); // with room, a figure grows until its 14 px letters are 16 px, like the text of the page
+    return `<svg class="dia" viewBox="${x0} ${y0} ${w} ${h}" style="max-width:${most}px" role="img" ` +
       `aria-labelledby="${ident}-t ${ident}-d" xmlns="http://www.w3.org/2000/svg">\n${titleDesc}\n${this.o.join("\n")}\n</svg>`;
   }
 }

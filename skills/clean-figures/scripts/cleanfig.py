@@ -590,7 +590,8 @@ class Fig:
         assert w <= self.most + 20, f"{ident} is {w} px wide"
         self.width = w
         self.min = round(w * 680 / 760)
-        return (f'<svg class="dia" viewBox="{x0} {y0} {w} {h}" style="max-width:{w}px" role="img" '
+        most = w if w > 780 else round(w * 8 / 7)      # with room, a figure grows until its 14 px letters are 16 px, like the text of the page
+        return (f'<svg class="dia" viewBox="{x0} {y0} {w} {h}" style="max-width:{most}px" role="img" '
                 f'aria-labelledby="{ident}-t {ident}-d" xmlns="http://www.w3.org/2000/svg">\n{title_desc}\n' + "\n".join(self.o) + "\n</svg>")
 
 

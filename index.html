@@ -599,7 +599,7 @@ a { color: inherit; }
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/software.py">examples/software.py</a></p>
 <h3>Layers of a service</h3>
 <figure class="diagram" style="--min:667px">
-<svg class="dia" viewBox="-8 -8 745 385" style="max-width:745px" role="img" aria-labelledby="service-layers-t service-layers-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -8 745 385" style="max-width:851px" role="img" aria-labelledby="service-layers-t service-layers-d" xmlns="http://www.w3.org/2000/svg">
 <title id="service-layers-t">Layers of a service</title>
 <desc id="service-layers-d">Three layers in one process, from top to bottom. Entry points: web API, command line, timer jobs. Business rules: orders, stock, invoices. Clients: database client, broker client, mail client. Each layer calls the one below it. All three use the shared code: log, settings, metrics. Each client talks over the network to its own system: database, message broker, mail server.</desc>
 <rect class="wave" x="0" y="0" width="568" height="72"/>
@@ -668,7 +668,7 @@ a { color: inherit; }
 
 <h3>Pipeline with back pressure</h3>
 <figure class="diagram" style="--min:676px">
-<svg class="dia" viewBox="-8 2 755 207" style="max-width:755px" role="img" aria-labelledby="back-pressure-t back-pressure-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 2 755 207" style="max-width:863px" role="img" aria-labelledby="back-pressure-t back-pressure-d" xmlns="http://www.w3.org/2000/svg">
 <title id="back-pressure-t">Pipeline with back pressure</title>
 <desc id="back-pressure-d">A reader puts records into a queue with 8 slots. Three workers take records from it and pass results to one writer. 6 slots are full and 2 are empty. The queue tells the reader to pause when 6 slots are full and to resume when only 2 are full.</desc>
 <rect class="wave" x="0" y="82" width="100" height="56"/>
@@ -722,7 +722,7 @@ a { color: inherit; }
 
 <h3>Ring buffer</h3>
 <figure class="diagram" style="--min:691px">
-<svg class="dia" viewBox="-57 30 772 274" style="max-width:772px" role="img" aria-labelledby="ring-buffer-t ring-buffer-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-57 30 772 274" style="max-width:882px" role="img" aria-labelledby="ring-buffer-t ring-buffer-d" xmlns="http://www.w3.org/2000/svg">
 <title id="ring-buffer-t">Ring buffer</title>
 <desc id="ring-buffer-d">A buffer with 8 slots, drawn as a ring and as it lies in memory. Tail is 6 and head is 3. Slots 6, 7, 0, 1, 2 are full, from the oldest to the newest. Slots 3, 4 and 5 are empty.</desc>
 <path class="bar" d="M 150.0 38.0 A 112 112 0 0 1 229.2 70.8 L 193.8 106.2 A 62 62 0 0 0 150.0 88.0 Z"/>
@@ -776,7 +776,7 @@ a { color: inherit; }
 
 <h3>Search in an index tree</h3>
 <figure class="diagram" style="--min:683px">
-<svg class="dia" viewBox="-8 -8 763 233" style="max-width:763px" role="img" aria-labelledby="index-tree-t index-tree-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -8 763 233" style="max-width:872px" role="img" aria-labelledby="index-tree-t index-tree-d" xmlns="http://www.w3.org/2000/svg">
 <title id="index-tree-t">Search in an index tree</title>
 <desc id="index-tree-d">A tree with three levels. The root holds 50. The inner nodes hold 20, 35 and 65, 80. The leaves hold 5, 12; 20, 28; 35, 41; 50, 58; 65, 72; 80, 93. Each leaf points to the next one. The search for 72 goes from the root to the node 65, 80 and to the leaf 65, 72.</desc>
 <rect class="bar" x="369" y="0" width="76" height="32"/>
@@ -864,7 +864,7 @@ a { color: inherit; }
 
 <h3>Response time and load</h3>
 <figure class="diagram" style="--min:616px">
-<svg class="dia" viewBox="26 35 689 323" style="max-width:689px" role="img" aria-labelledby="queueing-delay-t queueing-delay-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="26 35 689 323" style="max-width:787px" role="img" aria-labelledby="queueing-delay-t queueing-delay-d" xmlns="http://www.w3.org/2000/svg">
 <title id="queueing-delay-t">Response time and load</title>
 <desc id="queueing-delay-d">Mean response time of one server against its load. Every request needs 10 ms of work on average. With varying work the response time is 20 ms at 50% load, 50 ms at 80% and 100 ms at 90%. With equal work it is 15 ms at 50%, 30 ms at 80% and 55 ms at 90%.</desc>
 <path class="grid" fill="none" d="M 202 300 L 202 50"/>
@@ -919,7 +919,7 @@ a { color: inherit; }
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/firmware.py">examples/firmware.py</a></p>
 <h3>Boot chain with checks</h3>
 <figure class="diagram" style="--min:427px">
-<svg class="dia" viewBox="-8 -8 477 463" style="max-width:477px" role="img" aria-labelledby="boot-chain-t boot-chain-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -8 477 463" style="max-width:545px" role="img" aria-labelledby="boot-chain-t boot-chain-d" xmlns="http://www.w3.org/2000/svg">
 <title id="boot-chain-t">Boot chain with checks</title>
 <desc id="boot-chain-d">Four stages from top to bottom. The boot ROM runs in ROM. It checks the first loader and starts it. The first loader runs in SRAM and sets up the DRAM. It checks the second loader and starts it. The second loader runs in DRAM. It checks the kernel and starts it. The kernel runs in DRAM and starts the tasks. If one of the three checks fails, that stage starts recovery mode instead.</desc>
 <rect class="wave" x="0" y="0" width="220" height="74"/>
@@ -966,7 +966,7 @@ a { color: inherit; }
 
 <h3>Memory map of a small firmware</h3>
 <figure class="diagram" style="--min:649px">
-<svg class="dia" viewBox="-112 -34 725 514" style="max-width:725px" role="img" aria-labelledby="memory-map-t memory-map-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-112 -34 725 514" style="max-width:829px" role="img" aria-labelledby="memory-map-t memory-map-d" xmlns="http://www.w3.org/2000/svg">
 <title id="memory-map-t">Memory map of a small firmware</title>
 <desc id="memory-map-d">Flash, from address 0x0000_0000 up: vector table, code from 0x0000_0400, constants from 0x0003_0000, initial values from 0x0003_8000, unused from 0x0003_9000 to the end at 0x0008_0000. SRAM, from address 0x2000_0000 up: .data, .bss from 0x2000_1000, heap from 0x2000_3000 to 0x2000_6000, free memory up to 0x2001_F000, stack up to the end at 0x2002_0000. The startup code copies the initial values from flash to .data. The stack grows down and the heap grows up.</desc>
 <text class="name" x="75" y="-14" text-anchor="middle">Flash, 512 KB</text>
@@ -1026,7 +1026,7 @@ a { color: inherit; }
 
 <h3>Control register of a serial port</h3>
 <figure class="diagram" style="--min:645px">
-<svg class="dia" viewBox="-8 -20 721 401" style="max-width:721px" role="img" aria-labelledby="control-register-t control-register-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -20 721 401" style="max-width:824px" role="img" aria-labelledby="control-register-t control-register-d" xmlns="http://www.w3.org/2000/svg">
 <title id="control-register-t">Control register of a serial port</title>
 <desc id="control-register-d">A 16-bit register. DIV: 8 bits, RW, 3 after reset. Bit clock = module clock / (2 × (DIV + 1)). MODE: 2 bits, RW, 0 after reset. Bit 7: clock level when idle. Bit 6: 0 = sample on the first edge, 1 = second. SIZE: 2 bits, RW, 0 after reset. Word length: 0 = 8, 1 = 16, 2 = 32 bits. 3 = not allowed. Reserved: 1 bit, R, 0 after reset. Reserved, write 0. DMA: 1 bit, RW, 0 after reset. 1 = request a DMA transfer for each word. IE: 1 bit, RW, 0 after reset. 1 = interrupt when a word is complete. EN: 1 bit, RW, 0 after reset. 1 = module on.</desc>
 <text class="name" x="0" y="0" text-anchor="start">CTRL, offset 0x00, reset value 0x0300</text>
@@ -1111,7 +1111,7 @@ a { color: inherit; }
 
 <h3>Watchdog resets a program that hangs</h3>
 <figure class="diagram" style="--min:612px">
-<svg class="dia" viewBox="-63 -8 684 276" style="max-width:684px" role="img" aria-labelledby="watchdog-t watchdog-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-63 -8 684 276" style="max-width:782px" role="img" aria-labelledby="watchdog-t watchdog-d" xmlns="http://www.w3.org/2000/svg">
 <title id="watchdog-t">Watchdog resets a program that hangs</title>
 <desc id="watchdog-d">The watchdog counts down from 100 ms. The program restarts it at 40, 80 and 120 ms, each time with 60 ms left. The program hangs at 150 ms. The watchdog reaches 0 at 220 ms and resets the chip for 30 ms. The program starts again at 250 ms and restarts the watchdog at 290 and 330 ms.</desc>
 <rect class="bar" x="0" y="0" width="270" height="28"/>
@@ -1226,7 +1226,7 @@ a { color: inherit; }
 
 <h3>Memory protection between tasks</h3>
 <figure class="diagram" style="--min:472px">
-<svg class="dia" viewBox="-8 -10 527 219" style="max-width:527px" role="img" aria-labelledby="memory-protection-t memory-protection-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -10 527 219" style="max-width:602px" role="img" aria-labelledby="memory-protection-t memory-protection-d" xmlns="http://www.w3.org/2000/svg">
 <title id="memory-protection-t">Memory protection between tasks</title>
 <desc id="memory-protection-d">Task A reads and writes its own memory, and reads the shared table. Its write to the memory of task B is stopped by the memory protection unit.</desc>
 <rect class="wave" x="0" y="70" width="120" height="60"/>
@@ -1491,7 +1491,7 @@ a { color: inherit; }
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/processor.py">examples/processor.py</a></p>
 <h3>Datapath of a pipelined CPU</h3>
 <figure class="diagram" style="--min:698px">
-<svg class="dia" viewBox="-10 -20 780 569" style="max-width:780px" role="img" aria-labelledby="cpu-datapath-t cpu-datapath-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-10 -20 780 569" style="max-width:891px" role="img" aria-labelledby="cpu-datapath-t cpu-datapath-d" xmlns="http://www.w3.org/2000/svg">
 <title id="cpu-datapath-t">Datapath of a pipelined CPU</title>
 <desc id="cpu-datapath-d">Five stages with the pipeline registers IF/ID, ID/EX, EX/MEM and MEM/WB between them. Fetch: a multiplexer chooses the next PC, either PC + 4 or a branch target. The PC addresses the instruction memory. Decode: the register file reads rs1 and rs2, the immediate is taken from the instruction, and the control unit makes the control signals. The hazard unit can stop the PC and IF/ID. Execute: two multiplexers choose between register values and forwarded results, a third one chooses the immediate, and the ALU calculates. An adder calculates the branch target. Memory: the ALU result is the address of the data memory. Write back: a multiplexer chooses the loaded data or the ALU result for the register file. The forwarding unit compares rs1 and rs2 with the rd of the two instructions ahead.</desc>
 <text class="name" x="93" y="0" text-anchor="middle">Fetch</text>
@@ -1692,7 +1692,7 @@ a { color: inherit; }
 
 <h3>Four instructions in a five-stage pipeline</h3>
 <figure class="diagram" style="--min:616px">
-<svg class="dia" viewBox="41 4 688 249" style="max-width:688px" role="img" aria-labelledby="pipeline-cycles-t pipeline-cycles-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="41 4 688 249" style="max-width:786px" role="img" aria-labelledby="pipeline-cycles-t pipeline-cycles-d" xmlns="http://www.w3.org/2000/svg">
 <title id="pipeline-cycles-t">Four instructions in a five-stage pipeline</title>
 <desc id="pipeline-cycles-d">Clock cycles 1 to 9. The load passes the stages F, D, E, M and W in cycles 1 to 5. The add needs the loaded value, so it waits in D for cycle 4 and executes in cycle 5. The sub behind it waits in F for cycle 4. The add ends in cycle 7, the sub in cycle 8 and the or in cycle 9.</desc>
 <text class="num" x="210" y="24" text-anchor="middle">1</text>
@@ -1794,7 +1794,7 @@ a { color: inherit; }
 
 <h3>Page-table walk through four levels</h3>
 <figure class="diagram" style="--min:659px">
-<svg class="dia" viewBox="-71 -50 736 253" style="max-width:736px" role="img" aria-labelledby="page-walk-t page-walk-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-71 -50 736 253" style="max-width:841px" role="img" aria-labelledby="page-walk-t page-walk-d" xmlns="http://www.w3.org/2000/svg">
 <title id="page-walk-t">Page-table walk through four levels</title>
 <desc id="page-walk-d">The root register points to the L0 table at 0x8000_0000. Its entry 1 points to the L1 table at 0x8000_1000. Entry 5 there points to the L2 table at 0x8000_2000, entry 3 to the L3 table at 0x8000_3000, and entry 26 to the page at 0x9ABC_D000. With the offset 0xABC, the physical address is 0x9ABC_DABC.</desc>
 <text x="-34" y="19" text-anchor="end">root</text>
@@ -1946,7 +1946,7 @@ a { color: inherit; }
 
 <h3>Acquire and release around a critical section</h3>
 <figure class="diagram" style="--min:461px">
-<svg class="dia" viewBox="-111 -8 515 337" style="max-width:515px" role="img" aria-labelledby="acquire-release-t acquire-release-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-111 -8 515 337" style="max-width:589px" role="img" aria-labelledby="acquire-release-t acquire-release-d" xmlns="http://www.w3.org/2000/svg">
 <title id="acquire-release-t">Acquire and release around a critical section</title>
 <desc id="acquire-release-d">Program order from top to bottom: earlier accesses, acquire, critical section, release, later accesses. Earlier accesses may move down past the acquire into the critical section, and later ones may move up past the release into it. Accesses of the critical section can move neither up past the acquire nor down past the release.</desc>
 <rect class="wave" x="0" y="0" width="250" height="44"/>
@@ -1980,7 +1980,7 @@ a { color: inherit; }
 
 <h3>Names for parts of one 128-bit vector register</h3>
 <figure class="diagram" style="--min:578px">
-<svg class="dia" viewBox="-27 -29 646 236" style="max-width:646px" role="img" aria-labelledby="vector-views-t vector-views-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-27 -29 646 236" style="max-width:738px" role="img" aria-labelledby="vector-views-t vector-views-d" xmlns="http://www.w3.org/2000/svg">
 <title id="vector-views-t">Names for parts of one 128-bit vector register</title>
 <desc id="vector-views-d">Q is all 128 bits, D bits 63 to 0, S bits 31 to 0, H bits 15 to 0 and B bits 7 to 0. A write to a smaller part sets all higher bits to zero.</desc>
 <text class="small" x="3" y="-9" text-anchor="start">127</text>
@@ -2020,7 +2020,7 @@ a { color: inherit; }
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/headers.py">examples/headers.py</a></p>
 <h3>PCI configuration space: header of a device</h3>
 <figure class="diagram" style="--min:630px">
-<svg class="dia" viewBox="-55 -28 704 517" style="max-width:704px" role="img" aria-labelledby="pci-config-t pci-config-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-55 -28 704 517" style="max-width:805px" role="img" aria-labelledby="pci-config-t pci-config-d" xmlns="http://www.w3.org/2000/svg">
 <title id="pci-config-t">PCI configuration space: header of a device</title>
 <desc id="pci-config-d">Sixteen rows of 32 bits, bit 31 at the left, at the offsets 0x00 to 0x3C. 0x00: Device ID, Vendor ID. 0x04: Status, Command. 0x08: Class code, Revision ID. 0x0C: BIST, Header type, Latency timer, Cache line size. 0x10: Base address register 0. 0x14: Base address register 1. 0x18: Base address register 2. 0x1C: Base address register 3. 0x20: Base address register 4. 0x24: Base address register 5. 0x28: CardBus CIS pointer. 0x2C: Subsystem ID, Subsystem vendor ID. 0x30: Expansion ROM base address. 0x34: reserved, Capabilities pointer. 0x38: reserved. 0x3C: Max latency, Min grant, Interrupt pin, Interrupt line.</desc>
 <text class="small" x="3" y="-8" text-anchor="start">31</text>
@@ -2108,7 +2108,7 @@ a { color: inherit; }
 
 <h3>IPv4 header</h3>
 <figure class="diagram" style="--min:621px">
-<svg class="dia" viewBox="-45 -28 694 217" style="max-width:694px" role="img" aria-labelledby="ipv4-header-t ipv4-header-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-45 -28 694 217" style="max-width:793px" role="img" aria-labelledby="ipv4-header-t ipv4-header-d" xmlns="http://www.w3.org/2000/svg">
 <title id="ipv4-header-t">IPv4 header</title>
 <desc id="ipv4-header-d">Rows of 32 bits, bit 0 at the left. Byte 0: Version (4 bits), IHL (4 bits), DSCP (6 bits), ECN (2 bits), Total length (16 bits). Byte 4: Identification (16 bits), Flags (3 bits), Fragment offset (13 bits). Byte 8: Time to live (8 bits), Protocol (8 bits), Header checksum (16 bits). Byte 12: Source address (32 bits). Byte 16: Destination address (32 bits). Byte 20: Options and padding (optional) (32 bits).</desc>
 <text class="small" x="3" y="-8" text-anchor="start">0</text>
@@ -2162,7 +2162,7 @@ a { color: inherit; }
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/circuits.py">examples/circuits.py</a></p>
 <h3>RC low-pass filter</h3>
 <figure class="diagram" style="--min:338px">
-<svg class="dia" viewBox="1 12 378 189" style="max-width:378px" role="img" aria-labelledby="rc-low-pass-t rc-low-pass-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="1 12 378 189" style="max-width:432px" role="img" aria-labelledby="rc-low-pass-t rc-low-pass-d" xmlns="http://www.w3.org/2000/svg">
 <title id="rc-low-pass-t">RC low-pass filter</title>
 <desc id="rc-low-pass-d">A voltage source feeds a series resistor R of 1.6 kilohm. A capacitor C of 100 nF goes from the output to ground. The corner frequency is 995 Hz.</desc>
 <path class="wave" fill="none" d="M 60 86 L 60 94"/>
@@ -2197,7 +2197,7 @@ a { color: inherit; }
 
 <h3>Voltage divider and load switch</h3>
 <figure class="diagram" style="--min:508px">
-<svg class="dia" viewBox="-5 13 568 314" style="max-width:568px" role="img" aria-labelledby="load-switch-t load-switch-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-5 13 568 314" style="max-width:649px" role="img" aria-labelledby="load-switch-t load-switch-d" xmlns="http://www.w3.org/2000/svg">
 <title id="load-switch-t">Voltage divider and load switch</title>
 <desc id="load-switch-d">A 12 V source feeds a rail. Switch S, R1 of 10 kilohm and R2 of 10 kilohm are in series from the rail to ground. The gate of an NMOS transistor is between R1 and R2. The load is a relay coil, drawn as L of 100 mH in series with RL of 240 ohm, from the rail to the drain. Diode D1 is parallel to the coil and points to the rail. With S closed the gate is at 6 V and the coil current settles at about 50 mA.</desc>
 <path class="wave" fill="none" d="M 60 136 L 60 144"/>
@@ -2259,7 +2259,7 @@ a { color: inherit; }
 
 <h3>CMOS inverter</h3>
 <figure class="diagram" style="--min:218px">
-<svg class="dia" viewBox="63 9 244 210" style="max-width:244px" role="img" aria-labelledby="cmos-inverter-t cmos-inverter-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="63 9 244 210" style="max-width:279px" role="img" aria-labelledby="cmos-inverter-t cmos-inverter-d" xmlns="http://www.w3.org/2000/svg">
 <title id="cmos-inverter-t">CMOS inverter</title>
 <desc id="cmos-inverter-d">A PMOS transistor from VDD to output Y and an NMOS transistor from Y to ground. Input A drives both gates. A = 0 turns on the PMOS transistor and Y is 1. A = 1 turns on the NMOS transistor and Y is 0.</desc>
 <path class="wave" fill="none" d="M 188 40 L 212 40"/>
@@ -2298,7 +2298,7 @@ a { color: inherit; }
 
 <h3>Two-flip-flop synchronizer</h3>
 <figure class="diagram" style="--min:445px">
-<svg class="dia" viewBox="35 20 497 154" style="max-width:497px" role="img" aria-labelledby="synchronizer-t synchronizer-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="35 20 497 154" style="max-width:568px" role="img" aria-labelledby="synchronizer-t synchronizer-d" xmlns="http://www.w3.org/2000/svg">
 <title id="synchronizer-t">Two-flip-flop synchronizer</title>
 <desc id="synchronizer-d">Input async goes to D of flip-flop FF1. Q of FF1, named meta, goes to D of FF2. Q of FF2 is the output sync. Both flip-flops use the rising edge of clk.</desc>
 <path class="wave" fill="none" d="M 90 70 L 170 70"/>
@@ -2327,7 +2327,7 @@ a { color: inherit; }
 
 <h3>Full adder from two half adders</h3>
 <figure class="diagram" style="--min:471px">
-<svg class="dia" viewBox="17 9 526 308" style="max-width:526px" role="img" aria-labelledby="full-adder-t full-adder-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="17 9 526 308" style="max-width:601px" role="img" aria-labelledby="full-adder-t full-adder-d" xmlns="http://www.w3.org/2000/svg">
 <title id="full-adder-t">Full adder from two half adders</title>
 <desc id="full-adder-d">Half adder 1 adds A and B with an XOR gate and an AND gate. Half adder 2 adds the carry input CI to the sum of the first in the same way and gives S. An OR gate joins the two carries into CO.</desc>
 <rect class="shade" x="76" y="44" width="136" height="240"/>
@@ -2376,7 +2376,7 @@ a { color: inherit; }
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/plots.py">examples/plots.py</a></p>
 <h3>RC step response</h3>
 <figure class="diagram" style="--min:591px">
-<svg class="dia" viewBox="-48 -15 661 333" style="max-width:661px" role="img" aria-labelledby="rc-step-t rc-step-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-48 -15 661 333" style="max-width:755px" role="img" aria-labelledby="rc-step-t rc-step-d" xmlns="http://www.w3.org/2000/svg">
 <title id="rc-step-t">RC step response</title>
 <desc id="rc-step-d">Capacitor voltage from 0 to 5 ms for a 5 V step, with R = 10 kΩ and C = 100 nF. It is 0 V at 0 ms, 3.16 V at 1 ms, 4.32 V at 2 ms, 4.75 V at 3 ms, 4.91 V at 4 ms and 4.97 V at 5 ms.</desc>
 <path class="grid" fill="none" d="M 120 260 L 120 0"/>
@@ -2432,7 +2432,7 @@ a { color: inherit; }
 
 <h3>Charge and discharge of a capacitor</h3>
 <figure class="diagram" style="--min:609px">
-<svg class="dia" viewBox="-48 -65 681 323" style="max-width:681px" role="img" aria-labelledby="charge-discharge-t charge-discharge-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-48 -65 681 323" style="max-width:778px" role="img" aria-labelledby="charge-discharge-t charge-discharge-d" xmlns="http://www.w3.org/2000/svg">
 <title id="charge-discharge-t">Charge and discharge of a capacitor</title>
 <desc id="charge-discharge-d">Capacitor voltage from 0 to 5 ms, for time constants of 1 and 2 ms. Charging to 5 V, it is 3.16 and 1.97 V at 1 ms, 4.32 and 3.16 V at 2 ms, and 4.97 and 4.59 V at 5 ms. Discharging from 5 V, it is 1.84 and 3.03 V at 1 ms, 0.68 and 1.84 V at 2 ms, and 0.03 and 0.41 V at 5 ms.</desc>
 <path class="grid" fill="none" d="M 0 160 L 280 160"/>
@@ -2540,7 +2540,7 @@ a { color: inherit; }
 
 <h3>Step response for three damping ratios</h3>
 <figure class="diagram" style="--min:608px">
-<svg class="dia" viewBox="-63 -39 680 377" style="max-width:680px" role="img" aria-labelledby="damping-t damping-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-63 -39 680 377" style="max-width:777px" role="img" aria-labelledby="damping-t damping-d" xmlns="http://www.w3.org/2000/svg">
 <title id="damping-t">Step response for three damping ratios</title>
 <desc id="damping-d">Step response of a second-order system with final value 1, against ω0 times t from 0 to 15. Damping ratio 0.2 rises to 1.53 at 3.2 and rings. Damping ratio 0.7 peaks at 1.05 at 4.4. Damping ratio 2 does not overshoot and reaches 0.98 at 15.</desc>
 <path class="grid" fill="none" d="M 120 280 L 120 0"/>
@@ -2604,7 +2604,7 @@ a { color: inherit; }
 
 <h3>Histogram of resistor values</h3>
 <figure class="diagram" style="--min:621px">
-<svg class="dia" viewBox="-63 -15 694 333" style="max-width:694px" role="img" aria-labelledby="histogram-t histogram-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-63 -15 694 333" style="max-width:793px" role="img" aria-labelledby="histogram-t histogram-d" xmlns="http://www.w3.org/2000/svg">
 <title id="histogram-t">Histogram of resistor values</title>
 <desc id="histogram-d">1,000 simulated resistors in bins of 10 Ω from 900 to 1,100 Ω. Parts in each bin, from the lowest: 0, 0, 2, 4, 16, 37, 71, 96, 112, 159, 154, 144, 98, 49, 32, 17, 7, 2, 0, 0. 48 parts are below 950 or above 1,050 Ω.</desc>
 <path class="grid" fill="none" d="M 0 195 L 600 195"/>
@@ -2684,7 +2684,7 @@ a { color: inherit; }
 
 <h3>Shmoo plot: supply voltage and clock frequency</h3>
 <figure class="diagram" style="--min:593px">
-<svg class="dia" viewBox="-63 -39 663 403" style="max-width:663px" role="img" aria-labelledby="shmoo-t shmoo-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-63 -39 663 403" style="max-width:758px" role="img" aria-labelledby="shmoo-t shmoo-d" xmlns="http://www.w3.org/2000/svg">
 <title id="shmoo-t">Shmoo plot: supply voltage and clock frequency</title>
 <desc id="shmoo-d">Pass/fail map for supply voltages from 0.80 to 1.20 V and clock frequencies from 160 to 320 MHz. The highest passing frequency is 180 MHz at 0.80 V, 220 MHz at 0.90 V, 250 MHz at 1.00 V, 280 MHz at 1.10 V and 300 MHz at 1.20 V. The nominal setting is 1.00 V and 200 MHz.</desc>
 <path class="wave" fill="none" d="M 0 0 L 0 306 L 588 306"/>
@@ -2762,7 +2762,7 @@ a { color: inherit; }
 
 <h3>Gain of an RC low-pass filter on a logarithmic axis</h3>
 <figure class="diagram" style="--min:621px">
-<svg class="dia" viewBox="-63 -15 694 353" style="max-width:694px" role="img" aria-labelledby="low-pass-t low-pass-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-63 -15 694 353" style="max-width:793px" role="img" aria-labelledby="low-pass-t low-pass-d" xmlns="http://www.w3.org/2000/svg">
 <title id="low-pass-t">Gain of an RC low-pass filter on a logarithmic axis</title>
 <desc id="low-pass-d">Gain in dB against frequency from 1 Hz to 100 kHz on a logarithmic axis, for R = 10 kΩ and C = 100 nF. The gain is 0 dB at low frequency, −3 dB at 159 Hz, −16 dB at 1 kHz, −36 dB at 10 kHz and −56 dB at 100 kHz.</desc>
 <path class="grid" fill="none" d="M 36.1 280 L 36.1 0"/>
@@ -2863,7 +2863,7 @@ a { color: inherit; }
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/calculations.py">examples/calculations.py</a></p>
 <h3>Frame time at 60 frames per second</h3>
 <figure class="diagram" style="--min:468px">
-<svg class="dia" viewBox="3 -8 523 119" style="max-width:523px" role="img" aria-labelledby="frame-budget-t frame-budget-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="3 -8 523 119" style="max-width:598px" role="img" aria-labelledby="frame-budget-t frame-budget-d" xmlns="http://www.w3.org/2000/svg">
 <title id="frame-budget-t">Frame time at 60 frames per second</title>
 <desc id="frame-budget-d">16.7 ms minus 9.0 ms for game logic and 6.2 ms for drawing leaves 1.5 ms. With shadows, drawing takes 8.9 ms and 1.2 ms are missing.</desc>
 <text x="122" y="27" text-anchor="end">without shadows</text>
@@ -2902,7 +2902,7 @@ a { color: inherit; }
 
 <h3>Size of a firmware image</h3>
 <figure class="diagram" style="--min:352px">
-<svg class="dia" viewBox="7 -8 393 119" style="max-width:393px" role="img" aria-labelledby="image-size-t image-size-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="7 -8 393 119" style="max-width:449px" role="img" aria-labelledby="image-size-t image-size-d" xmlns="http://www.w3.org/2000/svg">
 <title id="image-size-t">Size of a firmware image</title>
 <desc id="image-size-d">48 KiB of code, 12 KiB of constants and 4 KiB of start values make 64 KiB. The slot has 96 KiB, so 32 KiB are free.</desc>
 <text x="52" y="27" text-anchor="end">image</text>
@@ -3095,7 +3095,7 @@ erased 16 sectors in 0.8 s</code></pre>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/stacks.py">examples/stacks.py</a></p>
 <h3>Package with four HBM stacks</h3>
 <figure class="diagram" style="--min:637px">
-<svg class="dia" viewBox="22 -4 712 373" style="max-width:712px" role="img" aria-labelledby="hbm-package-t hbm-package-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="22 -4 712 373" style="max-width:814px" role="img" aria-labelledby="hbm-package-t hbm-package-d" xmlns="http://www.w3.org/2000/svg">
 <title id="hbm-package-t">Package with four HBM stacks</title>
 <desc id="hbm-package-d">A package substrate carries an interposer. On the interposer, one processor stands between four HBM stacks, two on each side. Each stack has a base die and four DRAM dies.</desc>
 <path class="blank" d="M 290 24 L 584.4 194 L 324.6 344 L 30.2 174 Z"/>
@@ -3252,7 +3252,7 @@ erased 16 sectors in 0.8 s</code></pre>
 
 <h3>HBM stack drawn apart</h3>
 <figure class="diagram" style="--min:676px">
-<svg class="dia" viewBox="-92 35 756 511" style="max-width:756px" role="img" aria-labelledby="hbm-stack-t hbm-stack-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-92 35 756 511" style="max-width:864px" role="img" aria-labelledby="hbm-stack-t hbm-stack-d" xmlns="http://www.w3.org/2000/svg">
 <title id="hbm-stack-t">HBM stack drawn apart</title>
 <desc id="hbm-stack-d">Four DRAM dies above a base die, drawn apart. Vertical connections in the middle join the dies. DRAM die 3 is grey: it reads. Its data goes down through DRAM dies 2 and 1 to the base die and from there to the processor.</desc>
 <path class="blank" d="M 250 411 L 449.2 480 L 310.6 528 L 111.4 459 Z"/>
@@ -3373,7 +3373,7 @@ erased 16 sectors in 0.8 s</code></pre>
 
 <h3>Joint between two stacked DRAM dies</h3>
 <figure class="diagram" style="--min:546px">
-<svg class="dia" viewBox="32 12 610 199" style="max-width:610px" role="img" aria-labelledby="hbm-joint-t hbm-joint-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="32 12 610 199" style="max-width:697px" role="img" aria-labelledby="hbm-joint-t hbm-joint-d" xmlns="http://www.w3.org/2000/svg">
 <title id="hbm-joint-t">Joint between two stacked DRAM dies</title>
 <desc id="hbm-joint-d">Section through two thinned dies. Vertical vias (TSVs) pass through each die. A microbump joins each via of the upper die to a via of the lower die. Underfill fills the gap.</desc>
 <rect class="wave" x="40" y="20" width="420" height="76"/>
@@ -3419,7 +3419,7 @@ erased 16 sectors in 0.8 s</code></pre>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/blocks.py">examples/blocks.py</a></p>
 <h3>Clock multiplier with feedback</h3>
 <figure class="diagram" style="--min:624px">
-<svg class="dia" viewBox="2 12 697 175" style="max-width:697px" role="img" aria-labelledby="clock-loop-t clock-loop-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="2 12 697 175" style="max-width:797px" role="img" aria-labelledby="clock-loop-t clock-loop-d" xmlns="http://www.w3.org/2000/svg">
 <title id="clock-loop-t">Clock multiplier with feedback</title>
 <desc id="clock-loop-d">A 100 MHz reference goes through a phase detector, a loop filter and an oscillator. The output is 2 GHz. It also goes through a divider by 20, and the resulting 100 MHz go back to the phase detector.</desc>
 <rect class="wave" x="90" y="20" width="130" height="56"/>
@@ -3457,7 +3457,7 @@ erased 16 sectors in 0.8 s</code></pre>
 
 <h3>State machine of a sender</h3>
 <figure class="diagram" style="--min:614px">
-<svg class="dia" viewBox="2 20 686 211" style="max-width:686px" role="img" aria-labelledby="sender-states-t sender-states-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="2 20 686 211" style="max-width:784px" role="img" aria-labelledby="sender-states-t sender-states-d" xmlns="http://www.w3.org/2000/svg">
 <title id="sender-states-t">State machine of a sender</title>
 <desc id="sender-states-d">Reset leads to IDLE. start moves IDLE to SEND. sent moves SEND to WAIT. WAIT stays in WAIT until ack or a timeout comes. A timeout moves WAIT back to SEND, and ack moves WAIT to IDLE.</desc>
 <circle class="wave" cx="100" cy="90" r="36"/>
@@ -3494,7 +3494,7 @@ erased 16 sectors in 0.8 s</code></pre>
 
 <h3>Address fields of a small cache</h3>
 <figure class="diagram" style="--min:624px">
-<svg class="dia" viewBox="32 -8 697 429" style="max-width:697px" role="img" aria-labelledby="cache-address-t cache-address-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="32 -8 697 429" style="max-width:797px" role="img" aria-labelledby="cache-address-t cache-address-d" xmlns="http://www.w3.org/2000/svg">
 <title id="cache-address-t">Address fields of a small cache</title>
 <desc id="cache-address-d">A 32-bit address has three fields. Bits 31 to 12 are the tag, bits 11 to 6 the index, bits 5 to 0 the byte number. The index selects one of 64 lines. Each line holds a valid bit V, a tag and 64 bytes of data. The stored tag is compared with the tag of the address. The byte number selects one byte of the line.</desc>
 <text x="40" y="12" text-anchor="start">Address, 32 bits</text>
@@ -3554,7 +3554,7 @@ erased 16 sectors in 0.8 s</code></pre>
 
 <h3>Cross-section of a chip package</h3>
 <figure class="diagram" style="--min:607px">
-<svg class="dia" viewBox="32 4 678 291" style="max-width:678px" role="img" aria-labelledby="package-section-t package-section-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="32 4 678 291" style="max-width:775px" role="img" aria-labelledby="package-section-t package-section-d" xmlns="http://www.w3.org/2000/svg">
 <title id="package-section-t">Cross-section of a chip package</title>
 <desc id="package-section-d">From top to bottom: lid, thermal paste, die, bumps in underfill, substrate, solder balls, board. The edges of the lid stand on the substrate.</desc>
 <path class="wave" d="M 110 78 H 470 V 196 H 446 V 108 H 134 V 196 H 110 Z"/>
@@ -3661,7 +3661,7 @@ erased 16 sectors in 0.8 s</code></pre>
 <div class="quiz" data-at="-6,-6,137,72 169,-6,137,72 344,-6,137,72 519,-6,137,72">
 <p>You can make one stage twice as fast. Which one gives more frames per second?</p>
 <figure class="diagram" style="--min:597px">
-<svg class="dia" viewBox="-8 -8 667 77" style="max-width:667px" role="img" aria-labelledby="quiz-slowest-stage-t quiz-slowest-stage-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -8 667 77" style="max-width:762px" role="img" aria-labelledby="quiz-slowest-stage-t quiz-slowest-stage-d" xmlns="http://www.w3.org/2000/svg">
 <title id="quiz-slowest-stage-t">Four stages of a video pipeline</title>
 <desc id="quiz-slowest-stage-d">Capture takes 4 ms, Decode 6 ms, Scale 9 ms and Encode 7 ms for each frame. Frames go from one stage to the next.</desc>
 <rect class="wave" x="0" y="0" width="125" height="60"/>
@@ -3705,7 +3705,7 @@ erased 16 sectors in 0.8 s</code></pre>
 <div class="quiz all" data-at="84,4,72,32 564,4,72,32 4,84,152,32 164,84,472,32">
 <p>Core 0 writes <code>head</code> all the time. Which other fields become slow to read for core 1? Select all that are true.</p>
 <figure class="diagram" style="--min:588px">
-<svg class="dia" viewBox="-8 -27 657 156" style="max-width:657px" role="img" aria-labelledby="quiz-false-sharing-t quiz-false-sharing-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -27 657 156" style="max-width:751px" role="img" aria-labelledby="quiz-false-sharing-t quiz-false-sharing-d" xmlns="http://www.w3.org/2000/svg">
 <title id="quiz-false-sharing-t">A structure in two cache lines</title>
 <desc id="quiz-false-sharing-d">Cache line 0, bytes 0 to 63: head at 0, tail at 8, unused bytes from 16, lock at 56. Cache line 1, bytes 64 to 127: stats at 64, buffer at 80.</desc>
 <rect class="bar" x="160" y="0" width="400" height="40"/>
@@ -3749,7 +3749,7 @@ erased 16 sectors in 0.8 s</code></pre>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/design.py">examples/design.py</a></p>
 <h3>Python draws once, JavaScript draws again</h3>
 <figure class="diagram" style="--min:681px">
-<svg class="dia" viewBox="-8 -20 761 419" style="max-width:761px" role="img" aria-labelledby="design-paths-t design-paths-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -20 761 419" style="max-width:870px" role="img" aria-labelledby="design-paths-t design-paths-d" xmlns="http://www.w3.org/2000/svg">
 <title id="design-paths-t">Python draws once, JavaScript draws again</title>
 <desc id="design-paths-d">Above: your script calls cleanfig.py, which writes NAME.svg for a README and NAME.html for a web page. Below: a script in the page calls cleanfig.js, which puts a figure into the page. The reader moves a slider, and the script in the page draws the figure again. The style file clean-figures.css is copied into NAME.svg by cleanfig.py, and both web pages load it.</desc>
 <text class="name" x="0" y="0" text-anchor="start">Python: on your computer, once</text>
@@ -3814,7 +3814,7 @@ erased 16 sectors in 0.8 s</code></pre>
 
 <h3>From a drawing function to the files</h3>
 <figure class="diagram" style="--min:681px">
-<svg class="dia" viewBox="-8 -8 761 157" style="max-width:761px" role="img" aria-labelledby="design-steps-t design-steps-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -8 761 157" style="max-width:870px" role="img" aria-labelledby="design-steps-t design-steps-d" xmlns="http://www.w3.org/2000/svg">
 <title id="design-steps-t">From a drawing function to the files</title>
 <desc id="design-steps-d">A function under @waveform gets a Wave, which takes times and places its rows itself. A function under @figure gets a Fig, which takes pixels. Both collect SVG elements, and svg() joins them. render() adds the caption and gives NAME.html. standalone() adds the style and gives NAME.svg.</desc>
 <rect class="wave" x="0" y="0" width="104" height="50"/>
@@ -3865,7 +3865,7 @@ erased 16 sectors in 0.8 s</code></pre>
 
 <h3>From time to position in a Wave</h3>
 <figure class="diagram" style="--min:488px">
-<svg class="dia" viewBox="-63 -2 545 290" style="max-width:545px" role="img" aria-labelledby="design-scale-t design-scale-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-63 -2 545 290" style="max-width:623px" role="img" aria-labelledby="design-scale-t design-scale-d" xmlns="http://www.w3.org/2000/svg">
 <title id="design-scale-t">From time to position in a Wave</title>
 <desc id="design-scale-d">The horizontal position over time, with the knots 0 ns at 0 px, 20 ns at 250 px, 80 ns at 370 px and 100 ns at 620 px. Between two knots the line is straight.</desc>
 <path class="grid" fill="none" d="M 92 230 L 92 13"/>
@@ -3905,7 +3905,7 @@ erased 16 sectors in 0.8 s</code></pre>
 
 <h3>How the test compares both languages</h3>
 <figure class="diagram" style="--min:543px">
-<svg class="dia" viewBox="-8 -8 607 157" style="max-width:607px" role="img" aria-labelledby="design-test-t design-test-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-8 -8 607 157" style="max-width:694px" role="img" aria-labelledby="design-test-t design-test-d" xmlns="http://www.w3.org/2000/svg">
 <title id="design-test-t">How the test compares both languages</title>
 <desc id="design-test-d">tests/same.mjs holds one list of drawing calls. cleanfig.py and cleanfig.js both draw it, and the test compares the two texts line by line.</desc>
 <rect class="wave" x="0" y="45" width="130" height="50"/>

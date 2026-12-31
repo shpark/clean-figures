@@ -3,8 +3,8 @@
    Dark pages: set color-scheme on the page, as mdBook does. Without it, a dark page gets the colours for a light one. */
 /* --min: smallest readable width of the figure. A narrower column scrolls; circuits set their own --min. */
 .diagram { --min: 680px; container-type: inline-size; margin: 1.5em 0; overflow-x: auto; }
-.diagram svg { display: block; width: 100%; min-width: var(--min); height: auto; color: inherit; }
-.diagram figcaption { font-size: .85em; opacity: .85; margin-top: .4em; position: sticky; left: 0; }
+.diagram svg { display: block; margin-inline: auto; width: 100%; min-width: var(--min); height: auto; color: inherit; }
+.diagram figcaption { font-size: .85em; opacity: .85; margin: .4em auto 0; width: fit-content; position: sticky; left: 0; }
 /* Blocks wider than a centred text column. They leave it on both sides, as far as the window allows; the text keeps its width.
    .wide: one large figure, see Fig.wide(). .side-by-side: figures in two or more columns, and below each other in a narrow window. */
 .diagram.wide, .side-by-side { width: min(var(--max, 1560px), 100vw - 28px); margin-left: 50%; transform: translateX(-50%); }

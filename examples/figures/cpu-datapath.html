@@ -1,5 +1,5 @@
 <figure class="diagram" style="--min:698px">
-<svg class="dia" viewBox="-10 -20 780 569" style="max-width:780px" role="img" aria-labelledby="cpu-datapath-t cpu-datapath-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="-10 -20 780 569" style="max-width:891px" role="img" aria-labelledby="cpu-datapath-t cpu-datapath-d" xmlns="http://www.w3.org/2000/svg">
 <title id="cpu-datapath-t">Datapath of a pipelined CPU</title>
 <desc id="cpu-datapath-d">Five stages with the pipeline registers IF/ID, ID/EX, EX/MEM and MEM/WB between them. Fetch: a multiplexer chooses the next PC, either PC + 4 or a branch target. The PC addresses the instruction memory. Decode: the register file reads rs1 and rs2, the immediate is taken from the instruction, and the control unit makes the control signals. The hazard unit can stop the PC and IF/ID. Execute: two multiplexers choose between register values and forwarded results, a third one chooses the immediate, and the ALU calculates. An adder calculates the branch target. Memory: the ALU result is the address of the data memory. Write back: a multiplexer chooses the loaded data or the ALU result for the register file. The forwarding unit compares rs1 and rs2 with the rd of the two instructions ahead.</desc>
 <text class="name" x="93" y="0" text-anchor="middle">Fetch</text>

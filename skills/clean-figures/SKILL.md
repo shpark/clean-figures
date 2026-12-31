@@ -90,6 +90,7 @@ A side note holds what helps some readers at one place, but would interrupt the 
 
 ## Style rules
 - Units are pixels. Start with at most 760 wide: that fits a text column of about 780 px.
+- Use the width of the column. The page centres a figure, and enlarges it by up to 1/7 when there is room: then its letters are as large as the text. So a figure drawn 600 to 690 wide fills the column. One below about 450 looks small and lost on a desktop: put its parts side by side instead of below each other, or give them more room. Do not draw a figure narrow only because of phones: there it scrolls. Put what matters most at the left.
 - A block with figures may be wider than the text column when it needs the room: for two or more columns of figures, or for a figure that is too complex for 760 px, so that labels would be cut, broken over lines or left out. The text keeps its width.
   - One large figure: call `f.wide()` first (`width=` of a `@waveform`), then draw up to 1200 px.
   - Columns: put the figures into `<div class="side-by-side">`. `style="--column:440px"` sets the smallest width of a column (700 px without it), and `--max` the width of the block (1560 px).
