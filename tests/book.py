@@ -151,6 +151,16 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     check("옆으로" in page.evaluate("getComputedStyle(document.querySelector('.diagram'), '::before').content"), "the scroll hint is not in Korean")
     check(set(page.evaluate("[...document.querySelectorAll('figcaption, .quiz-choice, .quiz')].map(e => getComputedStyle(e).wordBreak)")) == {"keep-all"}, "a caption or a quiz breaks Korean words")
     browser.close()
+    browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
+    table = """n => { const cells = t => `<tr>${`<${t}>cell</${t}>`.repeat(n)}</tr>`; document.querySelector("main").innerHTML = `<div class="table-wrapper"><table><thead>${cells("th")}</thead><tbody>${cells("td")}</tbody></table></div>`;
+        const e = document.querySelector(".table-wrapper"), hint = getComputedStyle(e, "::before"); return [e.scrollWidth > e.clientWidth + 1, hint.content.includes("Scroll") && hint.display != "none"]; }"""
+    for width, columns, scrolls in ((390, 3, False), (390, 4, True), (1200, 4, False)):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        page.goto((site / "index.html").as_uri())
+        found = page.evaluate(table, columns)
+        check(found == [scrolls, scrolls], f"table with {columns} columns at {width} px: [scrolls, has a hint] is {found}")
+        page.close()
+    browser.close()
     row = "<tr><td>{}</td><td>x</td></tr>"
     for cell, long in (("BAR0", False), ("a" * 40, False), ("a" * 41, True), ("<code>" + "a" * 30 + "</code>", False), ("가" * 21, True)):
         check(("long" in book.long_cells(row.format(cell))) == long, f"table: the first cell {cell[:20]} is {'not ' if long else ''}marked as long")

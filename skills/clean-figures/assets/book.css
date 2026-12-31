@@ -53,6 +53,11 @@ h1.menu-title { font-size: 1.6rem; font-weight: 600; }
 .content .table-wrapper tbody tr { border-bottom: 1px solid var(--table-border-color); }
 .content .table-wrapper td:first-child:where(:not(.long)) { white-space: nowrap; }      /* a name stays whole; book.py marks the cells that are too long for this */
 .content table.data { margin: 0; }
+/* On a phone, a table with four or more columns keeps 640 px and scrolls. The hint is the one of the figures. */
+@container page (max-width: 620px) {
+  .content .table-wrapper:has(th:nth-child(4))::before { content: "Scroll sideways to see the whole table."; content: "Scroll sideways to see the whole table." / ""; display: block; position: sticky; left: 0; width: fit-content; font-size: .85em; line-height: 1.6; font-style: italic; }
+  :lang(ko) .content .table-wrapper:has(th:nth-child(4))::before { content: "옆으로 밀면 표 전체가 보입니다."; content: "옆으로 밀면 표 전체가 보입니다." / ""; }
+}
 @container page (max-width: 620px) { .content .table-wrapper table:has(th:nth-child(4)) { min-width: 640px; } .content .table-wrapper td:first-child { white-space: normal; } }
 
 /* Wide figures and side notes: with the side bar open, the room is that of .content (cqw), not of the window (vw) as in clean-figures.css. */
@@ -70,4 +75,4 @@ h1.menu-title { font-size: 1.6rem; font-weight: 600; }
 .nav-wrapper { display: block; max-width: var(--content-max-width); margin: 50px auto 0; }
 .nav-wrapper a.mobile-nav-chapters { width: 72px; border: 1px solid; border-radius: 0; background: none; color: inherit; }
 .nav-wrapper a.mobile-nav-chapters:hover { background: var(--cf-fill); }
-@media print { .nav-wrapper { display: none; } .content .table-wrapper { width: auto; max-width: none; margin-left: 0; transform: none; overflow: visible; } }
+@media print { .nav-wrapper, .content .table-wrapper::before { display: none !important; } .content .table-wrapper { width: auto; max-width: none; margin-left: 0; transform: none; overflow: visible; } }
