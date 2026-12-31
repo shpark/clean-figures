@@ -93,6 +93,17 @@ h2[id] { scroll-margin-top: 16px; }
   .toc:not(.in-text) { position: fixed; top: 32px; right: calc(50% + 434px); width: 200px; margin: 0; padding: 0; border: 0; max-height: calc(100vh - 64px); overflow-y: auto; }
 }
 @media screen and (min-width: 1400px) { .toc.away { visibility: hidden; } }      /* scripts/beside.js sets it */
+/* Language switch at the top right of the text column, before the h1. Each language is a page of its own, so the switch is links and needs no script:
+   <nav class="languages" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">EN</a><a href="ko/" lang="ko" hreflang="ko">KO</a></nav> */
+.languages { display: flex; justify-content: flex-end; margin: 0 0 12px; font-size: 13px; line-height: 1.5; }
+nav.languages a { padding: 5px 14px; border: 1px solid; color: inherit; text-decoration: none; }   /* nav: stronger than the link colour of catppuccin.css */
+nav.languages a + a { border-left: 0; }
+nav.languages a:first-child { border-radius: 4px 0 0 4px; }
+nav.languages a:last-child { border-radius: 0 4px 4px 0; }
+nav.languages a[aria-current] { font-weight: 600; background: color-mix(in srgb, currentColor 14%, transparent); }
+nav.languages a:not([aria-current]):hover { text-decoration: underline; text-underline-offset: 4px; }
+nav.languages a:focus-visible { outline: 2px solid; outline-offset: 2px; }
+@media print { .languages { display: none; } }
 /* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
 @media print {
   .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; color-scheme: light; --figure-bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }

@@ -203,6 +203,17 @@ Code stays black and grey: keywords are bold, comments and strings are in italic
 <aside role="note" class="cf-callout-b is-warning"><b>Warning</b><p>Do not reset the chip during an erase.</p></aside>
 ```
 
+## Two languages
+
+A page in two languages is two pages, with a switch at the top right of both. It is made of links, so it needs no JavaScript, and each language has its own address. `clean-figures.css` styles it:
+
+```html
+<nav class="languages" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">EN</a><a href="ko/" lang="ko" hreflang="ko">KO</a></nav>
+<h1>Title</h1>
+```
+
+[SKILL.md](skills/clean-figures/SKILL.md#two-languages) has the other page and the rules.
+
 ## Colour themes
 
 `catppuccin.css` colours a page, with its figures, tables, code and quizzes, in one of the four [Catppuccin](https://catppuccin.com) flavours. Load it last, and choose the flavour on `<html>`:
@@ -297,6 +308,12 @@ Check the date and the contents list of standalone pages (`scripts/finish.py`). 
 ```sh
 python3 tests/contents.py
 python3 tests/beside.py
+```
+
+Check the language switch on a phone, a wide screen and paper. This needs Playwright too:
+
+```sh
+python3 tests/languages.py
 ```
 
 [docs/DESIGN.md](docs/DESIGN.md) explains how the kit is built: what Python does, what JavaScript does, and how they stay the same.

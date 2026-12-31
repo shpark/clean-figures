@@ -39,8 +39,9 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `tests/highlight.py` | Python | Checks which words of code get which mark |
 | `tests/contents.py` | Python | Checks what `finish.py` writes |
 | `tests/beside.py` | Python | Scrolls past wide blocks and checks the contents list |
+| `tests/languages.py` | Python | Switches the language and checks the place of the switch |
 
-The first fourteen are in `skills/clean-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker, `tests/quiz.py`, `tests/components.py` and `tests/beside.py` need something extra: Playwright and a browser.
+The first fourteen are in `skills/clean-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker, `tests/quiz.py`, `tests/components.py`, `tests/beside.py` and `tests/languages.py` need something extra: Playwright and a browser.
 
 ## From a function to a file
 
@@ -131,6 +132,7 @@ To change a method:
 | A component has text that is hard to read, is too wide for a phone, or loses something on paper | `tests/components.py` |
 | A word of code gets the wrong mark, or the code itself changes | `tests/highlight.py`, for the cases in it |
 | The contents list differs from the headings, or lies on a wide block | `tests/contents.py`, `tests/beside.py` |
+| The language switch covers the title or the contents list, or leads to the wrong page | `tests/languages.py` |
 | An arrow points the wrong way, or a statement is wrong | Only a person or an agent who looks at the figure |
 
 The checker uses a real browser because only a browser knows how wide a text really is. The libraries only estimate it from the number of letters. The checker sees only figures inside a page (`NAME.html`), not images.

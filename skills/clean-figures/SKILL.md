@@ -1,6 +1,6 @@
 ---
 name: clean-figures
-description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one clean datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure, and one clean style for tables of values on HTML pages that have none, and page parts to match: notes and warnings, summaries, explained code, tabs, steps, changelogs, key facts, comparisons, status labels. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
+description: Draw technical figures for software, firmware, hardware and systems as inline SVG in one clean datasheet style, black and grey first. Covers swimlanes over time (tasks, threads, CPUs, interrupts), state machines, architecture and data flow, memory maps, registers, packet formats, stacked parts, boot timelines, plots, waveforms, circuits and calculations with labelled numbers. Also quizzes that answer at once, where the reader can choose inside the figure, and one clean style for tables of values on HTML pages that have none, and page parts to match: notes and warnings, summaries, explained code, tabs, steps, changelogs, key facts, comparisons, status labels, and a switch between two languages (EN | KO) at the top right of a page. Use when a manual, book, README or web page needs an engineering figure, when ASCII art should become a drawing, or when existing figures should look alike.
 ---
 
 # Clean figures
@@ -223,6 +223,37 @@ A standalone HTML page says when it was last changed, and a long one has a conte
 - The list appears with four or more `h2`, and names only those. A shorter page needs none. Shorten a heading that needs more than two lines in the list, on the page too.
 - In a window of 1,400 px or more the list stands to the left of the text and stays there. In a narrow window it stays in the text, after the first paragraph.
 - This needs one centred column of at most 820 px. A block may stand out of the column: the list is then away while the block passes. `finish()` adds the script for it when the page has a `wide` figure or a `side-by-side` block, or `100vw` or `margin-left: calc(50% ...)` of its own. If the block is made wide in another way, or comes into the page later, write `<nav class="toc in-text">` yourself and load `scripts/beside.js` at the end of the page.
+
+## Two languages
+For a standalone page in two languages, write one page for each language, and put a switch at the top right of both. `clean-figures.css` has its look. It needs no script.
+
+```
+index.html       the default language, <html lang="en">
+ko/index.html    the other one, <html lang="ko">
+```
+
+The switch is the first thing in the body, before the `h1`. On `index.html`:
+
+```html
+<nav class="languages" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="page">EN</a><a href="ko/" lang="ko" hreflang="ko">KO</a></nav>
+```
+
+On `ko/index.html`:
+
+```html
+<nav class="languages" aria-label="언어"><a href="../" lang="en" hreflang="en">EN</a><a href="./" lang="ko" hreflang="ko" aria-current="page">KO</a></nav>
+```
+
+- `aria-current="page"` marks the language of this page. Both pages have the same order. The default language is English, unless the user names another one.
+- Do not put both languages into one file and hide one with a script: ids would occur twice, the contents list would name every heading twice, and nobody could send a link to one language.
+- Do not send readers to a language by the setting of their browser. A link opens the language that was sent.
+- Build both pages with one script, from the same numbers and one dictionary of words for each language. Then a value cannot differ between them. Translate also the title, description and caption of the figures, the head of the tables and `<title>`.
+- Give both pages the same `id` on the same `h2`, so that `#limits` works in both.
+- In the `<head>` of both: `<link rel="alternate" hreflang="en" href="ADDRESS">` and the same for `ko`, with full addresses, when the address is known.
+- Only the Korean page needs `catppuccin-fonts-ko.css`, about 1 MB.
+- `ko/` opens `ko/index.html` only on a web server. For files that are opened from a disk, write `ko/index.html` and `../index.html` in the links.
+- Run `finish.py` and `check_figures.py` on both pages, and look at both: Korean labels have another width.
+- mdBook and GitHub: leave the switch out. Link to the other language in the first line.
 
 ## Colour
 Always draw the figure in black and grey first, and look at it. Consider colour only in two cases:
