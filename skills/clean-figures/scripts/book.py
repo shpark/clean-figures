@@ -328,7 +328,11 @@ def build(book, out, draft=False, theme="catppuccin"):
         run = subprocess.run([program, "build", "-d", str(site)], cwd=work, capture_output=True, text=True, env={**os.environ, **settings(config, css, JS, tinted)})
         if run.returncode:
             return len(figures), bad + [run.stderr.strip()], False
-        bad += [line.strip() for line in run.stderr.splitlines() if re.search(r"\b(?:ERROR|WARN)\b", line)]
+        for line in run.stderr.splitlines():
+            if "search index is very large" in line:      # only a hint about the size of a download, the book is complete
+                print("note:", line.strip())
+            elif re.search(r"\b(?:ERROR|WARN)\b", line):
+                bad.append(line.strip())
         for folder in list(site.rglob("figures")):
             for name in figures:
                 (folder / f"{name}.html").unlink(missing_ok=True)
