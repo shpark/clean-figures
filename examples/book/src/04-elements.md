@@ -104,6 +104,94 @@ A Markdown table has horizontal lines only. For values in pairs, use the table o
 
 </div>
 
+## Quizzes
+
+One answer is right. A click shows at once if it is the one, and why:
+
+<div class="quiz">
+
+What does the button of the console box above copy?
+
+- [ ] Everything in the box
+- [ ] Only the first command
+- [ ] Both commands, without the `$`
+
+<details><summary>Answer</summary>
+
+- [ ] The output stays out, because nobody wants to run it.
+- [ ] Every line that starts with `$` is a command, and there are two.
+- [x] The second line of the first command comes along too: a `\` leads to it.
+
+</details>
+
+</div>
+
+The Markdown has the choices first, then one explanation for each, in the same order. `[x]` marks what is true:
+
+```text title="chapter.md"
+<div class="quiz">
+
+What does the button of the console box above copy?
+
+- [ ] Everything in the box
+- [ ] Only the first command
+- [ ] Both commands, without the `$`
+
+<details><summary>Answer</summary>
+
+- [ ] The output stays out, because nobody wants to run it.
+- [ ] Every line that starts with `$` is a command, and there are two.
+- [x] The second line of the first command comes along too: a `\` leads to it.
+
+</details>
+
+</div>
+```
+
+With `class="quiz all"`, several answers can be right. A longer solution may follow the explanations:
+
+<div class="quiz all">
+
+What does the lock change in the table above? Select all that are true.
+
+- [ ] The median gets a little longer
+- [ ] 64 words take 16 times as long as 4 words
+- [ ] The 99% time gets much shorter
+
+<details><summary>Answer</summary>
+
+- [x] It goes from 1.1 to 1.3 µs, and from 3.1 to 3.2 µs.
+- [ ] There are 16 times as many words, but 3.2 µs is only about 2.5 times 1.3 µs.
+- [x] It falls from 48.0 to 2.5 µs, and from 51.2 to 4.8 µs.
+
+For 4 words, the lock adds 1.3 − 1.1 = 0.2 µs to the median and takes 48.0 − 2.5 = 45.5 µs off the 99% time.
+
+</details>
+
+</div>
+
+With `data-at`, the reader can also choose in the figure:
+
+<div class="quiz" data-at="218.3,100,92.7,36 373.3,100,123.7,36 600.7,100,82.3,36">
+
+Core 1 gets a limit of 10 µs for each wait. Which of these waits then ends with an error?
+
+{{#include figures/quiz-limit.html}}
+
+- [ ] The first
+- [ ] The second
+- [ ] The third
+
+<details><summary>Answer</summary>
+
+- [ ] Core 0 holds the lock for 16 µs, but core 1 comes late and waits only 18 − 10 = 8 µs.
+- [x] 36 − 25 = 11 µs. Core 1 gives up at 35 µs, just before the lock is free.
+- [ ] 54 − 47 = 7 µs, the shortest wait of the three.
+
+</details>
+
+</div>
+
 ## Text to open
 
 <details><summary>Boards measured</summary>

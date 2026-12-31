@@ -1,5 +1,6 @@
 """All figures of the dummy book. Times are illustrative; the success rates are calculated."""
 import math
+from pathlib import Path
 
 from cleanfig import figure, waveform
 
@@ -96,6 +97,20 @@ def _(f):
 @figure("ring-after", "Queue has room", "The same queue with four full slots. The send of core 0 gets through.", "After core 1 has read two messages, the same send gets through.")
 def _(f):
     ring(f, 4, False)
+
+
+HELD, WAITS = [(2, 18), (22, 36), (44, 54)], [(10, 18), (25, 36), (47, 54)]
+
+
+@waveform("quiz-limit", "Three waits for the lock", "Core 0 holds the lock from 2 to 18, from 22 to 36 and from 44 to 54 µs. Core 1 waits from 10 to 18, from 25 to 36 and from 47 to 54 µs, and sends after each wait.",
+          "Grey: core 0 holds the lock, or core 1 sends. Empty box: core 1 waits. Illustrative values, to scale.",
+          scale=[(0, 0), (60, 620)], unit="µs", ticks=[2, 10, 18, 22, 25, 36, 44, 47, 54])
+def _(w):
+    w.lane("Core 0", [(a, b, "run", "lock = 1") for a, b in HELD])
+    w.lane("Core 1", [part for a, b in WAITS for part in ((a, b, "wait", "waits"), (b, b + 3, "run", ""))])
+    y = w.rows["Core 1"]
+    places = " ".join(",".join(f"{v:g}" for v in (round(w.x(a) - 5, 1), y - 6, round(w.x(b) - w.x(a) + 10, 1), 36)) for a, b in WAITS)
+    assert f'data-at="{places}"' in (Path(__file__).parent.parent / "src/04-elements.md").read_text(encoding="utf-8"), f'the quiz in chapter 4 needs data-at="{places}"'
 
 
 @waveform("korean-lock", "막힌 쓰기", "코어 0이 4에서 18 µs까지 잠금을 쥔다. 코어 1은 9 µs에 쓰려다 막히고 20 µs에 다시 쓴다.", "코어 1의 첫 쓰기는 잠금에 막히고(X), 두 번째 쓰기만 우편함에 들어간다. 회색: 실행 중. 빈 상자: 기다림. 예시 값.",

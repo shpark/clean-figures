@@ -131,6 +131,11 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
             problems.append(f"the search does not find {word}")
     browser.close()
 
+    # every choice of every quiz, in the list and in the figure
+    for name, count in (("01-mailbox", 1), ("02-blocked", 1), ("04-elements", 3)):
+        run = subprocess.run([sys.executable, ROOT / "tests/quiz.py", site / f"{name}.html"], capture_output=True, text=True)
+        check(f"{count} quizzes, 0 problems" in run.stdout, f"{name}: {run.stdout or run.stderr}")
+
     # the default is Catppuccin with four themes in the menu, --theme ink has two: readable text in all of them
     ink = Path(folder) / "ink"
     _, found, written = book.build(ROOT / "examples/book", ink, theme="ink")
