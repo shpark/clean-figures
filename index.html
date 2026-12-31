@@ -2953,6 +2953,47 @@ a { color: inherit; }
 
 <h2 id="listings">Code</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/listings.py">examples/listings.py</a></p>
+<h3>Tabs: the same check in three languages</h3>
+<div class="cf-tabs cf-tabs-e" role="radiogroup" aria-label="Language">
+<b>CRC-8 of a sensor</b>
+<div><label><input type="radio" name="crc8" autocomplete="off" checked>C</label>
+<div><pre tabindex="0"><code class="language-c"><span class="hl-type">uint8_t</span> <span class="hl-function">crc8</span>(<span class="hl-keyword">const</span> <span class="hl-type">uint8_t</span> *data, <span class="hl-type">size_t</span> length)
+{
+    <span class="hl-type">uint8_t</span> crc = <span class="hl-number">0xFF</span>;
+
+    <span class="hl-keyword">while</span> (length--) {
+        crc ^= *data++;
+        <span class="hl-keyword">for</span> (<span class="hl-keyword">int</span> bit = <span class="hl-number">0</span>; bit &lt; <span class="hl-number">8</span>; bit++)
+            crc = crc &amp; <span class="hl-number">0x80</span> ? crc &lt;&lt; <span class="hl-number">1</span> ^ <span class="hl-number">0x31</span> : crc &lt;&lt; <span class="hl-number">1</span>;
+    }
+    <span class="hl-keyword">return</span> crc;
+}</code></pre>
+<p>Test: <code>crc8((uint8_t[]){0xBE, 0xEF}, 2)</code> is <code>0x92</code>.</p></div></div>
+<div><label><input type="radio" name="crc8" autocomplete="off">Rust</label>
+<div><pre tabindex="0"><code class="language-rust"><span class="hl-keyword">fn</span> <span class="hl-function">crc8</span>(data: &amp;[<span class="hl-type">u8</span>]) -&gt; <span class="hl-type">u8</span> {
+    <span class="hl-keyword">let</span> <span class="hl-keyword">mut</span> crc = <span class="hl-number">0xFF</span>;
+
+    <span class="hl-keyword">for</span> byte <span class="hl-keyword">in</span> data {
+        crc ^= byte;
+        <span class="hl-keyword">for</span> _ <span class="hl-keyword">in</span> <span class="hl-number">0</span>..<span class="hl-number">8</span> {
+            crc = <span class="hl-keyword">if</span> crc &amp; <span class="hl-number">0x80</span> != <span class="hl-number">0</span> { crc &lt;&lt; <span class="hl-number">1</span> ^ <span class="hl-number">0x31</span> } <span class="hl-keyword">else</span> { crc &lt;&lt; <span class="hl-number">1</span> };
+        }
+    }
+    crc
+}</code></pre>
+<p>Test: <code>crc8(&amp;[0xBE, 0xEF])</code> is <code>0x92</code>.</p></div></div>
+<div><label><input type="radio" name="crc8" autocomplete="off">Python</label>
+<div><pre tabindex="0"><code class="language-python"><span class="hl-keyword">def</span> <span class="hl-function">crc8</span>(data):
+    crc = <span class="hl-number">0xFF</span>
+    <span class="hl-keyword">for</span> byte <span class="hl-keyword">in</span> data:
+        crc ^= byte
+        <span class="hl-keyword">for</span> _ <span class="hl-keyword">in</span> <span class="hl-function">range</span>(<span class="hl-number">8</span>):
+            crc = crc &lt;&lt; <span class="hl-number">1</span> ^ <span class="hl-number">0x31</span> <span class="hl-keyword">if</span> crc &amp; <span class="hl-number">0x80</span> <span class="hl-keyword">else</span> crc &lt;&lt; <span class="hl-number">1</span>
+            crc &amp;= <span class="hl-number">0xFF</span>   <span class="hl-comment"># C and Rust drop the ninth bit themselves</span>
+    <span class="hl-keyword">return</span> crc</code></pre>
+<p>Test: <code>crc8([0xBE, 0xEF])</code> is <code>0x92</code>.</p></div></div>
+</div>
+
 <h3>C: read the identity of a flash chip</h3>
 <figure class="cf-code cf-code-e">
 <figcaption><b>nor.c</b> <span>illustrative</span></figcaption>

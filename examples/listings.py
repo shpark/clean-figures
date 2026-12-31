@@ -77,6 +77,42 @@ endmodule'''),
     };
 };'''),
 ]
+# The same function in three languages, behind tabs. The last item is the line below the code.
+CRC = [
+    ("C", "c", r'''
+uint8_t crc8(const uint8_t *data, size_t length)
+{
+    uint8_t crc = 0xFF;
+
+    while (length--) {
+        crc ^= *data++;
+        for (int bit = 0; bit < 8; bit++)
+            crc = crc & 0x80 ? crc << 1 ^ 0x31 : crc << 1;
+    }
+    return crc;
+}''', "crc8((uint8_t[]){0xBE, 0xEF}, 2)"),
+    ("Rust", "rust", r'''
+fn crc8(data: &[u8]) -> u8 {
+    let mut crc = 0xFF;
+
+    for byte in data {
+        crc ^= byte;
+        for _ in 0..8 {
+            crc = if crc & 0x80 != 0 { crc << 1 ^ 0x31 } else { crc << 1 };
+        }
+    }
+    crc
+}''', "crc8(&[0xBE, 0xEF])"),
+    ("Python", "python", r'''
+def crc8(data):
+    crc = 0xFF
+    for byte in data:
+        crc ^= byte
+        for _ in range(8):
+            crc = crc << 1 ^ 0x31 if crc & 0x80 else crc << 1
+            crc &= 0xFF   # C and Rust drop the ninth bit themselves
+    return crc''', "crc8([0xBE, 0xEF])"),
+]
 CONSOLE = """
 $ flash-tool probe --bus 0
 chip   w25q128
@@ -97,7 +133,16 @@ def box(name, language, code):
     return f'<figure class="cf-code cf-code-e">\n<figcaption><b>{name}</b> <span>illustrative</span></figcaption>\n<pre tabindex="0"><code class="language-{language}">{escape(code.strip(), quote=False)}</code></pre>\n</figure>\n'
 
 
+def tabs(name, title, label, versions):
+    """The box tabs-e of components.css. Every group of tabs needs a name of its own."""
+    parts = "\n".join(f'<div><label><input type="radio" name="{name}" autocomplete="off"{" checked" if i == 0 else ""}>{tab}</label>\n'
+                      f'<div><pre tabindex="0"><code class="language-{language}">{escape(code.strip(), quote=False)}</code></pre>\n<p>Test: <code>{escape(call, quote=False)}</code> is <code>0x92</code>.</p></div></div>'
+                      for i, (tab, language, code, call) in enumerate(versions))
+    return f'<div class="cf-tabs cf-tabs-e" role="radiogroup" aria-label="{label}">\n<b>{title}</b>\n{parts}\n</div>\n'
+
+
 FILES = {"c": "nor.c", "rust": "ticks.rs", "python": "cable.py", "sh": "flash.sh", "systemverilog": "synchronizer.sv", "dts": "board.dts"}
-LISTINGS = [(title, box(FILES[language], language, code)) for title, language, code in CODE]
+LISTINGS = [("Tabs: the same check in three languages", tabs("crc8", "CRC-8 of a sensor", "Language", CRC))]
+LISTINGS += [(title, box(FILES[language], language, code)) for title, language, code in CODE]
 LISTINGS += [("Console: commands and their output", box("Console", "console", CONSOLE)),
              ("Log: the words that show the error", box("Log of the board", "log", LOG).replace("timeout, error -110", '<span class="bad">timeout, error -110</span>'))]
