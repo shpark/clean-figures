@@ -1,6 +1,6 @@
 The fonts in catppuccin-fonts.css and catppuccin-fonts-ko.css:
 
-Copyright 2018 The Lexend Project Authors (https://github.com/googlefonts/lexend), with Reserved Font Name “RevReading Lexend”.
+Copyright 2024 The Funnel Project Authors (https://github.com/Dicotype/Funnel)
 Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
 Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)

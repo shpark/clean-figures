@@ -306,7 +306,7 @@ When colour is justified:
 - Colour never carries the meaning alone. A label, a dash or the caption says the same, so the figure still works in black-and-white print and for colour-blind readers.
 
 ## Colour themes
-`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. It also sets the fonts: Lexend for headings, Atkinson Hyperlegible Next for text, Open Sans for figures, Geist Mono for code. Korean is in Pretendard, and in Sarasa Term K in code. `assets/catppuccin-fonts.css` brings the Latin fonts inside the file; load it too. For a page with Korean, also load `assets/catppuccin-fonts-ko.css` (about 1 MB). Choose the flavour with `data-theme` on `<html>`:
+`assets/catppuccin.css` colours a whole page: background, text, links, code, figures, tables and quizzes. It also sets the fonts: Funnel Display for headings, Atkinson Hyperlegible Next for text, Open Sans for figures, Geist Mono for code. Korean is in Pretendard, and in Sarasa Term K in code. `assets/catppuccin-fonts.css` brings the Latin fonts inside the file; load it too. For a page with Korean, also load `assets/catppuccin-fonts-ko.css` (about 1 MB). Choose the flavour with `data-theme` on `<html>`:
 
 | `data-theme` | Look |
 |---|---|
@@ -316,7 +316,7 @@ When colour is justified:
 | `catppuccin-mocha` | dark, the deepest |
 
 - Use another flavour, or no theme, only when the user asks. "Dark" without a name means `catppuccin-mocha`.
-- GitHub and pages with their own look keep their own colours. An mdBook of `book.py` has these colours too, but keeps its own fonts. `NAME.svg` files and paper stay black on white.
+- GitHub and pages with their own look keep their own colours. An mdBook of `book.py` has these colours and this heading font too, but keeps its own fonts for text and code. `NAME.svg` files and paper stay black on white.
 - A theme only changes what ink, paper and the three highlights look like. The rules under "Colour" stay: a figure is still drawn in ink and grey first, with `blue`, `orange` and `red` as rare exceptions. Do not use other Catppuccin colours in figures. Only code and the components have more. Code: mauve, green, peach, yellow and blue. Components: a blue note, a yellow warning, a red danger, a green key point, mauve for the marked line and the open tab, and red and green lines in a change. The theme does this alone: write no colours in the page. The sign, the word and the plus or minus say the same.
 - The flavour is fixed, so the light and dark pictures of the checker look the same.
 

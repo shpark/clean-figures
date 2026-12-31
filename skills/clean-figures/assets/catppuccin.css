@@ -1,7 +1,7 @@
 /* Catppuccin colours (https://catppuccin.com, palette 1.8.0, MIT) for a page and its figures, tables and quizzes.
    Load it after clean-figures.css and quiz.css, and choose a flavour: <html data-theme="catppuccin-latte">.
    Latte is light; frappe, macchiato and mocha are dark, from the least to the most. The flavour is fixed: it does not follow the system of the reader.
-   Fonts: Lexend for headings, Atkinson Hyperlegible Next for text, Open Sans for figures, Geist Mono for code; in Korean Pretendard, and Sarasa Term K for code.
+   Fonts: Funnel Display for headings, Atkinson Hyperlegible Next for text, Open Sans for figures, Geist Mono for code; in Korean Pretendard, and Sarasa Term K for code.
    catppuccin-fonts.css brings them, and catppuccin-fonts-ko.css the Korean ones; without these files, a page takes them from the system or falls back.
    orange is the peach of Catppuccin. SVG files stay black on white.
    Code: mauve keywords, green strings, peach numbers and constants, yellow types, blue functions, grey comments. The colours of Latte are too pale for letters,
@@ -30,7 +30,7 @@
 [data-theme^="catppuccin-"] { --links: var(--figure-blue); background: var(--figure-bg); color: var(--ink);
   --text-font: "Atkinson Hyperlegible Next", Pretendard, system-ui, sans-serif; --figure-font: "Open Sans", Pretendard, system-ui, sans-serif; }
 [data-theme^="catppuccin-"] body { font-family: var(--text-font); }
-[data-theme^="catppuccin-"] :is(h1, h2, h3, h4, .toc b) { font-family: Lexend, var(--text-font); }
+[data-theme^="catppuccin-"] :is(h1, h2, h3, h4, .toc b) { font-family: "Funnel Display", var(--text-font); }
 [data-theme^="catppuccin-"] :is(pre, code, kbd, samp) { font-family: "Geist Mono", "Sarasa Term K", ui-monospace, monospace; }
 :where([data-theme^="catppuccin-"]) :where(pre, :not(pre) > code, kbd, samp) { font-size: .9em; }
 :where([data-theme^="catppuccin-"]) :where(pre) { padding: 10px 12px; }

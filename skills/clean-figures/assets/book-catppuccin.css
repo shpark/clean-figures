@@ -1,5 +1,5 @@
 /* The parts of mdBook itself in the colours of Catppuccin. scripts/book.py loads it after book.css, behind the colours of catppuccin.css, but not with --theme ink.
-   Only the colours: the fonts of the book stay. The themes of mdBook are Latte (light), Frappé (coal), Macchiato (navy) and Mocha (ayu). */
+   Only the colours: the fonts are in book.css. The themes of mdBook are Latte (light), Frappé (coal), Macchiato (navy) and Mocha (ayu). */
 html:is(.light, .coal, .navy, .ayu) {
   --bg: var(--figure-bg); --fg: var(--ink); --links: var(--code-function);
   --sidebar-bg: var(--panel); --sidebar-fg: var(--ink); --sidebar-active: var(--cf-accent); --sidebar-header-border-color: var(--cf-accent); --sidebar-spacer: var(--edge); --sidebar-non-existant: var(--code-comment);

@@ -230,7 +230,7 @@ A page in two languages is two pages, with a switch at the top right of both. It
 <link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
 ```
 
-`catppuccin-latte` is light. `catppuccin-frappe`, `catppuccin-macchiato` and `catppuccin-mocha` are dark. The themes also set the fonts: Lexend for headings, Atkinson Hyperlegible Next for text, Open Sans for figures, and Geist Mono for code. `catppuccin-fonts.css` contains them (Latin letters, and Greek for figures). Korean is in Pretendard, and in Sarasa Term K in code: load `catppuccin-fonts-ko.css` too, about 1 MB. Without `data-theme` nothing changes. SVG files and paper stay black on white. The [examples page](https://shpark.github.io/clean-figures/) shows them all: choose one at its top.
+`catppuccin-latte` is light. `catppuccin-frappe`, `catppuccin-macchiato` and `catppuccin-mocha` are dark. The themes also set the fonts: Funnel Display for headings, Atkinson Hyperlegible Next for text, Open Sans for figures, and Geist Mono for code. `catppuccin-fonts.css` contains them (Latin letters, and Greek for figures). Korean is in Pretendard, and in Sarasa Term K in code: load `catppuccin-fonts-ko.css` too, about 1 MB. Without `data-theme` nothing changes. SVG files and paper stay black on white. The [examples page](https://shpark.github.io/clean-figures/) shows them all: choose one at its top.
 
 An agent that uses the skill gives Latte to every standalone HTML page, unless you ask for another look. [SKILL.md](skills/clean-figures/SKILL.md#colour-themes) has a command that puts everything into one file.
 

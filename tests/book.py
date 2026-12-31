@@ -118,6 +118,7 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     page.goto(base + "02-blocked.html")
     check(page.locator(".quiz-choice").count() == 3, "a quiz was not built")
     page.goto(base + "index.html")
+    check(page.evaluate("document.fonts.ready.then(f => [...f].some(x => x.family.includes('Funnel Display') && x.status === 'loaded'))"), "the heading font is not loaded")
     check(not page.locator("dl.terms").is_visible() and "3 terms" in page.locator("summary").first.inner_text(), "the glossary is not closed")
     check(page.locator("button.theme").count() == 5, "the menu does not have five themes")
     for word, expected in (("잠금", "한국어"), ("우편함", "한국어"), ("doorbell", "One mailbox")):

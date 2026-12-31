@@ -1,5 +1,5 @@
 /* mdBook 0.5 in the look of the figures: black and grey, light or dark. scripts/book.py loads it after clean-figures.css, components.css and quiz.css.
-   mdBook sets 1rem = 10 px. Its own fonts stay (Open Sans is also the font of the figures); Korean is in Pretendard, and in Sarasa Term K in code. */
+   mdBook sets 1rem = 10 px. Headings are in Funnel Display. Its own fonts stay for the rest (Open Sans is also the font of the figures); Korean is in Pretendard, and in Sarasa Term K in code. */
 html:is(.light, .rust, .coal, .navy, .ayu) {
   --content-max-width: 780px; --mono-font: "Source Code Pro", "Sarasa Term K", Consolas, monospace;
   --bg: light-dark(#fff, #161923); --fg: light-dark(#111, #ccd); --ink: var(--fg); --figure-bg: var(--bg);
@@ -15,7 +15,7 @@ html { font-family: "Open Sans", Pretendard, system-ui, sans-serif; }
 .content main > :is(p, ul, ol) { line-height: 1.65; }
 .content :is(p, li, td, th, h1, h2, h3) { word-break: keep-all; overflow-wrap: break-word; }      /* Korean: a new line starts at a space */
 :lang(ja) .content :is(p, li, td, th, h1, h2, h3), :lang(zh) .content :is(p, li, td, th, h1, h2, h3) { word-break: normal; }
-.content :is(h1, h2, h3, h4) { font-weight: 600; }
+.content :is(h1, h2, h3, h4), h1.menu-title { font-family: "Funnel Display", "Open Sans", Pretendard, system-ui, sans-serif; font-weight: 600; }
 .content :is(h1, h2, h3, h4) a.header { color: inherit; }
 .content h1 { margin: .5em 0 .35em; padding-bottom: 10px; border-bottom: 1.6px solid; font-size: 2.9rem; line-height: 1.3; }
 .content h2 { margin-top: 2em; font-size: 2.1rem; }
