@@ -132,6 +132,25 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
             problems.append(f"the search does not find {word}")
     browser.close()
 
+    # paper shows the answers; the switch between languages is no blue link; Korean captions, quizzes and scroll hint; long first cells
+    browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
+    page = browser.new_page(viewport={"width": 390, "height": 900})
+    page.goto((site / "04-elements.html").as_uri())
+    explained = "[...document.querySelectorAll('.quiz details li')].filter(e => e.checkVisibility()).length"
+    check(page.evaluate(explained) == 0, "the answers are open before a click")
+    page.emulate_media(media="print")
+    check(page.evaluate(explained) == 9, f"paper shows {page.evaluate(explained)} of 9 explanations")
+    page.emulate_media(media="screen")
+    page.evaluate("""() => { document.documentElement.lang = "ko"; document.querySelector("main h1").insertAdjacentHTML("beforebegin", '<nav class="languages"><a href="./" aria-current="page">EN</a><a href="ko/">KO</a></nav>'); }""")
+    colours = page.evaluate("[...document.querySelectorAll('nav.languages a, main p')].map(e => getComputedStyle(e).color)")
+    check(len(set(colours)) == 1, f"the language switch has a colour of its own: {set(colours)}")
+    check("옆으로" in page.evaluate("getComputedStyle(document.querySelector('.diagram'), '::before').content"), "the scroll hint is not in Korean")
+    check(set(page.evaluate("[...document.querySelectorAll('figcaption, .quiz-choice, .quiz')].map(e => getComputedStyle(e).wordBreak)")) == {"keep-all"}, "a caption or a quiz breaks Korean words")
+    browser.close()
+    row = "<tr><td>{}</td><td>x</td></tr>"
+    for cell, long in (("BAR0", False), ("a" * 40, False), ("a" * 41, True), ("<code>" + "a" * 30 + "</code>", False), ("가" * 21, True)):
+        check(("long" in book.long_cells(row.format(cell))) == long, f"table: the first cell {cell[:20]} is {'not ' if long else ''}marked as long")
+
     # every choice of every quiz, in the list and in the figure
     for name, count in (("01-mailbox", 1), ("02-blocked", 1), ("04-elements", 3)):
         run = subprocess.run([sys.executable, ROOT / "tests/quiz.py", site / f"{name}.html"], capture_output=True, text=True)

@@ -253,13 +253,19 @@ def catppuccin():
     return colours + (ASSETS / "book-catppuccin.css").read_text(encoding="utf-8")
 
 
+def long_cells(page):
+    """Mark the first cells of the rows that are too long for one line. A Korean letter counts as two."""
+    size = lambda html: sum(2 if ord(c) > 0x1100 else 1 for c in unescape(re.sub(r"<[^>]+>", "", html)).strip())
+    return re.sub(r"(<tr>\s*<td)((?: style=\"[^\"]*\")?>)(.*?)(?=</td>)", lambda m: m[1] + (' class="long"' if size(m[3]) > 40 else "") + m[2] + m[3], page, flags=re.S)
+
+
 def finish_pages(site, src, tinted):
     dates = {}
     for f in src.rglob("*.md"):
         name = f.relative_to(src).with_suffix(".html")
         dates[(name.with_name("index.html") if name.name.lower() == "readme.html" else name).as_posix()] = f
     for page in site.rglob("*.html"):
-        text = glossary(page.read_text(encoding="utf-8"))
+        text = long_cells(glossary(page.read_text(encoding="utf-8")))
         name = page.relative_to(site).as_posix()
         if name in dates:
             date = in_language(UPDATED, text).format(f"{changed(dates[name]):%Y-%m-%d}")

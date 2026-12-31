@@ -15,6 +15,8 @@
 .diagram::before { content: "Scroll sideways to see the whole figure."; content: "Scroll sideways to see the whole figure." / "";
   display: block; overflow: hidden; position: sticky; left: 0; font-size: .85em; line-height: 1.6; font-style: italic;
   max-height: clamp(0px, (var(--min) - 100cqw) * 999, 3.2em); }
+:lang(ko) .diagram::before { content: "옆으로 밀면 그림 전체가 보입니다."; content: "옆으로 밀면 그림 전체가 보입니다." / ""; }
+:lang(ko) :is(.diagram figcaption, .quiz) { word-break: keep-all; overflow-wrap: break-word; }      /* Korean: a new line starts at a space */
 /* One style for all figures, like a datasheet: one letter size, one line width, black and grey first. */
 .dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
 svg.dia text { font-family: var(--figure-font, "Open Sans", Pretendard, system-ui, sans-serif); }   /* a theme may set the font; SVG files do not get this line */

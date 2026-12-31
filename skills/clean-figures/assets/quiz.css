@@ -16,4 +16,4 @@
 .quiz-hit { cursor: pointer; } .quiz-hit rect { fill: transparent; stroke: transparent; stroke-width: 1.5; }
 .quiz-hit:hover rect { fill: currentColor; fill-opacity: .06; }
 .quiz-hit.is-true rect { stroke: var(--cf-key, currentColor); } .quiz-hit.is-false rect { stroke: var(--cf-danger, currentColor); stroke-dasharray: 5 4; }
-@media print { .quiz-hidden { display: revert; } .quiz-status { display: none; } }
+@media print { .quiz-hidden { display: revert; } .quiz details::details-content { content-visibility: visible; block-size: auto; } .quiz-status { display: none; } }
