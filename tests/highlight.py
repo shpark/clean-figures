@@ -74,6 +74,8 @@ CASES = [
     ("json", '{"a": "b", "c": -1.5, "d": null}', 'f"a"|s"b"|f"c"|n-1.5|f"d"|nnull'),
     ("html", '<!-- <a> --><a href="b">c &lt; d</a>', 'c<!-- <a> -->|f<a|thref|s"b"|n&lt;|f</a'),
     ("css", "a:hover { color: #fff; margin: -1px } /* b: c */", "fcolor|n#fff|fmargin|n-1px|c/* b: c */"),
+    ("console", "$ make \\\n  -j8\ncosts $ 5\n# root\n$ ls", "c$|kmake \\\n  -j8|c$|kls"),
+    ("log", "[  1.25] a [2]\n<3>[4.0] b\n[ERROR] c\n2026-01-31T10:00:00.5Z d\nJan  3 10:00:00 e\n10:00:00.123 f\n10 g", "c[  1.25]|c<3>[4.0]|c2026-01-31T10:00:00.5Z|cJan  3 10:00:00|c10:00:00.123"),
 ]
 for language, text, expected in CASES:
     found = "|".join(kind + word for kind, word in marks(highlight(code(text, language))))
@@ -93,6 +95,8 @@ for name, html in pages.items():
 
 check(highlight('<code class="language-c">/* a <mark>b */ int</mark></code>') ==
       '<code class="language-c"><span class="hl-comment">/* a </span><mark><span class="hl-comment">b */</span> <span class="hl-keyword">int</span></mark></code>', "a mark crosses a tag")
+check(highlight('<code class="language-log">[1.0] <span class="bad">error -5</span></code>') ==
+      '<code class="language-log"><span class="hl-comment">[1.0]</span> <span class="bad">error -5</span></code>', "the mark of an error in a log is lost")
 for same in ("<pre><code>int a;</code></pre>", f'<!-- {code("int a;", "c")} -->', code("int a;", "text"), f'<script>"{code("int a;", "c")}"</script>'):
     check(highlight(same) == same, f"should stay as it is: {same}")
 with contextlib.redirect_stderr(io.StringIO()) as said:

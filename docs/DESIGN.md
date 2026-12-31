@@ -23,12 +23,16 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `scripts/symbols.py` | Python | More circuit symbols. There is no JavaScript version |
 | `scripts/check_figures.py` | Python | Opens a page in a real browser and looks for label problems |
 | `scripts/quiz.js` | JavaScript | Turns a list of choices and explanations into a quiz, also inside a figure. Independent of the two libraries |
-| `scripts/finish.py` | Python | Adds "Last updated" and a contents list to a standalone page, and calls `highlight.py` |
+| `scripts/finish.py` | Python | Adds "Last updated" and a contents list to a standalone page, puts its glossary into a closed box, and calls `highlight.py` |
 | `scripts/highlight.py` | Python | Marks keywords, comments, strings and so on in code |
+| `scripts/book.py` | Python | Builds an mdBook with figures, components and quizzes, and checks its sources |
+| `scripts/copy.js` | JavaScript | The copy button of the code boxes. `finish.py` and `book.py` put it into pages that need it |
+| `scripts/search-cjk.js` | JavaScript | Lets the search of an mdBook find Korean, Japanese and Chinese words |
 | `scripts/beside.js` | JavaScript | Hides the contents list beside the text while a wide block passes. `finish.py` puts it into pages that need it |
 | `assets/quiz.css` | CSS | The look of the quizzes |
 | `assets/clean-figures.css` | CSS | All line widths, letter sizes, greys and colours, the look of code, a table style for pages that have none, and a thin box around `<details>` |
-| `assets/components.css` | CSS | Notes, summaries, code, tabs, steps and other parts for pages, each in four designs. Independent of the figures |
+| `assets/components.css` | CSS | Notes, summaries, code, tabs, steps and other parts for pages, each in four or five designs. Independent of the figures |
+| `assets/book.css`, `assets/book-catppuccin.css` | CSS | An mdBook in the look of the figures, and its parts in the colours of Catppuccin |
 | `components/` | HTML, JSON | The HTML of each design, and `components.json`, the list of them all |
 | `assets/catppuccin.css`, `assets/catppuccin-fonts.css`, `assets/catppuccin-fonts-ko.css` | CSS | Four colour themes, and their fonts inside two files: Latin and Korean |
 | `SKILL.md` | Text | Tells an AI agent which figure to choose, and the style rules |
@@ -39,9 +43,10 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `tests/highlight.py` | Python | Checks which words of code get which mark |
 | `tests/contents.py` | Python | Checks what `finish.py` writes |
 | `tests/beside.py` | Python | Scrolls past wide blocks and checks the contents list |
+| `tests/book.py` | Python | Builds `examples/book`, uses its pages in a browser, and gives `book.py` wrong books |
 | `tests/languages.py` | Python | Switches the language and checks the place of the switch |
 
-The first fourteen are in `skills/clean-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker, `tests/quiz.py`, `tests/components.py`, `tests/beside.py` and `tests/languages.py` need something extra: Playwright and a browser.
+The first eighteen rows are in `skills/clean-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker, `tests/quiz.py`, `tests/components.py`, `tests/beside.py`, `tests/languages.py` and `tests/book.py` need something extra: Playwright and a browser. `book.py` and its test also need mdBook.
 
 ## From a function to a file
 
@@ -95,7 +100,9 @@ SVG files contain only the light values, and paper gets them too.
 
 ### Colour themes
 
-A theme is a second CSS file that sets variables and never touches a class of the figures: `--figure-bg`, the text colour, `color-scheme`, `--figure-font`, and `--figure-blue`, `--figure-orange` and `--figure-red`. The greys follow by themselves, because they are the text colour made partly transparent. `catppuccin.css` does this for four flavours. It is a separate file, so pages without a theme, mdBooks and SVG files do not change.
+A theme is a second CSS file that sets variables and never touches a class of the figures: `--figure-bg`, the text colour, `color-scheme`, `--figure-font`, and `--figure-blue`, `--figure-orange` and `--figure-red`. The greys follow by themselves, because they are the text colour made partly transparent. `catppuccin.css` does this for four flavours. It is a separate file, so pages without a theme, mdBooks that `book.py` does not build and SVG files do not change.
+
+The components have variables of the same kind, from `--cf-note` to `--cf-danger`, and `--cf-accent`, `--cf-panel` and `--cf-frame`. Without a theme they are not set, and each rule falls back to ink and grey. For a book, `book.py` takes the colours from `catppuccin.css` and gives each flavour to one of the themes that mdBook already has. So there is one list of colours for pages and books.
 
 ### Code
 
@@ -104,6 +111,16 @@ A theme is a second CSS file that sets variables and never touches a class of th
 `clean-figures.css` gives them weight and slant, and a theme gives them colours through variables, from `--code-keyword` to `--code-comment`. So bold and italics are the same everywhere, and the code still works on paper, where the colours go away. The colours follow the [style guide of Catppuccin](https://github.com/catppuccin/catppuccin/blob/main/docs/style-guide.md). Those of Latte are too pale for letters (its yellow has a contrast of 2.3 to the page), so there each is darker with the same hue, until its contrast is 4.5 also in a marked line. Frappé has three colours that are a little lighter for the same reason.
 
 A language is a short list of expressions, and the first one that fits wins. This is not a parser: it keeps the kit free of dependencies, and is good enough for the short listings of a manual.
+
+Console output and logs are no languages, but use the same marks: commands stand out like keywords, and times step back like comments. The words that show an error are the one place with red letters. A person marks them, because a word such as "error" is often harmless. They are bold too, for paper and for readers who do not see red.
+
+### Books
+
+`book.py` works on a copy of the book and never changes the sources. They stay normal Markdown: callouts are those of GitHub, and the options of a code block stand behind its language, where other programs ignore them. The script turns both into HTML before mdBook sees them, so the code has the same marks as on a single page and needs no highlighter in the browser.
+
+Its settings go to mdBook as variables of the environment. They win over `book.toml`, and everything else in that file stays.
+
+With the side bar open, the window is wider than the room for the text. So `book.css` measures the text area (`cqw`), where `clean-figures.css` measures the window (`vw`).
 
 ## Keeping both languages the same
 
@@ -132,6 +149,7 @@ To change a method:
 | A component has text that is hard to read, is too wide for a phone, or loses something on paper | `tests/components.py` |
 | A word of code gets the wrong mark, or the code itself changes | `tests/highlight.py`, for the cases in it |
 | The contents list differs from the headings, or lies on a wide block | `tests/contents.py`, `tests/beside.py` |
+| A book has a missing figure, a wrong quiz or a dead link | `book.py`: it writes nothing |
 | The language switch covers the title or the contents list, or leads to the wrong page | `tests/languages.py` |
 | An arrow points the wrong way, or a statement is wrong | Only a person or an agent who looks at the figure |
 

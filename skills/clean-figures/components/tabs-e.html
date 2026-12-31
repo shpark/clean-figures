@@ -1,0 +1,23 @@
+<p>An interrupt handler also changes the counter, so the interrupt must wait:</p>
+<div class="cf-tabs cf-tabs-e" role="radiogroup" aria-label="Language">
+<b>Add 1 to count</b>
+<div><label><input type="radio" name="cf-tabs-e" autocomplete="off" checked>C</label>
+<div><pre tabindex="0"><code class="language-c">uint32_t old = __get_PRIMASK();
+__disable_irq();
+count++;
+__set_PRIMASK(old);</code></pre>
+<p>These functions are part of CMSIS.</p></div></div>
+<div><label><input type="radio" name="cf-tabs-e" autocomplete="off">Rust</label>
+<div><pre tabindex="0"><code class="language-rust">cortex_m::interrupt::free(|_| {
+    unsafe { COUNT += 1 }
+});</code></pre>
+<p>The <code>cortex-m</code> crate restores the old state after the block.</p></div></div>
+<div><label><input type="radio" name="cf-tabs-e" autocomplete="off">Arm assembly</label>
+<div><pre tabindex="0"><code class="language-asm">mrs   r2, primask
+cpsid i
+ldr   r1, [r0]
+adds  r1, r1, #1
+str   r1, [r0]
+msr   primask, r2</code></pre>
+<p>Before this code, <code>r0</code> holds the address of the counter.</p></div></div>
+</div>

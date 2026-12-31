@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width">
 <title>Clean Figures: examples</title>
 <link rel="stylesheet" href="skills/clean-figures/assets/clean-figures.css">
+<link rel="stylesheet" href="skills/clean-figures/assets/components.css">
 <link rel="stylesheet" href="skills/clean-figures/assets/quiz.css">
 <style>
 :root { color-scheme: light dark; --figure-bg: light-dark(#fff, #161923); --ink: light-dark(#111, #ccd); }
@@ -21,7 +22,7 @@ a { color: inherit; }
 <h1>Clean Figures: examples</h1>
 <p class="updated">Last updated: 2026-12-30 00:13 UTC+09:00</p>
 <p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
-<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#swimlanes">Swimlanes over time</a></li><li><a href="#software">Software</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#waveforms">Waveforms</a></li><li><a href="#processor">Processors, caches and address translation</a></li><li><a href="#headers">Headers</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#plots">Plots</a></li><li><a href="#calculations">Calculations with labelled numbers</a></li><li><a href="#tables">Tables</a></li><li><a href="#listings">Code</a></li><li><a href="#notes">Side notes</a></li><li><a href="#stacks">Stacked parts</a></li><li><a href="#blocks">Blocks, states and sketches</a></li><li><a href="#quizzes">Quizzes: answer inside the figure</a></li><li><a href="#design">How Clean Figures works</a></li></ol></nav>
+<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#swimlanes">Swimlanes over time</a></li><li><a href="#software">Software</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#waveforms">Waveforms</a></li><li><a href="#processor">Processors, caches and address translation</a></li><li><a href="#headers">Headers</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#plots">Plots</a></li><li><a href="#calculations">Calculations with labelled numbers</a></li><li><a href="#tables">Tables</a></li><li><a href="#listings">Code</a></li><li><a href="#notes">Side notes and terms</a></li><li><a href="#stacks">Stacked parts</a></li><li><a href="#blocks">Blocks, states and sketches</a></li><li><a href="#quizzes">Quizzes: answer inside the figure</a></li><li><a href="#design">How Clean Figures works</a></li></ol></nav>
 <p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server). Notes, steps, code and other parts for pages are in <a href="library.html">the component library</a>.</p>
 <fieldset class="flavour" onchange="event.target.value ? document.documentElement.dataset.theme = event.target.value : delete document.documentElement.dataset.theme">
 <legend>Colours of this page</legend>
@@ -345,6 +346,73 @@ a { color: inherit; }
 <text class="num" x="436.8" y="274" text-anchor="middle">3 µs</text>
 </svg>
 <figcaption>Core 1 waits 3 µs, because core 0 has the lock for the shared total. Core 2 comes later and does not wait for the lock. Grey: running. Empty box: waiting. Illustrative values, to scale.</figcaption>
+</figure>
+
+<h3>A mailbox with a lock</h3>
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewBox="0 0 760 234" role="img" aria-labelledby="mailbox-lock-t mailbox-lock-d" xmlns="http://www.w3.org/2000/svg">
+<title id="mailbox-lock-t">A mailbox with a lock</title>
+<desc id="mailbox-lock-d">Core 0 writes to the mailbox and holds its lock from 4 to 18 µs. Core 1 tries to write at 10 µs, but the lock is taken, so nothing is written. It waits until 22 µs and tries again. The lock is free, and core 1 writes until 32 µs.</desc>
+<text class="num" x="108" y="18" text-anchor="end">time (µs)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31"/>
+<text class="num" x="182.0" y="18" text-anchor="middle">4</text>
+<line class="axis" x1="182.0" y1="24" x2="182.0" y2="31"/>
+<text class="num" x="275.0" y="18" text-anchor="middle">10</text>
+<line class="axis" x1="275.0" y1="24" x2="275.0" y2="31"/>
+<text class="num" x="399.0" y="18" text-anchor="middle">18</text>
+<line class="axis" x1="399.0" y1="24" x2="399.0" y2="31"/>
+<text class="num" x="461.0" y="18" text-anchor="middle">22</text>
+<line class="axis" x1="461.0" y1="24" x2="461.0" y2="31"/>
+<text class="num" x="616.0" y="18" text-anchor="middle">32</text>
+<line class="axis" x1="616.0" y1="24" x2="616.0" y2="31"/>
+<text class="num" x="740.0" y="18" text-anchor="middle">40</text>
+<line class="axis" x1="740.0" y1="24" x2="740.0" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31"/>
+<text class="" x="108" y="63.0" text-anchor="end">Core 0</text>
+<line class="axis" x1="120" y1="70" x2="740" y2="70"/>
+<rect class="blank" x="182" y="46" width="217" height="24"/>
+<rect class="bar" x="182" y="46" width="217" height="24"/>
+<text class="" x="290.5" y="63" text-anchor="middle">write message</text>
+<text class="" x="108" y="123.0" text-anchor="end">Mailbox</text>
+<line class="axis" x1="120" y1="130" x2="740" y2="130"/>
+<rect class="blank" x="182" y="106" width="217" height="24"/>
+<rect class="bar" x="182" y="106" width="217" height="24"/>
+<text class="" x="290.5" y="123" text-anchor="middle">lock = 1</text>
+<rect class="blank" x="461" y="106" width="155" height="24"/>
+<rect class="bar" x="461" y="106" width="155" height="24"/>
+<text class="" x="538.5" y="123" text-anchor="middle">lock = 1</text>
+<text class="" x="108" y="183.0" text-anchor="end">Core 1</text>
+<line class="axis" x1="120" y1="190" x2="740" y2="190"/>
+<rect class="blank" x="228.5" y="166" width="46.5" height="24"/>
+<rect class="bar" x="228.5" y="166" width="46.5" height="24"/>
+<rect class="blank" x="275" y="166" width="186" height="24"/>
+<rect class="wave" x="275" y="166" width="186" height="24"/>
+<text class="" x="368" y="183" text-anchor="middle">waits</text>
+<rect class="blank" x="461" y="166" width="155" height="24"/>
+<rect class="bar" x="461" y="166" width="155" height="24"/>
+<text class="" x="538.5" y="183" text-anchor="middle">write message</text>
+<line class="wave" x1="182" y1="70" x2="182" y2="100"/>
+<path class="dot" d="M182 106 L178.2 97 L185.8 97 Z"/>
+<text class="lab" x="190" y="93" text-anchor="start">take lock</text>
+<line class="wave" x1="399" y1="70" x2="399" y2="100"/>
+<path class="dot" d="M399 106 L395.2 97 L402.8 97 Z"/>
+<text class="lab" x="407" y="93" text-anchor="start">free lock</text>
+<line class="wave" x1="275" y1="166" x2="275" y2="136"/>
+<path class="dot" d="M275 130 L278.8 139 L271.2 139 Z"/>
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 269 144 L 281 156 M 269 156 L 281 144"/>
+<text class="lab" x="289" y="155" text-anchor="start">already taken</text>
+<line class="wave" x1="461" y1="166" x2="461" y2="136"/>
+<path class="dot" d="M461 130 L464.8 139 L457.2 139 Z"/>
+<text class="lab" x="469" y="153" text-anchor="start">take lock</text>
+<line class="dimline" x1="275.0" y1="222" x2="461.0" y2="222"/>
+<line class="dimline" x1="275.0" y1="217" x2="275.0" y2="227"/>
+<line class="dimline" x1="461.0" y1="217" x2="461.0" y2="227"/>
+<path class="dot" d="M275 222 L284 218.2 L284 225.8 Z"/>
+<path class="dot" d="M461 222 L452 225.8 L452 218.2 Z"/>
+<text class="num" x="368.0" y="214" text-anchor="middle">12 µs</text>
+</svg>
+<figcaption>Core 1 comes too early and does not get the lock (X). It tries again 12 µs later. Grey: running, or lock taken. Empty box: waiting. Illustrative values, to scale.</figcaption>
 </figure>
 
 <h3>Double buffering between DMA and CPU</h3>
@@ -1154,6 +1222,36 @@ a { color: inherit; }
 <text class="num" x="420.0" y="522" text-anchor="middle">24 ms from reset to ready</text>
 </svg>
 <figcaption>Signals above, programs below, on one time axis. RESET_N is active low: the first program starts when it rises. Grey: running. Illustrative values, to scale.</figcaption>
+</figure>
+
+<h3>Memory protection between tasks</h3>
+<figure class="diagram" style="--min:472px">
+<svg class="dia" viewBox="-8 -10 527 219" style="max-width:527px" role="img" aria-labelledby="memory-protection-t memory-protection-d" xmlns="http://www.w3.org/2000/svg">
+<title id="memory-protection-t">Memory protection between tasks</title>
+<desc id="memory-protection-d">Task A reads and writes its own memory, and reads the shared table. Its write to the memory of task B is stopped by the memory protection unit.</desc>
+<rect class="wave" x="0" y="70" width="120" height="60"/>
+<text class="name" x="60" y="105" text-anchor="middle">Task A</text>
+<rect class="wave" x="360" y="0" width="150" height="40"/>
+<text x="435" y="25" text-anchor="middle">Memory of A</text>
+<path class="wave" fill="none" d="M 200 20 L 354 20"/>
+<path class="dot" d="M360 20 L351 23.8 L351 16.2 Z"/>
+<text x="280" y="10" text-anchor="middle">read, write</text>
+<rect class="wave" x="360" y="80" width="150" height="40"/>
+<text x="435" y="105" text-anchor="middle">Shared table</text>
+<path class="wave" fill="none" d="M 200 100 L 354 100"/>
+<path class="dot" d="M360 100 L351 103.8 L351 96.2 Z"/>
+<text x="280" y="90" text-anchor="middle">read</text>
+<rect class="wave" x="360" y="160" width="150" height="40"/>
+<text x="435" y="185" text-anchor="middle">Memory of B</text>
+<path class="wave" fill="none" d="M 120 100 L 200 100"/>
+<path class="wave" fill="none" d="M 200 20 L 200 180"/>
+<circle class="dot" cx="200" cy="100" r="3"/>
+<path class="wave" fill="none" d="M 200 180 L 354 180"/>
+<path class="dot" d="M360 180 L351 183.8 L351 176.2 Z"/>
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 274 174 L 286 186 M 274 186 L 286 174"/>
+<text class="lab" x="280" y="166" text-anchor="middle">write: no access</text>
+</svg>
+<figcaption>Task A may use its own memory and read the shared table. The memory protection unit stops its write to the memory of task B (X), and the CPU raises a fault.</figcaption>
 </figure>
 
 <h2 id="waveforms">Waveforms</h2>
@@ -2856,6 +2954,8 @@ a { color: inherit; }
 <h2 id="listings">Code</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/listings.py">examples/listings.py</a></p>
 <h3>C: read the identity of a flash chip</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>nor.c</b> <span>illustrative</span></figcaption>
 <pre tabindex="0"><code class="language-c"><span class="hl-keyword">#include</span> <span class="hl-string">&lt;stdint.h&gt;</span>
 <span class="hl-keyword">#define</span> <span class="hl-number">CMD_READ_ID</span>  <span class="hl-number">0x9Fu</span>
 
@@ -2869,8 +2969,11 @@ a { color: inherit; }
     <span class="hl-function">log_info</span>(<span class="hl-string">"chip %02x"</span>, id[<span class="hl-number">0</span>]);
     <span class="hl-keyword">return</span> id[<span class="hl-number">0</span>] == <span class="hl-number">0xFF</span> ? -<span class="hl-number">EIO</span> : <span class="hl-number">0</span>;   <span class="hl-comment">// all ones: nothing is connected</span>
 }</code></pre>
+</figure>
 
 <h3>Rust: a counter that an interrupt also changes</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>ticks.rs</b> <span>illustrative</span></figcaption>
 <pre tabindex="0"><code class="language-rust"><span class="hl-keyword">use</span> core::sync::atomic::{<span class="hl-type">AtomicU32</span>, <span class="hl-type">Ordering</span>};
 
 <span class="hl-keyword">static</span> <span class="hl-number">TICKS</span>: <span class="hl-type">AtomicU32</span> = <span class="hl-type">AtomicU32</span>::<span class="hl-function">new</span>(<span class="hl-number">0</span>);
@@ -2884,8 +2987,11 @@ a { color: inherit; }
 <span class="hl-keyword">pub</span> <span class="hl-keyword">fn</span> <span class="hl-function">elapsed</span>(since: <span class="hl-type">u32</span>) -&gt; <span class="hl-type">u32</span> {
     <span class="hl-number">TICKS</span>.<span class="hl-function">load</span>(<span class="hl-type">Ordering</span>::<span class="hl-type">Relaxed</span>).<span class="hl-function">wrapping_sub</span>(since)   <span class="hl-comment">// right after a wrap too</span>
 }</code></pre>
+</figure>
 
 <h3>Python: the voltage lost in a cable</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>cable.py</b> <span>illustrative</span></figcaption>
 <pre tabindex="0"><code class="language-python"><span class="hl-number">COPPER</span> = <span class="hl-number">0.0172</span>   <span class="hl-comment"># resistivity, ohm mm2 / m</span>
 
 <span class="hl-keyword">def</span> <span class="hl-function">lost</span>(metres, area, amps):
@@ -2896,8 +3002,11 @@ a { color: inherit; }
 
 <span class="hl-keyword">for</span> amps <span class="hl-keyword">in</span> (<span class="hl-number">1</span>, <span class="hl-number">4</span>, <span class="hl-number">10</span>):
     <span class="hl-function">print</span>(<span class="hl-string">f"{amps} A: {lost(20, 0.75, amps):.1f} V"</span>)</code></pre>
+</figure>
 
 <h3>Shell: flash a board</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>flash.sh</b> <span>illustrative</span></figcaption>
 <pre tabindex="0"><code class="language-sh"><span class="hl-comment">#!/bin/sh</span>
 <span class="hl-comment"># Build, flash, and read the first lines of the log.</span>
 <span class="hl-keyword">set</span> -eu
@@ -2910,8 +3019,11 @@ PORT=<span class="hl-type">${1:-/dev/ttyUSB0}</span>
 <span class="hl-function">make</span> -j8 firmware.bin
 <span class="hl-function">esptool</span> --port <span class="hl-string">"$PORT"</span> write_flash 0x10000 firmware.bin
 <span class="hl-function">timeout</span> 5 cat <span class="hl-string">"$PORT"</span> | <span class="hl-function">head</span> -n 20</code></pre>
+</figure>
 
 <h3>SystemVerilog: two flip-flops against an undecided value</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>synchronizer.sv</b> <span>illustrative</span></figcaption>
 <pre tabindex="0"><code class="language-systemverilog"><span class="hl-keyword">module</span> <span class="hl-type">synchronizer</span> (
     <span class="hl-keyword">input</span>  <span class="hl-type">logic</span> clk, rst_n,
     <span class="hl-keyword">input</span>  <span class="hl-type">logic</span> d,          <span class="hl-comment">// from another clock domain</span>
@@ -2923,8 +3035,11 @@ PORT=<span class="hl-type">${1:-/dev/ttyUSB0}</span>
         <span class="hl-keyword">if</span> (!rst_n) {q, first} &lt;= <span class="hl-number">2'b00</span>;
         <span class="hl-keyword">else</span>        {q, first} &lt;= {first, d};
 <span class="hl-keyword">endmodule</span></code></pre>
+</figure>
 
 <h3>Device tree: a flash chip on a bus</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>board.dts</b> <span>illustrative</span></figcaption>
 <pre tabindex="0"><code class="language-dts"><span class="hl-type">&amp;spi0</span> {
     <span class="hl-function">status</span> = <span class="hl-string">"okay"</span>;
 
@@ -2934,14 +3049,47 @@ PORT=<span class="hl-type">${1:-/dev/ttyUSB0}</span>
         <span class="hl-function">spi-max-frequency</span> = &lt;<span class="hl-number">50000000</span>&gt;;
     };
 };</code></pre>
+</figure>
 
-<h2 id="notes">Side notes</h2>
+<h3>Console: commands and their output</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>Console</b> <span>illustrative</span></figcaption>
+<pre tabindex="0"><code class="language-console"><span class="hl-comment">$</span> <span class="hl-keyword">flash-tool probe --bus 0</span>
+chip   w25q128
+size   16 MiB
+<span class="hl-comment">$</span> <span class="hl-keyword">flash-tool erase --bus 0 \
+    --from 0x10000 --size 64K</span>
+erased 16 sectors in 0.8 s</code></pre>
+</figure>
+
+<h3>Log: the words that show the error</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>Log of the board</b> <span>illustrative</span></figcaption>
+<pre tabindex="0"><code class="language-log"><span class="hl-comment">[    2.104311]</span> spi0: 1 device found
+<span class="hl-comment">[    2.110874]</span> flash 0: 16 MiB, 4096 sectors
+...
+<span class="hl-comment">[    7.390120]</span> flash 0: write 0x012000, 256 bytes
+<span class="hl-comment">[    7.890455]</span> flash 0: status 0x03 after 500 ms, still busy: <span class="bad">timeout, error -110</span>
+<span class="hl-comment">[    7.890601]</span> update: stopped at sector 18</code></pre>
+</figure>
+
+<h2 id="notes">Side notes and terms</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/notes.py">examples/notes.py</a></p>
 <h3>What a term means</h3>
 <div class="with-note"><p>A signal from another clock domain goes through two flip-flops in a row. The output of the first one can be undecided for a moment after the clock edge. The second one samples it a full clock period later, when it has almost certainly settled.</p><aside><b>Undecided</b>: the usual word is <i>metastable</i>. It can happen when the input changes within the setup and hold time.</aside></div>
 
 <h3>Where a number comes from</h3>
 <div class="with-note"><p>A cable of 20 m with copper wires of 0.75 mm² loses 9.2 V at 10 A. From a 12 V supply, only 2.8 V would reach the load. A thicker wire or a higher supply voltage solves this.</p><aside><b>20 m</b>: the current flows there and back, so the calculation uses 40 m of wire.</aside></div>
+
+<h3>Terms that some readers know</h3>
+<p>finish.py puts the list into the closed box and counts the terms.</p>
+<details><summary>3 terms</summary>
+<dl class="terms">
+<dt>DMA engine</dt><dd>Copies data between memory and a device while the CPU does something else.</dd>
+<dt>Descriptor</dt><dd>One job for the DMA engine: from where, to where, how many bytes.</dd>
+<dt>Doorbell</dt><dd>A register. A write to it tells the device that new descriptors are ready.</dd>
+</dl>
+</details>
 
 <h2 id="stacks">Stacked parts</h2>
 <p>Source: <a href="https://github.com/shpark/clean-figures/blob/main/examples/stacks.py">examples/stacks.py</a></p>
@@ -3793,4 +3941,39 @@ PORT=<span class="hl-type">${1:-/dev/ttyUSB0}</span>
 </figure>
 
 <script src="skills/clean-figures/scripts/quiz.js"></script>
+<script>{ // Copy buttons for the boxes of code of components.css (code-e, change-e, tabs-e). scripts/finish.py and scripts/book.py put this into pages that need it.
+  // In a console it copies only the commands after "$ ", and in a change only the new version.
+  const words = { ko: { copy: "복사", commands: "명령 복사", done: "복사됨", failed: "복사 안 됨" }, en: { copy: "Copy", commands: "Copy the commands", done: "Copied", failed: "Not copied" } };
+  const say = words[document.documentElement.lang.split("-")[0]] ?? words.en;
+  for (const pre of document.querySelectorAll(".cf-code-e pre, .cf-change-e pre, .cf-tabs-e pre")) {
+    const code = pre.querySelector("code") ?? pre, button = document.createElement("button");
+    const commands = [...(code.matches(".language-console, .is-console") ? code.textContent.matchAll(/^\$ ((?:[^\\\n]|\\[^])+)/gm) : [])].map(m => m[1]);
+    const text = () => {
+      if (commands.length) return commands.join("\n");
+      const copy = code.cloneNode(true);
+      for (const old of copy.querySelectorAll("del")) old.remove();
+      return copy.textContent.replace(/\n$/, "");
+    };
+    const show = (state, name) => { button.className = `cf-code-copy ${state}`; button.title = name; button.setAttribute("aria-label", name); };
+    const rest = () => show("", commands.length ? say.commands : say.copy);
+    button.type = "button";
+    button.addEventListener("click", async () => {
+      let done = true;
+      try { await navigator.clipboard.writeText(text()); }
+      catch {      // a page over http has no clipboard
+        const area = Object.assign(document.createElement("textarea"), { value: text() });
+        document.body.append(area);
+        area.select();
+        done = document.execCommand("copy");
+        area.remove();
+        button.focus({ preventScroll: true });
+      }
+      done ? show("is-done", say.done) : show("is-failed", say.failed);
+      setTimeout(rest, 1500);
+    });
+    rest();
+    pre.before(button);
+  }
+}
+</script>
 </html>

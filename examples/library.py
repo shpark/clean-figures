@@ -13,7 +13,7 @@ details.html.html > summary { width: fit-content; margin: 0; padding: 2px 0; }
 .html pre { overflow-x: auto; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
 @media print { .html:not([open]) { display: none; } }"""
 
-INTRO = """<p>Parts for technical pages: notes, summaries, code, steps, facts and so on. Each has four designs. All values are illustrative.</p>
+INTRO = """<p>Parts for technical pages: notes, summaries, code, steps, facts and so on. Each has four designs, and code, tabs, changes and callouts have a fifth, <b>E</b>: these four look like one family. All values are illustrative.</p>
 <p>To use one, load <code>components.css</code> after <code>clean-figures.css</code> and copy the HTML below the design. In one document, stay with one design of each component. Figures, tables, side notes and quizzes are on <a href="index.html">the examples page</a>.</p>"""
 
 

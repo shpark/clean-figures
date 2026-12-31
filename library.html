@@ -26,7 +26,7 @@ details.html.html > summary { width: fit-content; margin: 0; padding: 2px 0; }
 <link rel="stylesheet" href="skills/clean-figures/assets/catppuccin.css">
 <h1>Clean Figures: component library</h1>
 <p class="updated">Last updated: 2026-12-30 00:13 UTC+09:00</p>
-<p>Parts for technical pages: notes, summaries, code, steps, facts and so on. Each has four designs. All values are illustrative.</p>
+<p>Parts for technical pages: notes, summaries, code, steps, facts and so on. Each has four designs, and code, tabs, changes and callouts have a fifth, <b>E</b>: these four look like one family. All values are illustrative.</p>
 <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#callout">Callout</a></li><li><a href="#summary">Summary</a></li><li><a href="#term">Term</a></li><li><a href="#code">Code block</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#change">Code change</a></li><li><a href="#steps">Steps</a></li><li><a href="#changelog">Changelog</a></li><li><a href="#pager">Previous and next</a></li><li><a href="#facts">Key facts</a></li><li><a href="#compare">Comparison</a></li><li><a href="#status">Status label</a></li></ol></nav>
 <p>To use one, load <code>components.css</code> after <code>clean-figures.css</code> and copy the HTML below the design. In one document, stay with one design of each component. Figures, tables, side notes and quizzes are on <a href="index.html">the examples page</a>.</p>
 <fieldset class="flavour" onchange="event.target.value ? document.documentElement.dataset.theme = event.target.value : delete document.documentElement.dataset.theme">
@@ -53,7 +53,7 @@ details.html.html > summary { width: fit-content; margin: 0; padding: 2px 0; }
 <span class="hl-function">&lt;aside</span> <span class="hl-type">role</span>=<span class="hl-string">&quot;note&quot;</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-callout-a is-danger&quot;</span>&gt;<span class="hl-function">&lt;p</span>&gt;<span class="hl-function">&lt;b</span>&gt;Danger:<span class="hl-function">&lt;/b</span>&gt; Read protection level 2 cannot be undone. It closes the debug port for good, so you can never load a repaired image through it.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/aside</span>&gt;
 </code></pre>
 </details>
-<h3 class="design" id="callout-b"><b>B</b> Frame with the word on its edge (the usual choice)</h3>
+<h3 class="design" id="callout-b"><b>B</b> Frame with the word on its edge</h3>
 <p>The boot loader writes the new image into flash bank 2, checks it and then swaps the banks.</p>
 <aside role="note" class="cf-callout-b"><b>Note</b><p>An erase always clears at least one page of 2&nbsp;KB. To change a single byte, first copy the page to RAM.</p></aside>
 <aside role="note" class="cf-callout-b is-warning"><b>Warning</b><p>Do not reset the chip during an erase. The page can then read as blank, but lose new data later.</p></aside>
@@ -93,6 +93,22 @@ details.html.html > summary { width: fit-content; margin: 0; padding: 2px 0; }
 <span class="hl-function">&lt;aside</span> <span class="hl-type">role</span>=<span class="hl-string">&quot;note&quot;</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-callout-d is-warning&quot;</span>&gt;<span class="hl-function">&lt;b</span>&gt;Warning<span class="hl-function">&lt;/b</span>&gt;<span class="hl-function">&lt;p</span>&gt;<span class="hl-function">&lt;strong</span>&gt;Do not reset the chip during an erase.<span class="hl-function">&lt;/strong</span>&gt; The page can then read as blank, but lose new data later.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/aside</span>&gt;
 <span class="hl-function">&lt;p</span>&gt;Set the read protection only when the product is ready for delivery.<span class="hl-function">&lt;/p</span>&gt;
 <span class="hl-function">&lt;aside</span> <span class="hl-type">role</span>=<span class="hl-string">&quot;note&quot;</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-callout-d is-danger&quot;</span>&gt;<span class="hl-function">&lt;b</span>&gt;Danger<span class="hl-function">&lt;/b</span>&gt;<span class="hl-function">&lt;p</span>&gt;<span class="hl-function">&lt;strong</span>&gt;Read protection level 2 cannot be undone.<span class="hl-function">&lt;/strong</span>&gt; It closes the debug port for good, so you can never load a repaired image through it.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/aside</span>&gt;
+</code></pre>
+</details>
+<h3 class="design" id="callout-e"><b>E</b> Grey area with a sign (the usual choice)</h3>
+<p>The boot loader writes the new image into flash bank 2, checks it and then swaps the banks.</p>
+<aside role="note" class="cf-callout-e"><b>Note</b><p>An erase always clears at least one page of 2&nbsp;KB. To change a single byte, first copy the page to RAM.</p></aside>
+<aside role="note" class="cf-callout-e is-warning"><b>Warning</b><p>Do not reset the chip during an erase. The page can then read as blank, but lose new data later.</p></aside>
+<p>Set the read protection only when the product is ready for delivery.</p>
+<aside role="note" class="cf-callout-e is-danger"><b>Danger</b><p>Read protection level 2 cannot be undone. It closes the debug port for good, so you can never load a repaired image through it.</p></aside>
+<aside role="note" class="cf-callout-e is-key"><b>Key point</b><p>The old image stays in bank 1 until the new one has passed its check, so a power cut never leaves the board without a program.</p></aside>
+<details class="html"><summary>HTML</summary>
+<pre tabindex="0"><code class="language-html"><span class="hl-function">&lt;p</span>&gt;The boot loader writes the new image into flash bank 2, checks it and then swaps the banks.<span class="hl-function">&lt;/p</span>&gt;
+<span class="hl-function">&lt;aside</span> <span class="hl-type">role</span>=<span class="hl-string">&quot;note&quot;</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-callout-e&quot;</span>&gt;<span class="hl-function">&lt;b</span>&gt;Note<span class="hl-function">&lt;/b</span>&gt;<span class="hl-function">&lt;p</span>&gt;An erase always clears at least one page of 2<span class="hl-number">&amp;nbsp;</span>KB. To change a single byte, first copy the page to RAM.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/aside</span>&gt;
+<span class="hl-function">&lt;aside</span> <span class="hl-type">role</span>=<span class="hl-string">&quot;note&quot;</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-callout-e is-warning&quot;</span>&gt;<span class="hl-function">&lt;b</span>&gt;Warning<span class="hl-function">&lt;/b</span>&gt;<span class="hl-function">&lt;p</span>&gt;Do not reset the chip during an erase. The page can then read as blank, but lose new data later.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/aside</span>&gt;
+<span class="hl-function">&lt;p</span>&gt;Set the read protection only when the product is ready for delivery.<span class="hl-function">&lt;/p</span>&gt;
+<span class="hl-function">&lt;aside</span> <span class="hl-type">role</span>=<span class="hl-string">&quot;note&quot;</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-callout-e is-danger&quot;</span>&gt;<span class="hl-function">&lt;b</span>&gt;Danger<span class="hl-function">&lt;/b</span>&gt;<span class="hl-function">&lt;p</span>&gt;Read protection level 2 cannot be undone. It closes the debug port for good, so you can never load a repaired image through it.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/aside</span>&gt;
+<span class="hl-function">&lt;aside</span> <span class="hl-type">role</span>=<span class="hl-string">&quot;note&quot;</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-callout-e is-key&quot;</span>&gt;<span class="hl-function">&lt;b</span>&gt;Key point<span class="hl-function">&lt;/b</span>&gt;<span class="hl-function">&lt;p</span>&gt;The old image stays in bank 1 until the new one has passed its check, so a power cut never leaves the board without a program.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/aside</span>&gt;
 </code></pre>
 </details>
 <h2 id="summary">Summary</h2>
@@ -263,7 +279,7 @@ details.html.html > summary { width: fit-content; margin: 0; padding: 2px 0; }
 <span class="hl-function">&lt;/figure</span>&gt;
 </code></pre>
 </details>
-<h3 class="design" id="code-b"><b>B</b> Numbered places, explained below (the usual choice)</h3>
+<h3 class="design" id="code-b"><b>B</b> Numbered places, explained below</h3>
 <figure class="cf-code cf-code-b">
 <figcaption><b>drivers/nor.c</b></figcaption>
 <pre tabindex="0"><code class="language-c"><span class="hl-keyword">int</span> <span class="hl-function">nor_wait</span>(<span class="hl-type">uint32_t</span> limit_ms) {
@@ -363,9 +379,39 @@ details.html.html > summary { width: fit-content; margin: 0; padding: 2px 0; }
 <span class="hl-function">&lt;/figure</span>&gt;
 </code></pre>
 </details>
+<h3 class="design" id="code-e"><b>E</b> Thin box with a name, one line marked, copy button (the usual choice)</h3>
+<figure class="cf-code cf-code-e">
+<figcaption><b>drivers/nor.c</b> <span>release 2.4</span></figcaption>
+<pre tabindex="0"><code class="language-c"><span><span class="hl-keyword">int</span> <span class="hl-function">nor_wait</span>(<span class="hl-type">uint32_t</span> limit_ms) {
+</span><span>    <span class="hl-type">uint32_t</span> t0 = <span class="hl-function">ticks_ms</span>();
+</span><span>    <span class="hl-keyword">while</span> (<span class="hl-function">nor_status</span>() &amp; <span class="hl-number">SR_WIP</span>) {
+</span><mark>        <span class="hl-keyword">if</span> (<span class="hl-function">ticks_ms</span>() - t0 &gt; limit_ms)
+</mark><span>            <span class="hl-keyword">return</span> -<span class="hl-number">ETIMEDOUT</span>;
+</span><span>    }
+</span><span>    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+</span><span>}
+</span></code></pre>
+<p>The marked line is right even after a wrap: the unsigned subtraction does not see that the counter started again.</p>
+</figure>
+<details class="html"><summary>HTML</summary>
+<pre tabindex="0"><code class="language-html"><span class="hl-function">&lt;figure</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-code cf-code-e&quot;</span>&gt;
+<span class="hl-function">&lt;figcaption</span>&gt;<span class="hl-function">&lt;b</span>&gt;drivers/nor.c<span class="hl-function">&lt;/b</span>&gt; <span class="hl-function">&lt;span</span>&gt;release 2.4<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;/figcaption</span>&gt;
+<span class="hl-function">&lt;pre</span> <span class="hl-type">tabindex</span>=<span class="hl-string">&quot;0&quot;</span>&gt;<span class="hl-function">&lt;code</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;language-c&quot;</span>&gt;<span class="hl-function">&lt;span</span>&gt;int nor_wait(uint32_t limit_ms) {
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;span</span>&gt;    uint32_t t0 = ticks_ms();
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;span</span>&gt;    while (nor_status() <span class="hl-number">&amp;amp;</span> SR_WIP) {
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;mark</span>&gt;        if (ticks_ms() - t0 <span class="hl-number">&amp;gt;</span> limit_ms)
+<span class="hl-function">&lt;/mark</span>&gt;<span class="hl-function">&lt;span</span>&gt;            return -ETIMEDOUT;
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;span</span>&gt;    }
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;span</span>&gt;    return 0;
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;span</span>&gt;}
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;/code</span>&gt;<span class="hl-function">&lt;/pre</span>&gt;
+<span class="hl-function">&lt;p</span>&gt;The marked line is right even after a wrap: the unsigned subtraction does not see that the counter started again.<span class="hl-function">&lt;/p</span>&gt;
+<span class="hl-function">&lt;/figure</span>&gt;
+</code></pre>
+</details>
 <h2 id="tabs">Tabs</h2>
 <p>The same thing in several languages or for several systems, where the reader opens one and paper shows all.</p>
-<h3 class="design" id="tabs-a"><b>A</b> Names on a line, the open one underlined (the usual choice)</h3>
+<h3 class="design" id="tabs-a"><b>A</b> Names on a line, the open one underlined</h3>
 <p>Add 1 to a counter that an interrupt handler also changes:</p>
 <div class="cf-tabs cf-tabs-a" role="radiogroup" aria-label="Language">
 <div><label><input type="radio" name="cf-tabs-a" autocomplete="off" checked>C</label>
@@ -557,9 +603,59 @@ msr   primask, r2<span class="hl-function">&lt;/code</span>&gt;<span class="hl-f
 <span class="hl-function">&lt;/div</span>&gt;
 </code></pre>
 </details>
+<h3 class="design" id="tabs-e"><b>E</b> The box of code e, names in its head (the usual choice)</h3>
+<p>An interrupt handler also changes the counter, so the interrupt must wait:</p>
+<div class="cf-tabs cf-tabs-e" role="radiogroup" aria-label="Language">
+<b>Add 1 to count</b>
+<div><label><input type="radio" name="cf-tabs-e" autocomplete="off" checked>C</label>
+<div><pre tabindex="0"><code class="language-c"><span class="hl-type">uint32_t</span> old = <span class="hl-function">__get_PRIMASK</span>();
+<span class="hl-function">__disable_irq</span>();
+count++;
+<span class="hl-function">__set_PRIMASK</span>(old);</code></pre>
+<p>These functions are part of CMSIS.</p></div></div>
+<div><label><input type="radio" name="cf-tabs-e" autocomplete="off">Rust</label>
+<div><pre tabindex="0"><code class="language-rust">cortex_m::interrupt::<span class="hl-function">free</span>(|_| {
+    <span class="hl-keyword">unsafe</span> { <span class="hl-number">COUNT</span> += <span class="hl-number">1</span> }
+});</code></pre>
+<p>The <code>cortex-m</code> crate restores the old state after the block.</p></div></div>
+<div><label><input type="radio" name="cf-tabs-e" autocomplete="off">Arm assembly</label>
+<div><pre tabindex="0"><code class="language-asm"><span class="hl-keyword">mrs</span>   r2, primask
+<span class="hl-keyword">cpsid</span> i
+<span class="hl-keyword">ldr</span>   r1, [r0]
+<span class="hl-keyword">adds</span>  r1, r1, <span class="hl-number">#1</span>
+<span class="hl-keyword">str</span>   r1, [r0]
+<span class="hl-keyword">msr</span>   primask, r2</code></pre>
+<p>Before this code, <code>r0</code> holds the address of the counter.</p></div></div>
+</div>
+<details class="html"><summary>HTML</summary>
+<pre tabindex="0"><code class="language-html"><span class="hl-function">&lt;p</span>&gt;An interrupt handler also changes the counter, so the interrupt must wait:<span class="hl-function">&lt;/p</span>&gt;
+<span class="hl-function">&lt;div</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-tabs cf-tabs-e&quot;</span> <span class="hl-type">role</span>=<span class="hl-string">&quot;radiogroup&quot;</span> <span class="hl-type">aria-label</span>=<span class="hl-string">&quot;Language&quot;</span>&gt;
+<span class="hl-function">&lt;b</span>&gt;Add 1 to count<span class="hl-function">&lt;/b</span>&gt;
+<span class="hl-function">&lt;div</span>&gt;<span class="hl-function">&lt;label</span>&gt;<span class="hl-function">&lt;input</span> <span class="hl-type">type</span>=<span class="hl-string">&quot;radio&quot;</span> <span class="hl-type">name</span>=<span class="hl-string">&quot;cf-tabs-e&quot;</span> <span class="hl-type">autocomplete</span>=<span class="hl-string">&quot;off&quot;</span> checked&gt;C<span class="hl-function">&lt;/label</span>&gt;
+<span class="hl-function">&lt;div</span>&gt;<span class="hl-function">&lt;pre</span> <span class="hl-type">tabindex</span>=<span class="hl-string">&quot;0&quot;</span>&gt;<span class="hl-function">&lt;code</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;language-c&quot;</span>&gt;uint32_t old = __get_PRIMASK();
+__disable_irq();
+count++;
+__set_PRIMASK(old);<span class="hl-function">&lt;/code</span>&gt;<span class="hl-function">&lt;/pre</span>&gt;
+<span class="hl-function">&lt;p</span>&gt;These functions are part of CMSIS.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/div</span>&gt;<span class="hl-function">&lt;/div</span>&gt;
+<span class="hl-function">&lt;div</span>&gt;<span class="hl-function">&lt;label</span>&gt;<span class="hl-function">&lt;input</span> <span class="hl-type">type</span>=<span class="hl-string">&quot;radio&quot;</span> <span class="hl-type">name</span>=<span class="hl-string">&quot;cf-tabs-e&quot;</span> <span class="hl-type">autocomplete</span>=<span class="hl-string">&quot;off&quot;</span>&gt;Rust<span class="hl-function">&lt;/label</span>&gt;
+<span class="hl-function">&lt;div</span>&gt;<span class="hl-function">&lt;pre</span> <span class="hl-type">tabindex</span>=<span class="hl-string">&quot;0&quot;</span>&gt;<span class="hl-function">&lt;code</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;language-rust&quot;</span>&gt;cortex_m::interrupt::free(|_| {
+    unsafe { COUNT += 1 }
+});<span class="hl-function">&lt;/code</span>&gt;<span class="hl-function">&lt;/pre</span>&gt;
+<span class="hl-function">&lt;p</span>&gt;The <span class="hl-function">&lt;code</span>&gt;cortex-m<span class="hl-function">&lt;/code</span>&gt; crate restores the old state after the block.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/div</span>&gt;<span class="hl-function">&lt;/div</span>&gt;
+<span class="hl-function">&lt;div</span>&gt;<span class="hl-function">&lt;label</span>&gt;<span class="hl-function">&lt;input</span> <span class="hl-type">type</span>=<span class="hl-string">&quot;radio&quot;</span> <span class="hl-type">name</span>=<span class="hl-string">&quot;cf-tabs-e&quot;</span> <span class="hl-type">autocomplete</span>=<span class="hl-string">&quot;off&quot;</span>&gt;Arm assembly<span class="hl-function">&lt;/label</span>&gt;
+<span class="hl-function">&lt;div</span>&gt;<span class="hl-function">&lt;pre</span> <span class="hl-type">tabindex</span>=<span class="hl-string">&quot;0&quot;</span>&gt;<span class="hl-function">&lt;code</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;language-asm&quot;</span>&gt;mrs   r2, primask
+cpsid i
+ldr   r1, [r0]
+adds  r1, r1, #1
+str   r1, [r0]
+msr   primask, r2<span class="hl-function">&lt;/code</span>&gt;<span class="hl-function">&lt;/pre</span>&gt;
+<span class="hl-function">&lt;p</span>&gt;Before this code, <span class="hl-function">&lt;code</span>&gt;r0<span class="hl-function">&lt;/code</span>&gt; holds the address of the counter.<span class="hl-function">&lt;/p</span>&gt;<span class="hl-function">&lt;/div</span>&gt;<span class="hl-function">&lt;/div</span>&gt;
+<span class="hl-function">&lt;/div</span>&gt;
+</code></pre>
+</details>
 <h2 id="change">Code change</h2>
 <p>Code or a configuration before and after a small change.</p>
-<h3 class="design" id="change-a"><b>A</b> One listing with plus and minus signs (the usual choice)</h3>
+<h3 class="design" id="change-a"><b>A</b> One listing with plus and minus signs</h3>
 <figure class="cf-change cf-change-a">
 <figcaption><b>sensord.service</b> <span>2 lines removed, 2 added</span></figcaption>
 <pre tabindex="0"><code class="language-ini"><span><span class="hl-keyword">[Service]</span>
@@ -679,6 +775,34 @@ msr   primask, r2<span class="hl-function">&lt;/code</span>&gt;<span class="hl-f
 <span class="hl-function">&lt;li</span>&gt;<span class="hl-function">&lt;ins</span>&gt;<span class="hl-function">&lt;code</span>&gt;WatchdogSec=10<span class="hl-function">&lt;/code</span>&gt;<span class="hl-function">&lt;/ins</span>&gt; <span class="hl-function">&lt;span</span>&gt;new<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;/li</span>&gt;
 <span class="hl-function">&lt;li</span>&gt;<span class="hl-function">&lt;code</span>&gt;Restart=on-failure<span class="hl-function">&lt;/code</span>&gt;<span class="hl-function">&lt;/li</span>&gt;
 <span class="hl-function">&lt;/ol</span>&gt;
+<span class="hl-function">&lt;p</span>&gt;The program now stays in the foreground. It tells systemd when it is ready, and regularly that it is alive. After 10 s of silence, systemd starts it again.<span class="hl-function">&lt;/p</span>&gt;
+<span class="hl-function">&lt;/figure</span>&gt;
+</code></pre>
+</details>
+<h3 class="design" id="change-e"><b>E</b> The box of code e, copies the new version (the usual choice)</h3>
+<figure class="cf-change cf-change-e">
+<figcaption><b>sensord.service</b> <span>2 lines removed, 2 added</span></figcaption>
+<pre tabindex="0"><code class="language-ini"><span><span class="hl-keyword">[Service]</span>
+</span><del><span class="hl-function">Type</span>=forking
+</del><del><span class="hl-function">PIDFile</span>=/run/sensord.pid
+</del><ins><span class="hl-function">Type</span>=notify
+</ins><span><span class="hl-function">ExecStart</span>=/usr/bin/sensord
+</span><ins><span class="hl-function">WatchdogSec</span>=<span class="hl-number">10</span>
+</ins><span><span class="hl-function">Restart</span>=on-failure
+</span></code></pre>
+<p>The program now stays in the foreground. It tells systemd when it is ready, and regularly that it is alive. After 10 s of silence, systemd starts it again.</p>
+</figure>
+<details class="html"><summary>HTML</summary>
+<pre tabindex="0"><code class="language-html"><span class="hl-function">&lt;figure</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;cf-change cf-change-e&quot;</span>&gt;
+<span class="hl-function">&lt;figcaption</span>&gt;<span class="hl-function">&lt;b</span>&gt;sensord.service<span class="hl-function">&lt;/b</span>&gt; <span class="hl-function">&lt;span</span>&gt;2 lines removed, 2 added<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;/figcaption</span>&gt;
+<span class="hl-function">&lt;pre</span> <span class="hl-type">tabindex</span>=<span class="hl-string">&quot;0&quot;</span>&gt;<span class="hl-function">&lt;code</span> <span class="hl-type">class</span>=<span class="hl-string">&quot;language-ini&quot;</span>&gt;<span class="hl-function">&lt;span</span>&gt;[Service]
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;del</span>&gt;Type=forking
+<span class="hl-function">&lt;/del</span>&gt;<span class="hl-function">&lt;del</span>&gt;PIDFile=/run/sensord.pid
+<span class="hl-function">&lt;/del</span>&gt;<span class="hl-function">&lt;ins</span>&gt;Type=notify
+<span class="hl-function">&lt;/ins</span>&gt;<span class="hl-function">&lt;span</span>&gt;ExecStart=/usr/bin/sensord
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;ins</span>&gt;WatchdogSec=10
+<span class="hl-function">&lt;/ins</span>&gt;<span class="hl-function">&lt;span</span>&gt;Restart=on-failure
+<span class="hl-function">&lt;/span</span>&gt;<span class="hl-function">&lt;/code</span>&gt;<span class="hl-function">&lt;/pre</span>&gt;
 <span class="hl-function">&lt;p</span>&gt;The program now stays in the foreground. It tells systemd when it is ready, and regularly that it is alive. After 10 s of silence, systemd starts it again.<span class="hl-function">&lt;/p</span>&gt;
 <span class="hl-function">&lt;/figure</span>&gt;
 </code></pre>
@@ -1141,4 +1265,39 @@ msr   primask, r2<span class="hl-function">&lt;/code</span>&gt;<span class="hl-f
 <span class="hl-function">&lt;/dl</span>&gt;
 </code></pre>
 </details>
+<script>{ // Copy buttons for the boxes of code of components.css (code-e, change-e, tabs-e). scripts/finish.py and scripts/book.py put this into pages that need it.
+  // In a console it copies only the commands after "$ ", and in a change only the new version.
+  const words = { ko: { copy: "복사", commands: "명령 복사", done: "복사됨", failed: "복사 안 됨" }, en: { copy: "Copy", commands: "Copy the commands", done: "Copied", failed: "Not copied" } };
+  const say = words[document.documentElement.lang.split("-")[0]] ?? words.en;
+  for (const pre of document.querySelectorAll(".cf-code-e pre, .cf-change-e pre, .cf-tabs-e pre")) {
+    const code = pre.querySelector("code") ?? pre, button = document.createElement("button");
+    const commands = [...(code.matches(".language-console, .is-console") ? code.textContent.matchAll(/^\$ ((?:[^\\\n]|\\[^])+)/gm) : [])].map(m => m[1]);
+    const text = () => {
+      if (commands.length) return commands.join("\n");
+      const copy = code.cloneNode(true);
+      for (const old of copy.querySelectorAll("del")) old.remove();
+      return copy.textContent.replace(/\n$/, "");
+    };
+    const show = (state, name) => { button.className = `cf-code-copy ${state}`; button.title = name; button.setAttribute("aria-label", name); };
+    const rest = () => show("", commands.length ? say.commands : say.copy);
+    button.type = "button";
+    button.addEventListener("click", async () => {
+      let done = true;
+      try { await navigator.clipboard.writeText(text()); }
+      catch {      // a page over http has no clipboard
+        const area = Object.assign(document.createElement("textarea"), { value: text() });
+        document.body.append(area);
+        area.select();
+        done = document.execCommand("copy");
+        area.remove();
+        button.focus({ preventScroll: true });
+      }
+      done ? show("is-done", say.done) : show("is-failed", say.failed);
+      setTimeout(rest, 1500);
+    });
+    rest();
+    pre.before(button);
+  }
+}
+</script>
 </html>

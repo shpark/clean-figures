@@ -77,5 +77,27 @@ endmodule'''),
     };
 };'''),
 ]
+CONSOLE = """
+$ flash-tool probe --bus 0
+chip   w25q128
+size   16 MiB
+$ flash-tool erase --bus 0 \\
+    --from 0x10000 --size 64K
+erased 16 sectors in 0.8 s"""
+LOG = """
+[    2.104311] spi0: 1 device found
+[    2.110874] flash 0: 16 MiB, 4096 sectors
+...
+[    7.390120] flash 0: write 0x012000, 256 bytes
+[    7.890455] flash 0: status 0x03 after 500 ms, still busy: timeout, error -110
+[    7.890601] update: stopped at sector 18"""
 # title, HTML
-LISTINGS = [(title, f'<pre tabindex="0"><code class="language-{language}">{escape(code.strip(), quote=False)}</code></pre>\n') for title, language, code in CODE]
+def box(name, language, code):
+    """The box code-e of components.css. finish.py adds its copy button."""
+    return f'<figure class="cf-code cf-code-e">\n<figcaption><b>{name}</b> <span>illustrative</span></figcaption>\n<pre tabindex="0"><code class="language-{language}">{escape(code.strip(), quote=False)}</code></pre>\n</figure>\n'
+
+
+FILES = {"c": "nor.c", "rust": "ticks.rs", "python": "cable.py", "sh": "flash.sh", "systemverilog": "synchronizer.sv", "dts": "board.dts"}
+LISTINGS = [(title, box(FILES[language], language, code)) for title, language, code in CODE]
+LISTINGS += [("Console: commands and their output", box("Console", "console", CONSOLE)),
+             ("Log: the words that show the error", box("Log of the board", "log", LOG).replace("timeout, error -110", '<span class="bad">timeout, error -110</span>'))]

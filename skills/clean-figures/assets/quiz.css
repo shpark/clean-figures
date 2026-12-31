@@ -1,4 +1,4 @@
-/* Quizzes for quiz.js, in the style of the figures: black and grey. A solid frame is right, a dashed frame is wrong, and words say the same. */
+/* Quizzes for quiz.js, in the style of the figures: black and grey, or the green and red of a theme. A solid frame is right, a dashed frame is wrong, and words say the same. */
 .quiz { margin: 1.6em 0; }
 .quiz > ul { list-style: none; padding: 0; margin: .6em 0 0; }
 .quiz li input, .quiz-choice input { margin: 0 10px 0 0; flex: none; accent-color: currentColor; }
@@ -8,8 +8,8 @@
 .quiz-choice:focus-within:has(:focus-visible) { outline: 2px solid var(--links, currentColor); outline-offset: 2px; }
 .quiz-choice :focus-visible { outline: none; }
 .quiz-mark { margin-left: auto; padding-left: 12px; white-space: nowrap; font-weight: 600; font-size: .9em; }
-.quiz-choice.is-true { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; background: color-mix(in srgb, currentColor 7%, transparent); }
-.quiz-choice.is-false { border: 1px dashed currentColor; }
+.quiz-choice.is-true { border-color: var(--cf-key, currentColor); box-shadow: inset 0 0 0 1px var(--cf-key, currentColor); background: color-mix(in srgb, var(--cf-key, currentColor) var(--cf-tint, 7%), transparent); }
+.quiz-choice.is-false { border: 1px dashed var(--cf-danger, currentColor); }
 .quiz-why { padding: 0 12px 10px 36px; } .quiz-why:empty { display: none; }
 .quiz-status { margin: .5em 0; min-height: 1.6em; font-weight: 600; }
 .quiz-hidden { display: none; }

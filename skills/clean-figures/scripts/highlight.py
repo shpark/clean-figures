@@ -94,10 +94,13 @@ HTML = [("comment", r"<!--.*?(?:-->|\Z)"), ("function", r"<[/?!]?[A-Za-z][\w:-]*
         ("number", r"&#?\w+;")]
 CSS = [("comment", r"/\*.*?(?:\*/|\Z)"), STRINGS, ("keyword", r"@[\w-]+|!important\b"), ("type", r"--[\w-]+"), ("function", r"[\w-]+(?=\s*:[^{};]*(?:[;}]|\Z))|[\w-]+(?=\()"),
        ("number", r"#[\da-fA-F]{3,8}\b(?![^;{}]*\{)|(?<![\w#.-])[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:%|[a-z]+\b)?")]
+# Not languages, but text from a machine. In a console the commands after "$ " stand out from their output. In a log the time at the start of a line steps back.
+CONSOLE = [("comment", r"^\$(?= )"), ("keyword", r"(?<=^\$ )(?:[^\\\n]|\\.)+")]
+LOG = [("comment", r"^(?:<\d>)?(?:\[[ \t]*\d[^\]\n]*\]|\d{4}-\d\d-\d\d[T ]\d\d:\d\d[\d:.,]*(?:Z|[+-]\d\d:?\d\d)?|[A-Z][a-z]{2} [ \d]\d \d\d:\d\d:\d\d|\d\d:\d\d:\d\d[\d.,]*)(?=\s)")]
 LANGUAGES = {"c": C, "h": C, "cpp": CPP, "c++": CPP, "hpp": CPP, "rust": RUST, "rs": RUST, "go": GO, "javascript": JS, "js": JS, "typescript": TS, "ts": TS, "python": PYTHON, "py": PYTHON,
              "bash": SHELL, "sh": SHELL, "shell": SHELL, "asm": ASM, "armasm": ASM, "verilog": VERILOG, "systemverilog": VERILOG, "sv": VERILOG, "dts": DTS, "ini": INI, "systemd": INI,
-             "toml": INI, "yaml": YAML, "yml": YAML, "json": JSON, "html": HTML, "xml": HTML, "css": CSS}
-PLAIN = {"text", "txt", "plaintext", "none", "console"}      # not a language: no message
+             "toml": INI, "yaml": YAML, "yml": YAML, "json": JSON, "html": HTML, "xml": HTML, "css": CSS, "console": CONSOLE, "log": LOG}
+PLAIN = {"text", "txt", "plaintext", "none"}      # not a language: no message
 
 
 def blank(page):

@@ -1,10 +1,10 @@
 /* Components for pages: notes, summaries, code, steps, facts and so on. Independent of the figures: load this file only when a page uses one.
-   Each component has four designs, a to d: class="cf-callout-b". components/ has the HTML of each, and https://shpark.github.io/clean-figures/library.html shows them all.
-   Ink and grey only, no script. In every theme, on a phone and on paper. Load it after clean-figures.css. */
+   Each component has four designs, a to d, and some have a fifth, e: class="cf-callout-b". components/ has the HTML of each, and https://shpark.github.io/clean-figures/library.html shows them all.
+   Ink and grey only, no script; only the copy button of the e designs needs scripts/copy.js, and without it the button is not there. In every theme, on a phone and on paper. Load it after clean-figures.css. */
 :root { --cf-line: color-mix(in srgb, currentColor 28%, transparent); --cf-fill: color-mix(in srgb, currentColor 7%, transparent); }
 [class^="cf-"]:focus-visible, [class^="cf-"] :focus-visible { outline: 2px solid var(--links, currentColor); outline-offset: 2px; }
 /* A frame, a listing or a comparison stays on one sheet of paper if it fits */
-@media print { .cf-summary-b, .cf-summary-c, .cf-summary-d, .cf-code, .cf-change, .cf-steps-c, .cf-pager-a, .cf-pager-b, .cf-pager-c, .cf-pager-d, .cf-facts-a, .cf-facts-b, .cf-facts-c, .cf-facts-d, .cf-compare-a, .cf-compare-b, .cf-compare-c, .cf-compare-d { break-inside: avoid; } }
+@media print { .cf-summary-b, .cf-summary-c, .cf-summary-d, .cf-code, .cf-tabs-e, .cf-change, .cf-steps-c, .cf-pager-a, .cf-pager-b, .cf-pager-c, .cf-pager-d, .cf-facts-a, .cf-facts-b, .cf-facts-c, .cf-facts-d, .cf-compare-a, .cf-compare-b, .cf-compare-c, .cf-compare-d { break-inside: avoid; } }
 
 /* ---- Callout ---- */
 /* Callout: <aside role="note" class="cf-callout-X"> is a note; add "is-warning" or "is-danger". The word says the level, and the line says it again. */
@@ -35,6 +35,17 @@
 .cf-callout-d + .cf-callout-d { margin-top: calc(-1.5em - 1px); }
 .cf-callout-d > b { font-size: .82em; font-weight: 400; }
 .cf-callout-d strong { display: block; font-size: 1.22em; line-height: 1.35; margin-bottom: 3px; }
+/* e: a grey area without a line, so that nobody takes it for code or <details>. The sign and the word say the level. "is-key" is for a result or a decision. */
+.cf-callout-e { position: relative; margin: 1.5em 0; padding: 12px 18px 13px 50px; --level: var(--cf-note); background: color-mix(in srgb, var(--level, currentColor) var(--cf-tint, 7%), transparent); break-inside: avoid; print-color-adjust: exact; }
+.cf-callout-e::before { content: "i"; content: "i" / ""; position: absolute; left: 17px; top: 14px; width: 20px; height: 20px; border-radius: 50%; background: var(--level, color-mix(in srgb, currentColor 20%, transparent)); color: var(--cf-sign, inherit); font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; }
+.cf-callout-e.is-warning { --level: var(--cf-warning); } .cf-callout-e.is-danger { --level: var(--cf-danger); } .cf-callout-e.is-key { --level: var(--cf-key); }
+.cf-callout-e:is(.is-warning, .is-danger, .is-key)::before { background: var(--level, var(--ink, CanvasText)); color: var(--figure-bg, Canvas); }
+.cf-callout-e.is-warning::before { content: "!"; content: "!" / ""; border-radius: 0; clip-path: polygon(50% 3%, 100% 95%, 0 95%); line-height: 24px; }
+.cf-callout-e.is-danger::before { content: "\D7"; content: "\D7" / ""; border-radius: 0; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); font-size: 18px; line-height: 19px; }
+.cf-callout-e.is-key::before { content: "\2713"; content: "\2713" / ""; }
+.cf-callout-e > b:first-child { display: block; font-size: .9em; font-weight: 600; line-height: 1.6; }
+.cf-callout-e > :is(p, ul, ol, pre) { margin-block: .5em 0; }
+.cf-callout-e > b:first-child + * { margin-top: 0; }
 @media (max-width: 480px) {   /* the field moves above the text */
   .cf-callout-c { grid-template-columns: 1fr; }
   .cf-callout-c > b { grid-row: auto; justify-content: start; padding: 4px 16px; border-right: 0; border-bottom: 1px solid; }
@@ -137,7 +148,32 @@ figure.cf-code-b pre { margin-left: 34px; padding: 8px 0; line-height: 25px; }
 .cf-code-d code:has(mark) > [class^="hl-"] { color: inherit; font-weight: inherit; }   /* bold and colours only in the marked lines */
 .cf-code-d p { grid-column: 2; margin: 10px 0 0; }
 @media (max-width: 480px) { .cf-code-d { grid-template-columns: minmax(0, 1fr); gap: 8px; } .cf-code-d p { grid-column: 1; margin: 0; } }
-@media print { figure.cf-code pre { white-space: pre-wrap; } .cf-code-a pre code { width: auto; } }
+/* e: one thin box for code, logs, console output and, as change-e, changes: name and source in its head, <mark> for the line that the text is about.
+   Plain code needs no more than <pre><code>. To mark or number lines, put every line into a <span> or a <mark>. "is-numbered" shows line numbers; style="counter-reset: line 119" starts them at 120. */
+.cf-code-e { display: grid; grid-template: auto auto / minmax(0, 1fr); border: 1px solid var(--cf-frame, currentColor); background: var(--cf-panel, none); }
+.cf-code-e figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 5px 14px; border-bottom: 1px solid var(--cf-line); }
+.cf-code-e > :is(pre, .cf-code-copy) { grid-area: 2 / 1; }
+.cf-code-e > p { margin: 0; padding: 8px 14px; border-top: 1px solid var(--cf-line); }
+figure.cf-code-e pre { padding: 8px 0; }
+.cf-code-e pre code { display: block; width: max-content; min-width: 100%; }
+.cf-code-e pre code:not(:has(> span:not([class]))) { box-sizing: border-box; padding: 0 44px 0 14px; }
+.cf-code-e pre code:has(> span:not([class])) > * { display: block; padding: 0 14px; }
+.cf-code-e pre mark { background: color-mix(in srgb, var(--cf-accent, currentColor) var(--cf-line-tint, 12%), transparent); box-shadow: inset 4px 0 var(--cf-accent, currentColor); }
+.cf-code-e.is-numbered code > *::before { counter-increment: line; content: counter(line); display: inline-block; min-width: 3ch; margin-right: 18px; text-align: right; opacity: .8; }
+.cf-code-e pre code:is(.language-log, .is-log) { width: auto; }
+.cf-code-e pre code:has(> span:not([class])):is(.language-log, .is-log) > * { padding-left: calc(14px + 2ch); text-indent: -2ch; }   /* the rest of a long line is indented */
+figure.cf-code-e pre code:has(> span:not([class])) > :first-child, figure.cf-change-e pre code > :first-child { padding-right: 44px; }   /* the button stands there */
+/* The button of copy.js, in the top right corner of the code. Long lines pass below it. */
+.cf-code-copy { position: relative; z-index: 1; place-self: start end; box-sizing: border-box; width: 28px; height: 22px; margin: 8px 8px 0 0; padding: 0; border: 0; border-radius: 4px; background: var(--cf-panel, var(--figure-bg, Canvas)); color: inherit; cursor: pointer; }
+.cf-code-copy:hover { background: linear-gradient(var(--cf-fill) 0 0), var(--cf-panel, var(--figure-bg, Canvas)); }
+.cf-code-copy::before, .cf-code-copy::after { content: ""; position: absolute; box-sizing: border-box; width: 10px; height: 10px; border: 1.4px solid; border-radius: 2px; }
+.cf-code-copy::before { left: 7px; top: 4px; }
+.cf-code-copy::after { left: 11px; top: 8px; background: var(--cf-panel, var(--figure-bg, Canvas)); }
+.cf-code-copy.is-done::before { left: 11px; top: 3px; width: 7px; height: 13px; border-width: 0 1.8px 1.8px 0; border-radius: 0; rotate: 45deg; }
+.cf-code-copy.is-done::after { display: none; }
+.cf-code-copy.is-failed::before, .cf-code-copy.is-failed::after { left: 13px; top: 3px; width: 0; height: 16px; border-width: 0 0 0 1.8px; border-radius: 0; rotate: 45deg; }
+.cf-code-copy.is-failed::after { rotate: -45deg; }
+@media print { figure.cf-code pre { white-space: pre-wrap; } .cf-code-a pre code, .cf-code-e pre code { width: auto; } .cf-code-copy { display: none; } }
 
 /* ---- Tabs ---- */
 /* One <div> for each tab: <label><input type="radio">name</label><div>content</div>. Any number of tabs; without CSS every name stands above its content. */
@@ -167,6 +203,24 @@ div.cf-tabs pre code { background: none; }
   .cf-tabs-d label { padding: 6px 16px; margin-bottom: -1px; border: 1px solid transparent; border-radius: 4px 4px 0 0; }
   .cf-tabs-d label:has(:checked) { border-color: currentColor; border-bottom-color: var(--figure-bg, var(--bg, Canvas)); z-index: 1; }
   .cf-tabs-d > div > div { padding: 14px 16px; border: 1px solid; border-radius: 0 4px 4px; }
+}
+/* e: the box of code-e, with the names at the right of its head and an optional <b>title</b> at the left. As high as the longest content, so nothing below moves. */
+@media screen {
+  .cf-tabs-e { display: grid; grid-template-columns: minmax(0, 1fr) repeat(8, auto); border: 1px solid var(--cf-frame, currentColor); background: var(--cf-panel, none); }
+  .cf-tabs-e > b { grid-area: 1 / 1; padding: 5px 14px; font-size: .9em; font-weight: 600; }
+  .cf-tabs-e label { grid-row: 1; margin-right: 14px; padding: 5px 2px; font-size: .9em; }
+  .cf-tabs-e label:has(:checked) { box-shadow: inset 0 -3px var(--cf-accent, currentColor); }
+  .cf-tabs.cf-tabs-e > div > div { grid-area: 2 / 1 / 3 / -1; display: grid; grid-template: auto 1fr / minmax(0, 1fr); border-top: 1px solid var(--cf-line); }
+  .cf-tabs.cf-tabs-e > div:not(:has(:checked)) > div { visibility: hidden; }
+  div.cf-tabs-e > div > div > :is(pre, .cf-code-copy) { grid-area: 1 / 1; }
+  div.cf-tabs-e pre { padding: 8px 14px; }
+  .cf-tabs-e p { margin: 0; padding: 0 14px 10px; }
+}
+@media screen and (max-width: 480px) {   /* the title has a line of its own */
+  .cf-tabs-e:has(> b) { grid-template-columns: repeat(8, auto) minmax(0, 1fr); }
+  .cf-tabs-e > b { grid-column: 1 / -1; padding-bottom: 0; }
+  .cf-tabs-e > b ~ div > label { grid-row: 2; margin: 0 0 0 14px; }
+  .cf-tabs.cf-tabs-e > b ~ div > div { grid-row: 3; }
 }
 /* b: names at the left, at most 9 */
 @media screen and (min-width: 481px) {
@@ -226,6 +280,14 @@ figure.cf-change-b pre { padding: 8px 0; }
 .cf-change-d li:has(del, ins) { box-shadow: inset 4px 0 currentColor; }
 .cf-change-d del { text-decoration: line-through; }
 .cf-change-d span { font-size: .9em; }
+/* e: the box of code-e */
+.cf-change-e { display: grid; grid-template: auto auto / minmax(0, 1fr); border: 1px solid var(--cf-frame, currentColor); background: var(--cf-panel, none); }
+.cf-change-e pre ins { background: color-mix(in srgb, var(--cf-key, currentColor) var(--cf-line-tint, 12%), transparent); }
+.cf-change-e pre del { background: color-mix(in srgb, var(--cf-danger, transparent) var(--cf-line-tint, 12%), transparent); }
+.cf-change-e figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 5px 14px; border-bottom: 1px solid var(--cf-line); }
+.cf-change-e > :is(pre, .cf-code-copy) { grid-area: 2 / 1; }
+figure.cf-change-e pre { padding: 8px 0; }
+.cf-change-e > p { margin: 0; padding: 8px 14px; border-top: 1px solid var(--cf-line); }
 @media print { figure.cf-change pre { white-space: pre-wrap; } .cf-change pre code { width: auto; } }
 
 /* ---- Steps ---- */

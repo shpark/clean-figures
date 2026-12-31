@@ -71,8 +71,11 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1000, "height": 850})
     page.set_default_timeout(5000)
     page.goto((ROOT / "library.html").as_uri())
-    seen = "q => [...document.querySelectorAll(q + ' pre')].map(e => e.getClientRects().length > 0)"
-    for design in "abcd":
+    seen = "q => [...document.querySelectorAll(q + ' pre')].map(e => e.checkVisibility({visibilityProperty: true}))"
+    texts = page.evaluate("""async () => { const out = []; Object.defineProperty(navigator, "clipboard", {value: {writeText: async t => out.push(t)}});
+        for (const b of document.querySelectorAll(".cf-code-copy")) { b.click(); await 0; } return out; }""")
+    check(len(texts) == 5 and texts[-1].startswith("[Service]\nType=notify\n") and "forking" not in texts[-1], f"copy buttons: wrong texts {texts}")
+    for design in "abcde":
         tabs = f".cf-tabs-{design}"
         page.locator(f"{tabs} input").first.focus()
         page.keyboard.press("ArrowRight")
@@ -84,9 +87,14 @@ with sync_playwright() as p:
     grey = page.evaluate("[...document.querySelectorAll('.cf-code pre, .cf-code pre code, .cf-tabs pre, .cf-tabs pre code, .cf-change pre')].filter(e => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)').length")
     check(not grey, f"{grey} listings have the grey background of the theme")
     page.emulate_media(media="print")
-    for design in "abcd":
+    for design in "abcde":
         check(all(page.evaluate(seen, f".cf-tabs-{design}")), f"tabs {design}: not everything is on paper")
     check(page.is_visible("#cf-term-a-mmu"), "term a: the meaning is not on paper")
+    page.goto((ROOT / "index.html").as_uri())
+    height = "document.querySelector('details:has(> dl.terms)').offsetHeight"
+    paper = page.evaluate(height)
+    page.emulate_media(media="screen")
+    check(page.evaluate(height) < 60 < paper, "the glossary is not closed on the screen, or not open on paper")
     browser.close()
 
 print(*problems, f"components: {sum(len(c['designs']) for c in catalogue)} designs, {len(problems)} problems", sep="\n")

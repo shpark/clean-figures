@@ -151,3 +151,19 @@ def _(w):
         w.guide(t)
     w.strip(8)
     w.span(8, 32, "24 ms from reset to ready")
+
+
+@figure("memory-protection", "Memory protection between tasks",
+        "Task A reads and writes its own memory, and reads the shared table. Its write to the memory of task B is stopped by the memory protection unit.",
+        "Task A may use its own memory and read the shared table. The memory protection unit stops its write to the memory of task B (X), and the CPU raises a fault.")
+def _(f):
+    f.box(0, 70, 120, 60, "Task A", name=True)
+    for y, name, what in ((0, "Memory of A", "read, write"), (80, "Shared table", "read"), (160, "Memory of B", "")):
+        f.box(360, y, 150, 40, name)
+        if what:
+            f.line((200, y + 20), (360, y + 20), arrow="end")
+            f.text(280, y + 10, what)
+    f.line((120, 100), (200, 100))
+    f.line((200, 20), (200, 180))
+    f.dot(200, 100)
+    f.blocked((200, 180), (360, 180), "write: no access")

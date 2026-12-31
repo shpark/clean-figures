@@ -75,6 +75,15 @@ check('<p class="meta">Me · Last updated: 2026-01-31 14:00 UTC</p>' in new and 
 check(new.index("First.") < new.index("<nav"), "with a meta line, the list is not after the first paragraph")
 check('aria-label="목차"' in finish(page(four).replace('lang="en"', 'lang="ko"')), "no Korean word")
 
+TERMS = '<dl class="terms"><dt>A</dt><dd>One.</dd>\n<dt>B</dt><dd>Two.</dd></dl>'
+new = finish(page(four, after=TERMS), WHEN)
+check(f"<details><summary>2 terms</summary>\n{TERMS}\n</details>" in new, "a glossary is not in a closed box with the number of its terms")
+check(finish(new) == new, "a second run changes the glossary")
+check("<summary>용어 2개</summary>" in finish(page(four, after=TERMS).replace('lang="en"', 'lang="ko"')), "no Korean word on the glossary")
+check(finish(page(four, after=TERMS + "<p>x</p>" + TERMS), WHEN).count("<summary>2 terms</summary>") == 2, "two glossaries do not get two boxes")
+for same in (f"<details><summary>Mine</summary>{TERMS}</details>", TERMS.replace("terms", "cf-terms"), TERMS.replace("terms", "terms-x"), f"<!-- {TERMS} -->"):
+    check(same in finish(page(four, after=same), WHEN), f"should stay as it is: {same}")
+
 for bad in ("<p>No title.</p>", "<!-- <h1>T</h1> -->"):
     try:
         finish(bad)

@@ -1,0 +1,5 @@
+[book]
+title = "Mailbox 101"
+description = "How two cores share one mailbox. A dummy book that shows every part of clean-figures in an mdBook."
+authors = ["Clean Figures"]
+language = "en"

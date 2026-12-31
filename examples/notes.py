@@ -1,4 +1,4 @@
-"""Side notes: what helps some readers, beside the text instead of in it. The number is calculated."""
+"""Side notes and a glossary: what helps some readers, beside the text or closed at first. The number is calculated."""
 from tables import lost
 
 
@@ -16,4 +16,11 @@ NOTES = [
         f"A cable of 20 m with copper wires of 0.75 mm² loses {lost(20, 0.75, 10):.1f} V at 10 A. From a 12 V supply, only {12 - lost(20, 0.75, 10):.1f} V would reach the load. "
         "A thicker wire or a higher supply voltage solves this.",
         "<b>20 m</b>: the current flows there and back, so the calculation uses 40 m of wire.")),
+    ("Terms that some readers know", """<p>finish.py puts the list into the closed box and counts the terms.</p>
+<dl class="terms">
+<dt>DMA engine</dt><dd>Copies data between memory and a device while the CPU does something else.</dd>
+<dt>Descriptor</dt><dd>One job for the DMA engine: from where, to where, how many bytes.</dd>
+<dt>Doorbell</dt><dd>A register. A write to it tells the device that new descriptors are ready.</dd>
+</dl>
+"""),
 ]

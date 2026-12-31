@@ -25,6 +25,7 @@ CSS = Path(__file__).resolve().parent.parent / "assets" / "clean-figures.css"
 
 LEFT, ROW, GAP, AMP = 120, 34, 26, 24      # label column, row height, gap, signal swing
 SLOPE = 4       # half the width of a rising or falling edge
+CROSS = 6       # half the size of the X of blocked()
 
 
 def rich(s):
@@ -58,6 +59,12 @@ def tip(x, y, dx, dy):
     u, v = dx / n, dy / n
     p = [(x, y), (x - 9 * u - 3.8 * v, y - 9 * v + 3.8 * u), (x - 9 * u + 3.8 * v, y - 9 * v - 3.8 * u)]
     return '<path class="dot" d="M' + " L".join(f"{round(a, 1):g} {round(b, 1):g}" for a, b in p) + ' Z"/>'
+
+
+def cross(x, y):
+    """Red X with its middle at (x, y), on an arrow that did not get through."""
+    a, b, c, d = n(x - CROSS), n(x + CROSS), n(y - CROSS), n(y + CROSS)
+    return f'<path class="wave red" fill="none" style="stroke-width:2.6" d="M {a} {c} L {b} {d} M {a} {d} L {b} {c}"/>'
 
 
 class Wave:
@@ -177,6 +184,16 @@ class Wave:
             x = p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])
             far = 8 + 6 * abs((q[0] - p[0]) / (q[1] - p[1]))      # further away from a flat arrow
             self.text(n(x + (far if side == "right" else -far)), n(y + 5), s, "start" if side == "right" else "end", "lab")
+
+    def blocked(self, a, t, b, s="", side="right"):
+        """Message from row a to row b at time t that did not get through: an arrow with a red X close to b. s: the reason, beside the X."""
+        self.message(a, t, b, t)
+        down = self.rows[b] > self.rows[a]
+        idle = b in self.lanes and not any(v[0] <= t <= v[1] for v in self.lanes[b])
+        x, y = self.x(t), self.rows[b] + (AMP if not down or idle else 0) + (-20 if down else 20)
+        self.o.append(cross(x, y))
+        if s:
+            self.text(n(x + (CROSS + 8 if side == "right" else -CROSS - 8)), n(y + 5), s, "start" if side == "right" else "end", "lab")
 
     def event(self, label, t, s=""):
         """Dot on the line of a lane: something happens at one moment. Its text stands above it."""
@@ -304,6 +321,17 @@ class Fig:
         self._see(*[tuple(.125 * a[i] + .375 * c1[i] + .375 * c2[i] + .125 * b[i] for i in (0, 1))])
         if arrow:
             self.o.append(tip(*b, b[0] - c2[0], b[1] - c2[1]))
+
+    def blocked(self, a, b, s=""):
+        """Straight arrow from a to b that did not get through: a red X in its middle. s: the reason, above a flat arrow and to the right of a steep one."""
+        self.line(a, b, arrow="end")
+        x, y, dx, dy = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, abs(b[0] - a[0]), abs(b[1] - a[1])
+        self._see((x - CROSS, y - CROSS), (x + CROSS, y + CROSS))
+        self.o.append(cross(x, y))
+        if s and dy > dx:
+            self.text(x + CROSS + 8 + 7 * dx / dy, y + 5, s, "start", "lab")
+        elif s:
+            self.text(x, y - CROSS - 8 - width(s) / 2 * dy / dx, s, cls="lab")
 
     def rect(self, x, y, w, h, cls="wave", rx=0):
         self._see((x, y), (x + w, y + h))

@@ -16,16 +16,17 @@ Everything needed is in this folder:
 - `assets/catppuccin.css`: the four Catppuccin colour themes. Latte is the default for standalone HTML pages, see "Colour themes" below.
 - `scripts/quiz.js` and `assets/quiz.css`: quizzes, see "Quizzes" below.
 - `scripts/highlight.py`: marks keywords, comments, strings and so on in code, see "Code" below. `finish.py` calls it.
-- `scripts/finish.py`: adds "Last updated" and a contents list to a standalone page, see "Contents and date" below, and marks its code. It puts `scripts/beside.js` into a page with wide blocks.
+- `scripts/finish.py`: adds "Last updated" and a contents list to a standalone page, see "Contents and date" below, folds its glossary, and marks its code. It puts `scripts/beside.js` into a page with wide blocks.
+- `scripts/book.py`: builds an mdBook in this look, see "mdBook" below. It brings `assets/book.css`, `scripts/copy.js` and `scripts/search-cjk.js` along.
 - `scripts/check_figures.py`: finds label problems, and quizzes that were not built, in a browser.
 
 ## Choose the kind of figure
 
 | The reader asks | Draw | With |
 |---|---|---|
-| Who runs or waits when? How long does it take? | Swimlanes on a real time axis | `@waveform`: `lane`, `message`, `event`, `span` |
+| Who runs or waits when? How long does it take? | Swimlanes on a real time axis | `@waveform`: `lane`, `message`, `blocked`, `event`, `span` |
 | Which modes exist, and what changes them? | State machine | `@figure`: `state`, `line`, `bend`, `rim` |
-| What are the parts, and what flows between them? | Block or layer diagram | `@figure`: `box`, `line` |
+| What are the parts, and what flows between them? | Block or layer diagram | `@figure`: `box`, `line`, `blocked` |
 | Where is it in memory? What do the bits mean? | Memory map, stack, register, packet | `@figure`: `memory`, `fields` |
 | How does one quantity depend on another? | Plot | `@figure`: `axes`, `line`, `smooth`, `lab`, `legend` |
 | When do signals change? | Waveforms | `@waveform`: `bit`, `bus`, `guide`, `band`, `span` |
@@ -72,7 +73,7 @@ main("figures")
 This writes `figures/NAME.html` (a `<figure>` to put into a page) and `figures/NAME.svg` (a file for an image link, black on white).
 - Standalone HTML page, one that you write yourself: use Catppuccin Latte, unless the user asks for another look. See "Colour themes" below for the page to start from.
 - HTML page that already has a look: load the CSS, paste the fragment, and set `--figure-bg` to the page background. Do not add a theme. A page that can be dark must set `color-scheme`, also when it has its own dark switch: the figures choose their dark greys and highlight colours by it.
-- mdBook: list the CSS in `additional-css`, and write `{{#include figures/NAME.html}}` on its own line with an empty line before and after. Its dark themes work without further settings.
+- mdBook: for a new book, or one that may take this look, use `scripts/book.py`, see "mdBook" below. For a book that keeps its look, list the CSS in `additional-css`. In both, write `{{#include figures/NAME.html}}` on its own line with an empty line before and after. Dark themes work without further settings.
 - GitHub README: `![what it shows](figures/NAME.svg)`, with the caption as text below it, because the file does not contain it. An image cannot scroll on a phone: keep it below about 500 px wide if you can.
 
 ## Side notes
@@ -94,7 +95,7 @@ A side note holds what helps some readers at one place, but would interrupt the 
   - Columns: put the figures into `<div class="side-by-side">`. `style="--column:440px"` sets the smallest width of a column (700 px without it), and `--max` the width of the block (1560 px).
   - The CSS centres the block on the text column and lets it stand out on both sides. In a narrow window the columns go below each other, and a large figure scrolls.
   - Use the room for content, not for longer lines and bigger empty boxes.
-  - This needs a page with one centred column. In an mdBook with a side bar and in a README, stay at 760 px.
+  - This needs a page with one centred column. In a README, and in an mdBook that `book.py` does not build, stay at 760 px.
 - Text is 14 px, about 7.4 px per letter: make boxes wide enough. `{V_DD}` gives a subscript in labels inside the picture only.
 - Lines are 1.6 px; axes, dimension lines and guides 1 px. One kind of arrowhead.
 - Black and grey first; see "Colour" below. The second curve is dashed (`cls="wave second"`), the third dotted (`cls="wave third"`). A label, the legend of a plot or the caption explains every grey area and every dashed line.
@@ -110,6 +111,21 @@ A side note holds what helps some readers at one place, but would interrupt the 
 - Stacked parts: a flat section shows layers and connections best, a slanted view shows how parts stand side by side or line up. In a slanted view draw outlines only, from the back to the front and from the bottom to the top. Grey marks one kind of part, never light or shadow. To show what is between layers, draw them apart and say so.
 - Plots use calculated points or measured data. Keep the formula or the data in the script. Axis titles look like "Clock frequency (GHz)".
 - Write numbers as 1,000 and 63.2%. Say "not to scale" when it is not, and "illustrative" when values are invented.
+
+## Blocked transfers
+When a send, a write or a call does not get through (lock taken, queue full, access refused), draw the arrow that was tried and put an X on it. A box that says "failed" shows neither what was tried nor where it stopped.
+- `w.blocked("Core 1", 10, "Mailbox", "already taken")` in a `@waveform`, after both rows. `f.blocked((200, 180), (360, 180), "no access")` in a `@figure`.
+- The words beside the X give the reason, not "failed". The caption explains the X once.
+- The X is red. Mark nothing else about the failure in red.
+- If a later try gets through, draw it as a normal `message` to the same row. In a pair of figures, before and after, the same arrow stands at the same place without the X.
+
+## Figures with steps
+Animate, or let the reader step through a figure, only when the order or a movement is the point. Use `cleanfig.js`, and give play, pause and step buttons. The page must make sense without them.
+- Nothing on the page may move when the reader presses a button. `Fig` cuts its picture to its contents, so a frame with one more label gets another size. Start every frame with the same `f.rect(x, y, w, h, "blank")`, large enough for all frames. In a `Wave`, draw all rows and spans in every frame.
+- Check it under node: `new Set(frames.map(f => render(f)[0].match(/viewBox="[^"]+"/)[0])).size === 1`.
+- Text that changes with the step stands below the figure. Put the texts of all steps into one grid cell and show one of them, so that the space is always as high as the longest text.
+- A button whose word changes (Play, Pause) gets a `min-width`.
+- At most one thing is highlighted in each step: what works now, or what moves.
 
 ## Legends of plots
 - If a label fits directly on each curve, that is the best choice. One curve needs no legend.
@@ -168,30 +184,36 @@ First ask if the target already gives tables a look:
 - `check_figures.py` looks at figures, not at tables, and stops at a page without figures. Look at a table yourself: light, dark and on a phone.
 
 ## Code
-Write the language on every listing, and nothing else. Do not mark words by hand, and load no highlighter from the web.
+Put every listing into the box `code-e` of `assets/components.css`, with the file or the kind of output as its name, and where it is from beside it. Write the language on it. Do not mark words by hand, and load no highlighter from the web.
 
 ```html
+<figure class="cf-code cf-code-e">
+<figcaption><b>ring.c</b> <span>release 2.4</span></figcaption>
 <pre tabindex="0"><code class="language-c">int n = 0;   // text</code></pre>
+</figure>
 ```
 
 - `python3 scripts/finish.py page.html` marks the words. For a page that `finish.py` is not for, run `python3 scripts/highlight.py page.html`, or call `highlight(page)` in the script that builds it. After a change of the code, run it again.
 - Without a theme, code stays black and grey: keywords bold, comments and strings in italics, comments a little grey. A Catppuccin theme adds its colours. Paper is always black and grey.
-- Languages: `c`, `cpp`, `rust`, `go`, `python`, `js`, `ts`, `sh`, `asm`, `verilog`, `systemverilog`, `dts`, `ini` (also systemd), `toml`, `yaml`, `json`, `html`, `xml`, `css`. For another one, add its rules to `scripts/highlight.py` and a case to the test, or leave the code plain. Program output and logs get `language-text`.
+- Languages: `c`, `cpp`, `rust`, `go`, `python`, `js`, `ts`, `sh`, `asm`, `verilog`, `systemverilog`, `dts`, `ini` (also systemd), `toml`, `yaml`, `json`, `html`, `xml`, `css`. For another one, add its rules to `scripts/highlight.py` and a case to the test, or leave the code plain. Other program output gets `language-text`.
+- `language-console`: a line that starts with `$ ` is a command and becomes bold, the output stays plain. `language-log`: the time at the start of a line is grey, and long lines wrap.
+- In both, put `<span class="bad">` around the words that show the error, and only those: they become bold and red. Cut a log to the lines that matter, with `...` on a line of its own where lines are missing. The full log goes into `<details>`.
+- Say where output comes from: the host or board, the version, the date. Say "illustrative" when it is invented.
 - `<mark>`, `<ins>`, `<del>` and `<span>` inside the code stay as they are, so this works in all components with code. In `code-d`, only the marked lines get bold words and colours.
 - It knows words, not grammar. Look at the listing: a rare word may get the wrong kind.
-- mdBook and GitHub mark code themselves. Write a normal Markdown code block there.
+- GitHub and mdBook mark code themselves: write a normal Markdown code block there. `book.py` replaces the marks of mdBook by these.
 
 ## Components
-Parts of a page around the figures. Each has four designs, a to d, in ink and grey and without a script. `components/KEY-DESIGN.html` has the HTML of each, for example `components/steps-a.html`: copy it and put your text in. Load `assets/components.css` after `clean-figures.css`. All of them can be seen at https://shpark.github.io/clean-figures/library.html
+Parts of a page around the figures. Each has four designs, a to d, in ink and grey and without a script. Callout, code, tabs and change have a fifth, e. These four look like one family, are the usual choice, and look the same in a book of `book.py`. `components/KEY-DESIGN.html` has the HTML of each, for example `components/steps-a.html`: copy it and put your text in. Load `assets/components.css` after `clean-figures.css`. All of them can be seen at https://shpark.github.io/clean-figures/library.html
 
 | The page needs | KEY | Usual | Designs |
 |---|---|---|---|
-| A note, a warning or a danger that must not be missed | `callout` | b | a: side line, heavier with each level; b: frame with the word on its edge; c: label with its own field for the word; d: rule in large text, reason below |
+| A note, a warning or a danger that must not be missed | `callout` | e | a: side line, heavier with each level; b: frame with the word on its edge; c: label with its own field for the word; d: rule in large text, reason below; e: grey area with a sign, no frame |
 | What a reader in a hurry needs, at the top | `summary` | c | a: main message in large text; b: box of points, each with its section; c: fixed rows: problem, solution, result, limit; d: result as large numbers, old values below |
 | The meaning of a term or an abbreviation | `term` | d | a: meaning opens with a click on the word; b: dictionary entry: large word, full name, meaning; c: glossary in two columns, at the end; d: small notes below the paragraph |
-| A listing with explained lines or places | `code` | b | a: frame with line numbers, one line marked; b: numbered places, explained below; c: each part explained beside it; d: title at the left, other lines in grey |
-| The same thing for several languages or systems | `tabs` | a | a: names on a line, the open one underlined; b: names at the left of the content; c: radio buttons, content opens below the name; d: folder: the open name joins the frame |
-| Code or settings before and after a change | `change` | a | a: one listing with plus and minus signs; b: before and after side by side; c: table with only the values that changed; d: new version with bars and words |
+| A listing, a log or console output | `code` | e | a: frame with line numbers, one line marked; b: numbered places, explained below; c: each part explained beside it; d: title at the left, other lines in grey; e: thin box with name and source, one line marked, copy button. Also for logs and console output |
+| The same thing for several languages or systems | `tabs` | e | a: names on a line, the open one underlined; b: names at the left of the content; c: radio buttons, content opens below the name; d: folder: the open name joins the frame; e: the box of code e with the names in its head, always as high as the longest content |
+| Code or settings before and after a change | `change` | e | a: one listing with plus and minus signs; b: before and after side by side; c: table with only the values that changed; d: new version with bars and words; e: the box of code e, the button copies only the new version |
 | A procedure in a fixed order | `steps` | a | a: numbered blocks, joined like a flow chart; b: large numbers, as high as the text; c: strip from left to right, for few steps; d: check list, to tick off while working |
 | What changed in each version | `changelog` | a | a: heading for each version, kind of change beside; b: revision history table, as in a datasheet; c: time line, dates at the left; d: newest version open, older ones folded |
 | Links to the pages before and after | `pager` | a | a: dimension line with the page position inside; b: one frame in two halves; c: next page large, previous one small; d: three rows from the contents list |
@@ -200,12 +222,15 @@ Parts of a page around the figures. Each has four designs, a to d, in ink and gr
 | The state of an item: stable, draft, removed | `status` | a | a: frame: solid, dashed, or none for removed; b: circle before the item: full, half, crossed; c: block on a line, from draft to removed; d: state as a side heading, said once |
 
 - Take the usual design when the user names none. In one document, stay with one design of each component.
-- Use a component only where plain text or a list is not enough. A page full of frames has no emphasis left: at most one or two callouts in a chapter.
+- Use a component only where plain text or a list is not enough. A page full of frames has no emphasis left: at most one or two callouts in a chapter. Two callouts never follow each other directly: join them, or put one into the text. A warning says what goes wrong and what to do instead.
 - Callouts: `is-warning` and `is-danger` stand beside the class of the design. Danger is for harm that cannot be undone. Keep the word (Note, Warning, Danger) in the text.
 - Every group of tabs needs its own `name` for its radio buttons. Every `id` occurs once on a page: change those of `term-a`, `term-c` and `summary-b`. Paper shows all tabs and all meanings.
+- `callout-e` has one more level, `is-key` (Key point), for a result or a decision: at most one on a page.
+- The e designs get their copy button from `finish.py` or `book.py`. In a console it copies only the commands. Without a script they only lack the button. In `code-e`, plain code needs no other tags. To mark a line, or to number the lines with `is-numbered`, put every line into a `<span>` or a `<mark>`, with its line end inside.
+- To explain places in a listing one by one, `code-b` or `code-c` is better than `code-e`.
 - `code-b`: at most one `<mark>` in a line, and one list item for each. `steps-c`: up to five steps. `compare-a`: exactly two ways.
 - Give a `<pre>` `tabindex="0"`, so that the keyboard can scroll it, and its `<code>` the language, see "Code" above.
-- mdBook and GitHub have their own notes, code blocks and page links. Use theirs there.
+- GitHub has its own notes, code blocks and page links: use them there. In an mdBook, write Markdown and let `book.py` make the e designs, see "mdBook" below.
 
 ## Text to open
 Put what only some readers need (how to repeat a test, a list of serial numbers, raw logs) in `<details><summary>What is inside</summary>...</details>`. The stylesheet draws a thin box around it, so that it is not missed. Do not write CSS for `details` or `summary` in the page. The summary names the content ("Boards measured"), not the action ("Click here"). What every reader needs stays outside.
@@ -215,6 +240,17 @@ Put what only some readers need (how to repeat a test, a list of serial numbers,
 <p>Board A, board B and board C, one run each.</p>
 </details>
 ```
+
+## Glossary
+When a standalone page uses three or more names that some of its readers do not know, explain them once, before the first section:
+
+```html
+<dl class="terms"><dt>Doorbell</dt><dd>A register. A write to it tells the device that new descriptors are ready.</dd><dt>...</dt><dd>...</dd></dl>
+```
+
+- `finish.py` puts the list into a closed box that says "9 terms", so who knows the names reads on. Do not write the `<details>` or CSS for it. Paper shows the list open.
+- Only names that the page uses, in the order in which the reader meets them. One or two short sentences each. With more than about twelve, leave out what the text explains anyway.
+- One or two names: explain them in the text or in a side note. The four designs of `term` under "Components" are for a meaning beside the text, or for a glossary at the end that stays open.
 
 ## Contents and date
 A standalone HTML page says when it was last changed, and a long one has a contents list. `python3 scripts/finish.py page.html` adds what is missing. It also marks the words of code, see "Code" above. A script that builds the page can call `finish(page)` before it writes the file. Do not write either by hand, and no CSS for them in the page. In mdBook and on GitHub use neither: they have their own.
@@ -279,8 +315,8 @@ When colour is justified:
 | `catppuccin-mocha` | dark, the deepest |
 
 - Use another flavour, or no theme, only when the user asks. "Dark" without a name means `catppuccin-mocha`.
-- mdBook, GitHub and pages with their own look keep their own colours. `NAME.svg` files and paper stay black on white.
-- A theme only changes what ink, paper and the three highlights look like. The rules under "Colour" stay: a figure is still drawn in ink and grey first, with `blue`, `orange` and `red` as rare exceptions. Do not use other Catppuccin colours in figures. Only code has more: mauve, green, peach, yellow and blue.
+- GitHub and pages with their own look keep their own colours. An mdBook of `book.py` has these colours too, but keeps its own fonts. `NAME.svg` files and paper stay black on white.
+- A theme only changes what ink, paper and the three highlights look like. The rules under "Colour" stay: a figure is still drawn in ink and grey first, with `blue`, `orange` and `red` as rare exceptions. Do not use other Catppuccin colours in figures. Only code and the components have more. Code: mauve, green, peach, yellow and blue. Components: a blue note, a yellow warning, a red danger, a green key point, mauve for the marked line and the open tab, and red and green lines in a change. The theme does this alone: write no colours in the page. The sign, the word and the plus or minus say the same.
 - The flavour is fixed, so the light and dark pictures of the checker look the same.
 
 This makes one file that needs nothing beside it. It is also the page for the checker:
@@ -288,13 +324,38 @@ This makes one file that needs nothing beside it. It is also the page for the ch
 ```sh
 A=PATH/TO/clean-figures/assets
 { echo '<!doctype html><html lang="en" data-theme="catppuccin-latte"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TITLE</title><style>'
-  cat $A/clean-figures.css $A/catppuccin-fonts.css $A/catppuccin.css
+  cat $A/clean-figures.css $A/components.css $A/catppuccin-fonts.css $A/catppuccin.css
   echo 'body{font-size:16px;line-height:1.5;max-width:760px;margin:20px auto;padding:0 12px}</style><h1>TITLE</h1>'
   cat figures/*.html; } > page.html
 python3 PATH/TO/clean-figures/scripts/finish.py page.html
 ```
 
 With Korean, write `lang="ko"` and add `$A/catppuccin-fonts-ko.css` before `$A/catppuccin.css`. With quizzes, add `$A/quiz.css` before `$A/catppuccin.css`, and at the end of the page the text of `scripts/quiz.js` inside `<script>`.
+
+## mdBook
+`python3 scripts/book.py BOOK` builds a book of several chapters with these figures, components and quizzes, in the colours of Catppuccin: Latte by day, Mocha by night, and all four flavours in its menu. It needs mdBook 0.5 in the PATH (or its place in `MDBOOK`) and Python 3.11. Start from `examples/book` of the repository, or with these files:
+
+| File | Content |
+|---|---|
+| `book.toml` | `[book]` with title, description, authors and language. Settings under `[output.html]`, such as `git-repository-url`, stay |
+| `src/SUMMARY.md`, `src/*.md` | Normal mdBook sources. They still read well on GitHub, except for the figures |
+| `figs/*.py` | Figures with `@figure` and `@waveform`, without `main()`. Each name once in the whole book, each figure in a chapter |
+
+What to write in a chapter:
+- Figure: `{{#include figures/NAME.html}}`, with an empty line before and after. Nothing else to do: the build draws it.
+- Callout: `> [!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!CAUTION]` (Danger) or `[!IMPORTANT]` (Key point), as on GitHub.
+- Code: the language, then options, for example ```` ```c title="ring.c" note="release 2.4" mark=3 ````. `mark=2,5` marks lines, counted from the first line of the block. `bad="error -5"` shows the words of the error in red (`|` between two). `first=120` shows line numbers.
+- Tabs: give blocks that follow each other a `tab="Text"`, `tab="JSON"`, and the same `title`.
+- Change: a ```` ```diff ```` block, with `lang="c"` for the words. Logs are `log`, consoles `console`.
+- Glossary, side note, `side-by-side`, `table.data` and `<details>`: HTML as in the sections above. Quizzes: Markdown as below.
+
+What the build does:
+- It writes `BOOK/site` only when nothing is wrong: no missing or unused figure, no quiz whose choices and explanations differ, no dead link, no chapter outside `SUMMARY.md`. `--draft` writes anyway, `--theme ink` makes the book black and grey, only when the user asks for it, `--out DIR` writes into another folder. It replaces only a folder that it wrote itself.
+- Each chapter gets the date of its last commit, or of its file when it has changes that are not committed.
+- The search of mdBook finds no Korean, Japanese or Chinese words. The build repairs this.
+- Then run `check_figures.py` on the pages with figures and look at them: light, dark and on a phone.
+
+A book for learning: the first paragraph of a chapter is its answer, then the figure, then the text. Use only words from earlier chapters. End a chapter about a concept with a quiz that asks for a new case. A last chapter says what was checked, what is calculated and what is assumed.
 
 ## Quizzes
 For exercises in a book or a manual. The reader chooses, sees at once if it is right and why, and takes the choice back with a second click. The right answer opens all explanations. The best ones let the reader choose *in the figure*: a clock edge, a block, a field in memory.
@@ -331,7 +392,7 @@ At which clock edge is D captured wrongly?
 - Every wrong choice is a mistake that a reader could really make, and its explanation names the mistake. The right one must not stand out by its length or its place.
 - Keep a question open when the choices would give the idea away, or when the reader should explain something in their own words.
 
-Colours stay out: a solid frame is right, a dashed frame is wrong, and words say the same. For another language, add its line at the top of `quiz.js`; English and Korean are there.
+A solid frame is right, a dashed frame is wrong, and words say the same. Only a theme adds green and red to them. For another language, add its line at the top of `quiz.js`; English and Korean are there.
 
 ## Words
 - The title names the figure. The description gives a blind reader all values. The caption tells everybody what to see; if there is nothing to add, `""` leaves it out.

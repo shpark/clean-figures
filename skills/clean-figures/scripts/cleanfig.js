@@ -19,6 +19,7 @@
 
 export const LEFT = 120, ROW = 34, GAP = 26, AMP = 24;      // label column, row height, gap, signal swing
 export const SLOPE = 4;                                     // half the width of a rising or falling edge
+export const CROSS = 6;                                     // half the size of the X of blocked()
 export const PAD = 8, LINE = 18;                            // margin around the drawing; distance between two lines of text
 export const PLACES = ["top", "top-left", "stacked", "right", "inside"];              // of a legend
 export const CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"];      // for "inside"
@@ -117,6 +118,12 @@ export function tip(x, y, dx, dy) {
 }
 
 // ---------- timing diagrams ----------
+
+/** Red X with its middle at (x, y), on an arrow that did not get through. */
+function cross(x, y) {
+  const [a, b, c, d] = [x - CROSS, x + CROSS, y - CROSS, y + CROSS].map(n);
+  return `<path class="wave red" fill="none" style="stroke-width:2.6" d="M ${a} ${c} L ${b} ${d} M ${a} ${d} L ${b} ${c}"/>`;
+}
 
 /** Timing diagram or swimlanes. All positions come from real edge times.
     scale maps time to x: a list of [time, x] knots, linear between them. Say "not to scale" in the caption
@@ -242,6 +249,16 @@ export class Wave {
       const far = 8 + 6 * Math.abs((q[0] - p[0]) / (q[1] - p[1]));      // further away from a flat arrow
       this.text(n(x + (side === "right" ? far : -far)), n(y + 5), s, side === "right" ? "start" : "end", "lab");
     }
+  }
+
+  /** Message from row a to row b at time t that did not get through: an arrow with a red X close to b. s: the reason, beside the X. */
+  blocked(a, t, b, ...more) {
+    const { s, side } = options(more, { s: "", side: "right" });
+    this.message(a, t, b, t);
+    const down = this.rows[b] > this.rows[a], idle = b in this.lanes && !this.lanes[b].some(v => v[0] <= t && t <= v[1]);
+    const x = this.x(t), y = this.rows[b] + (!down || idle ? AMP : 0) + (down ? -20 : 20);
+    this.o.push(cross(x, y));
+    if (s) this.text(n(x + (side === "right" ? CROSS + 8 : -CROSS - 8)), n(y + 5), s, side === "right" ? "start" : "end", "lab");
   }
 
   /** Dot on the line of a lane: something happens at one moment. Its text stands above it. */
@@ -374,6 +391,17 @@ export class Fig {
     this.path(`M ${n(a[0])} ${n(a[1])} C ${[...c1, ...c2, ...e].map(n).join(" ")}`);
     this._see([0, 1].map(i => .125 * a[i] + .375 * c1[i] + .375 * c2[i] + .125 * b[i]));
     if (arrow) this.o.push(tip(...b, b[0] - c2[0], b[1] - c2[1]));
+  }
+
+  /** Straight arrow from a to b that did not get through: a red X in its middle. s: the reason, above a flat arrow and to the right of a steep one. */
+  blocked(a, b, ...more) {
+    const { s } = options(more, { s: "" });
+    this.line(a, b, { arrow: "end" });
+    const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]);
+    this._see([x - CROSS, y - CROSS], [x + CROSS, y + CROSS]);
+    this.o.push(cross(x, y));
+    if (s && dy > dx) this.text(x + CROSS + 8 + 7 * dx / dy, y + 5, s, "start", "lab");
+    else if (s) this.text(x, y - CROSS - 8 - width(s) / 2 * dy / dx, s, { cls: "lab" });
   }
 
   rect(x, y, w, h, ...more) {

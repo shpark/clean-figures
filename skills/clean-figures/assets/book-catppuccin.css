@@ -1,0 +1,17 @@
+/* The parts of mdBook itself in the colours of Catppuccin. scripts/book.py loads it after book.css, behind the colours of catppuccin.css, but not with --theme ink.
+   Only the colours: the fonts of the book stay. The themes of mdBook are Latte (light), Frappé (coal), Macchiato (navy) and Mocha (ayu). */
+html:is(.light, .coal, .navy, .ayu) {
+  --bg: var(--figure-bg); --fg: var(--ink); --links: var(--code-function);
+  --sidebar-bg: var(--panel); --sidebar-fg: var(--ink); --sidebar-active: var(--cf-accent); --sidebar-header-border-color: var(--cf-accent); --sidebar-spacer: var(--edge); --sidebar-non-existant: var(--code-comment);
+  --icons: var(--code-comment); --icons-hover: var(--cf-accent); --table-border-color: var(--edge);
+  --theme-popup-bg: var(--figure-bg); --theme-popup-border: var(--edge); --theme-hover: var(--panel);
+  --searchbar-bg: var(--figure-bg); --searchbar-fg: var(--ink); --searchbar-border-color: var(--edge); --searchresults-li-bg: var(--panel); --search-mark-bg: color-mix(in srgb, var(--cf-warning) 35%, transparent);
+}
+.content h1, .content .table-wrapper thead tr { border-color: var(--cf-accent); }
+.content :not(pre) > code { background: var(--panel); color: inherit; }
+/* Paper is black on white */
+@media print {
+  html:is(.light, .coal, .navy, .ayu) { color-scheme: light; --figure-bg: #fff; --ink: #000; --panel: #fff; --edge: #999; --links: currentColor; --figure-blue: initial; --figure-orange: initial; --figure-red: initial;
+    --code-keyword: initial; --code-string: initial; --code-number: initial; --code-type: initial; --code-function: initial; --code-comment: initial;
+    --cf-note: initial; --cf-key: initial; --cf-warning: initial; --cf-danger: initial; --cf-accent: initial; --cf-sign: initial; --cf-tint: initial; --cf-line-tint: initial; --cf-panel: initial; --cf-frame: initial; }
+}

@@ -20,6 +20,10 @@ One HBM stack, drawn apart to show the vertical connections (TSVs) between the d
 
 ![Swimlanes. A device raises an interrupt at 10 µs. The handler runs from 12 to 16 µs and wakes the driver task, which runs from 20 to 34 µs. The logger task waits meanwhile.](examples/figures/interrupt-latency.svg)
 
+A message that does not get through keeps its arrow, with an X and the reason:
+
+![Swimlanes of two cores and a mailbox. Core 0 holds the lock from 4 to 18 µs. Core 1 tries at 10 µs and finds the lock taken, waits, and gets it at 22 µs.](examples/figures/mailbox-lock.svg)
+
 **Processors:** the datapath of a pipelined CPU, with register file, ALU, multiplexers, forwarding unit and hazard unit. Solid lines carry data, dashed lines carry control signals, and grey bars are the pipeline registers.
 
 ![Datapath of a CPU with five stages: PC and instruction memory, control unit and register file, forwarding multiplexers and ALU, data memory, and the multiplexer for write back. A forwarding unit and a hazard unit stand below.](examples/figures/cpu-datapath.svg)
@@ -66,7 +70,7 @@ A cache and a DMA engine. A read that comes too early leaves a stale copy in the
 
 **Quizzes:** the reader answers inside the figure or in the list below it, and sees at once why a choice is right or wrong. A second click takes it back.
 
-All values are illustrative, except those in the table, which are calculated. All 57 figures, the table and the quizzes are on [the examples page](https://shpark.github.io/clean-figures/). To have them on your computer, clone the repository and open `index.html`:
+All values are illustrative, except those in the table, which are calculated. All 59 figures, the table and the quizzes are on [the examples page](https://shpark.github.io/clean-figures/). To have them on your computer, clone the repository and open `index.html`:
 
 ```sh
 git clone https://github.com/shpark/clean-figures
@@ -200,7 +204,7 @@ Code stays black and grey: keywords are bold, comments and strings are in italic
 <link rel="stylesheet" href="skills/clean-figures/assets/clean-figures.css">
 <link rel="stylesheet" href="skills/clean-figures/assets/components.css">
 
-<aside role="note" class="cf-callout-b is-warning"><b>Warning</b><p>Do not reset the chip during an erase.</p></aside>
+<aside role="note" class="cf-callout-e is-warning"><b>Warning</b><p>Do not reset the chip during an erase.</p></aside>
 ```
 
 ## Two languages
@@ -216,7 +220,7 @@ A page in two languages is two pages, with a switch at the top right of both. It
 
 ## Colour themes
 
-`catppuccin.css` colours a page, with its figures, tables, code and quizzes, in one of the four [Catppuccin](https://catppuccin.com) flavours. Load it last, and choose the flavour on `<html>`:
+`catppuccin.css` colours a page, with its figures, tables, code, components and quizzes, in one of the four [Catppuccin](https://catppuccin.com) flavours. Load it last, and choose the flavour on `<html>`:
 
 ```html
 <!doctype html>
@@ -241,7 +245,19 @@ cp -r skills/clean-figures ~/.claude/skills/
 
 Then ask for a figure, for example "draw how the interrupt wakes the task as a clean figure". The agent finds a table for choosing the kind of figure, the working order and the style rules in [SKILL.md](skills/clean-figures/SKILL.md). They are useful for people too.
 
-## Use in mdBook
+## Build an mdBook
+
+`book.py` builds a whole book in this style: figures, callouts, code with a copy button, tabs, quizzes, light and dark. The sources stay normal Markdown. It needs [mdBook 0.5](https://github.com/rust-lang/mdBook/releases) and Python 3.11:
+
+```sh
+python3 skills/clean-figures/scripts/book.py examples/book
+```
+
+The book has the colours of Catppuccin: Latte by day, Mocha by night, and all four flavours in its menu. `--theme ink` makes it black and grey.
+
+Then open `examples/book/site/index.html`. The search needs a web server: `python3 -m http.server --directory examples/book/site`. To start your own book, copy [examples/book](examples/book). [SKILL.md](skills/clean-figures/SKILL.md#mdbook) lists what to write in a chapter. The build stops at missing figures, wrong quizzes and dead links, and it makes the search find Korean, Japanese and Chinese words, which mdBook alone does not.
+
+## Use in an mdBook that keeps its own look
 
 1. Copy `clean-figures.css` beside `book.toml` and add it there:
 
@@ -289,6 +305,12 @@ Click every choice of every quiz, with the mouse, with the keyboard and in the f
 
 ```sh
 python3 tests/quiz.py
+```
+
+Build the example book, use it in a browser, and give the builder wrong books. This needs Playwright and mdBook:
+
+```sh
+python3 tests/book.py
 ```
 
 Check the components in every colour theme, on a phone and on paper. This needs Playwright too:

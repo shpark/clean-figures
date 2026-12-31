@@ -1,0 +1,49 @@
+<svg width="527" height="219" style="color:#000;--figure-bg:#fff" class="dia" viewBox="-8 -10 527 219" role="img" aria-labelledby="memory-protection-t memory-protection-d" xmlns="http://www.w3.org/2000/svg">
+<title id="memory-protection-t">Memory protection between tasks</title>
+<desc id="memory-protection-d">Task A reads and writes its own memory, and reads the shared table. Its write to the memory of task B is stopped by the memory protection unit.</desc>
+<style>
+.dia text { fill: currentColor; font: 14px "Open Sans", Pretendard, system-ui, sans-serif; }
+.dia .name { font-weight: 600; }                       /* names of blocks and states */
+.dia .num { font-variant-numeric: tabular-nums; }
+.dia .small, .dia .sub { font-size: 12px; }
+.dia .lab { paint-order: stroke; stroke: var(--figure-bg, var(--bg, #fff)); stroke-width: 4px; stroke-linejoin: round; }  /* text on a grid or guide */
+.dia .wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.dia .second { stroke-dasharray: 7 4; } .dia .third { stroke-dasharray: 2 4; }   /* second and third curve */
+.dia .axis, .dia .dimline { stroke: currentColor; stroke-width: 1; fill: none; }
+.dia .grid { stroke: currentColor; stroke-width: 1; opacity: .2; fill: none; }
+.dia .guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; fill: none; }
+.dia .dot { fill: currentColor; stroke: none; }
+.dia .blank { fill: var(--figure-bg, var(--bg, #fff)); stroke: none; }
+.dia .shade { fill: currentColor; fill-opacity: .12; stroke: none; }
+.dia .key { fill: currentColor; fill-opacity: .28; stroke: none; }   /* the one term of a calculation that matters */
+.dia .changing, .dia .bar { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
+.dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .blue { --hue: var(--figure-blue, #2a7fc1); } .dia .orange { --hue: var(--figure-orange, #c77700); } .dia .red { --hue: var(--figure-red, #d0402b); }
+.dia path:is(.blue, .orange, .red) { stroke: var(--hue); } .dia path.bar:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; stroke: currentColor; }
+.dia rect:is(.blue, .orange, .red) { fill: var(--hue); fill-opacity: .28; }
+.dia .dot:is(.blue, .orange, .red) { fill: var(--hue); stroke: none; }
+</style>
+<rect x="-8" y="-10" width="527" height="219" fill="#fff"/>
+<rect class="wave" x="0" y="70" width="120" height="60"/>
+<text class="name" x="60" y="105" text-anchor="middle">Task A</text>
+<rect class="wave" x="360" y="0" width="150" height="40"/>
+<text x="435" y="25" text-anchor="middle">Memory of A</text>
+<path class="wave" fill="none" d="M 200 20 L 354 20"/>
+<path class="dot" d="M360 20 L351 23.8 L351 16.2 Z"/>
+<text x="280" y="10" text-anchor="middle">read, write</text>
+<rect class="wave" x="360" y="80" width="150" height="40"/>
+<text x="435" y="105" text-anchor="middle">Shared table</text>
+<path class="wave" fill="none" d="M 200 100 L 354 100"/>
+<path class="dot" d="M360 100 L351 103.8 L351 96.2 Z"/>
+<text x="280" y="90" text-anchor="middle">read</text>
+<rect class="wave" x="360" y="160" width="150" height="40"/>
+<text x="435" y="185" text-anchor="middle">Memory of B</text>
+<path class="wave" fill="none" d="M 120 100 L 200 100"/>
+<path class="wave" fill="none" d="M 200 20 L 200 180"/>
+<circle class="dot" cx="200" cy="100" r="3"/>
+<path class="wave" fill="none" d="M 200 180 L 354 180"/>
+<path class="dot" d="M360 180 L351 183.8 L351 176.2 Z"/>
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 274 174 L 286 186 M 274 186 L 286 174"/>
+<text class="lab" x="280" y="166" text-anchor="middle">write: no access</text>
+</svg>

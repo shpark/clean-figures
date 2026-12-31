@@ -1,0 +1,13 @@
+<figure class="cf-code cf-code-e">
+<figcaption><b>drivers/nor.c</b> <span>release 2.4</span></figcaption>
+<pre tabindex="0"><code class="language-c"><span>int nor_wait(uint32_t limit_ms) {
+</span><span>    uint32_t t0 = ticks_ms();
+</span><span>    while (nor_status() &amp; SR_WIP) {
+</span><mark>        if (ticks_ms() - t0 &gt; limit_ms)
+</mark><span>            return -ETIMEDOUT;
+</span><span>    }
+</span><span>    return 0;
+</span><span>}
+</span></code></pre>
+<p>The marked line is right even after a wrap: the unsigned subtraction does not see that the counter started again.</p>
+</figure>

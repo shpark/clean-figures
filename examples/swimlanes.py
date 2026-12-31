@@ -126,6 +126,27 @@ def _(w):
     w.span(22, 25, "3 µs")
 
 
+# ---------- a message that does not get through ----------
+
+HELD, TRY, AGAIN = (4, 18), 10, 22      # µs: core 0 holds the lock; core 1 tries, and tries again
+
+
+@waveform("mailbox-lock", "A mailbox with a lock",
+          f"Core 0 writes to the mailbox and holds its lock from {HELD[0]} to {HELD[1]} µs. Core 1 tries to write at {TRY} µs, but the lock is taken, so nothing is written. "
+          f"It waits until {AGAIN} µs and tries again. The lock is free, and core 1 writes until 32 µs.",
+          f"Core 1 comes too early and does not get the lock (X). It tries again {AGAIN - TRY} µs later. Grey: running, or lock taken. Empty box: waiting. Illustrative values, to scale.",
+          scale=[(0, 0), (40, 620)], unit="µs", ticks=[0, HELD[0], TRY, HELD[1], AGAIN, 32, 40])
+def _(w):
+    w.lane("Core 0", [(*HELD, "run", "write message")])
+    w.lane("Mailbox", [(*HELD, "run", "lock = 1"), (AGAIN, 32, "run", "lock = 1")])
+    w.lane("Core 1", [(7, TRY, "run", ""), (TRY, AGAIN, "wait", "waits"), (AGAIN, 32, "run", "write message")])
+    w.message("Core 0", HELD[0], "Mailbox", HELD[0], "take lock")
+    w.message("Core 0", HELD[1], "Mailbox", HELD[1], "free lock")
+    w.blocked("Core 1", TRY, "Mailbox", "already taken")
+    w.message("Core 1", AGAIN, "Mailbox", AGAIN, "take lock")
+    w.span(TRY, AGAIN, f"{AGAIN - TRY} µs")
+
+
 # ---------- two buffers ----------
 
 RATE, SAMPLES, LATE, USE = 48, 480, 1, 7      # kHz, samples in one buffer, ms until the CPU starts, ms of work
