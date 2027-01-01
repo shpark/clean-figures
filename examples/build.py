@@ -81,7 +81,7 @@ def write(name, text, *sources):
 
 
 intro = """<p>Technical figures as inline SVG, each drawn by a short script. How to use the kit, and the skill for AI agents: <a href="https://github.com/shpark/clean-figures">github.com/shpark/clean-figures</a>.</p>
-<p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server). Notes, steps, code and other parts for pages are in <a href="library.html">the component library</a>.</p>"""
+<p>One more, redrawn in the browser: <a href="examples/interactive.html">setup slack with two sliders</a> (in a copy on your computer it needs a web server). Notes, steps, code and other parts for pages are in <a href="library.html">the component library</a>. A whole mdBook in this style, in six themes: <a href="book/">one book, six themes</a>.</p>"""
 write("index.html", page("Clean Figures: examples", intro, "\n".join(body), end='<script src="skills/clean-figures/scripts/quiz.js"></script>\n'), "examples/*.py")
 write("library.html", page("Clean Figures: component library", library.INTRO, library.body(), css=("components.css",), style=library.STYLE + "\n"),
       "examples/library.py", "skills/clean-figures/components", "skills/clean-figures/assets/components.css")

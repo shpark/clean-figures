@@ -14,5 +14,6 @@ It is a dummy: it exists to show figures, code, callouts, tabs, tables and quizz
 |---|---|
 | how a message gets across | [One mailbox, two cores](01-mailbox.md) |
 | why a write did not arrive | [When a write is blocked](02-blocked.md) |
+| one function in C, Rust and Python | [When a write is blocked](02-blocked.md) |
 | which limit to set | [How long to wait](03-waiting.md) |
 | how an element looks | [All elements](04-elements.md) |

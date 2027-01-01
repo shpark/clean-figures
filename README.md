@@ -4,6 +4,8 @@ A small kit, and a skill for AI agents, to draw technical figures for software, 
 
 **[See all examples](https://shpark.github.io/clean-figures/)**, with the quizzes and [a figure with sliders](https://shpark.github.io/clean-figures/examples/interactive.html). Notes, steps, code blocks and other parts for pages are in **[the component library](https://shpark.github.io/clean-figures/library.html)**.
 
+**[One book, six themes](https://shpark.github.io/clean-figures/book/)** shows a whole mdBook in this style: choose a theme, and the book opens in it.
+
 Figures are short scripts with real numbers. The result is inline SVG that follows the text colour of the page, or an `.svg` file. The Python and JavaScript libraries have no dependencies.
 
 ## What it looks like
@@ -259,7 +261,7 @@ The book has the colours of Catppuccin: Latte by day, Mocha by night, and all fo
 python3 skills/clean-figures/scripts/book.py examples/book --theme examples/themes/navy-gold.css
 ```
 
-[examples/themes](examples/themes) has four such files to use or to start from: `deep-teal`, `lime-black`, `carbon-blue` and `navy-gold`. Each has a light and a dark side. They are unofficial samples, and the first lines of each file say where its colours come from. `carbon-blue` looks best with a second file, `--theme examples/themes/plex-fonts.css`.
+See them all on **[the theme page](https://shpark.github.io/clean-figures/book/)**. [examples/themes](examples/themes) has four such files to use or to start from: `deep-teal`, `lime-black`, `carbon-blue` and `navy-gold`. Each has a light and a dark side. They are unofficial samples, and the first lines of each file say where its colours come from. `carbon-blue` looks best with a second file, `--theme examples/themes/plex-fonts.css`.
 
 Then open `examples/book/site/index.html`. The search needs a web server: `python3 -m http.server --directory examples/book/site`. To start your own book, copy [examples/book](examples/book). [SKILL.md](skills/clean-figures/SKILL.md#mdbook) lists what to write in a chapter. The build stops at missing figures, wrong quizzes and dead links, and it makes the search find Korean, Japanese and Chinese words, which mdBook alone does not.
 

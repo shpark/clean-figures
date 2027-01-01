@@ -37,6 +37,7 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `assets/catppuccin.css`, `assets/catppuccin-fonts.css`, `assets/catppuccin-fonts-ko.css` | CSS | Four colour themes, and their fonts inside two files: Latin and Korean |
 | `SKILL.md` | Text | Tells an AI agent which figure to choose, and the style rules |
 | `examples/` | Python | The gallery. `build.py` draws it and writes `index.html` and `library.html` |
+| `examples/books.py`, `book/` | Python, HTML | Builds the sample book in every theme, and the page to choose one. Run it again after a change of the book, a theme or the styles |
 | `tests/same.mjs` | JavaScript | Compares the two libraries |
 | `tests/quiz.py` | Python | Clicks every choice of every quiz |
 | `tests/components.py` | Python | Opens the component library in all themes, on a phone and on paper |
@@ -44,6 +45,7 @@ If a figure never changes, use Python, also when it stands on a page that has Ja
 | `tests/contents.py` | Python | Checks what `finish.py` writes |
 | `tests/beside.py` | Python | Scrolls past wide blocks and checks the contents list |
 | `tests/book.py` | Python | Builds `examples/book`, uses its pages in a browser, and gives `book.py` wrong books |
+| `tests/books.py` | Python | Opens every book from the theme page, light and dark, and goes back |
 | `tests/languages.py` | Python | Switches the language and checks the place of the switch |
 
 The first eighteen rows are in `skills/clean-figures`. That folder is complete in itself, so you can copy it alone. Both libraries use only what their language brings along. Only the checker, `tests/quiz.py`, `tests/components.py`, `tests/beside.py`, `tests/languages.py` and `tests/book.py` need something extra: Playwright and a browser. `book.py` and its test also need mdBook.
