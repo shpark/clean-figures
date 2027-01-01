@@ -90,6 +90,8 @@ with sync_playwright() as p:
     for design in "abcde":
         check(all(page.evaluate(seen, f".cf-tabs-{design}")), f"tabs {design}: not everything is on paper")
     check(page.is_visible("#cf-term-a-mmu"), "term a: the meaning is not on paper")
+    above = "[...document.querySelectorAll('.cf-callout-b')].filter(c => c.firstElementChild.getBoundingClientRect().top < c.getBoundingClientRect().top).length"
+    check(page.evaluate(above) == 0, "callout b: on paper its word is above the frame, so it can stay on the sheet before")
     page.goto((ROOT / "index.html").as_uri())
     height = "document.querySelector('details:has(> dl.terms)').offsetHeight"
     paper = page.evaluate(height)

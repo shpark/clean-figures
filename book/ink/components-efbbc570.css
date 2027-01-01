@@ -21,6 +21,8 @@
 .cf-callout-b.is-warning { border: 2px solid; padding: 14px 15px 11px; }
 .cf-callout-b.is-danger { border: 4px double; padding: 12px 13px 9px; }
 .cf-callout-b > b { display: block; width: fit-content; margin: calc(-15px - .75em) 0 .1em -6px; padding: 0 6px; background: var(--figure-bg, Canvas); line-height: 1.5; }
+/* On paper the word stands inside. On the edge, it would stay on the sheet before when the frame starts a new one. */
+@media print { .cf-callout-b > b { margin: 0; padding: 0; } }
 /* c: the field of the word is empty, grey, black */
 .cf-callout-c { display: grid; grid-template-columns: 6.2em 1fr; border: 1.6px solid; }
 .cf-callout-c > b { grid-row: span 9; display: grid; place-content: center; border-right: 1px solid; }
