@@ -1,0 +1,23 @@
+/* Carbon blue: a colour theme for book.py. Cool greys, and one blue for what must stand out.
+       python3 skills/clean-figures/scripts/book.py BOOK --theme examples/themes/carbon-blue.css --theme examples/themes/plex-fonts.css
+   Without plex-fonts.css the reader sees the fonts of clean-figures, unless IBM Plex is installed.
+   The colours are values of the open Carbon Design System of IBM (@carbon/colors 11, Apache License 2.0). Unofficial: not affiliated with or endorsed by IBM. */
+@media screen {      /* paper stays black on white */
+html.light { color-scheme: light; --figure-bg: #fff; --ink: #161616; --panel: #f4f4f4; --edge: #c6c6c6;
+  --figure-blue: #0f62fe; --figure-orange: #eb6200; --figure-red: #da1e28;
+  --code-keyword: #0043ce; --code-string: #0e6027; --code-number: #8a3800; --code-type: #005d5d; --code-function: #0043ce; --code-comment: #525252;
+  --cf-note: #0f62fe; --cf-key: #198038; --cf-warning: #f1c21b; --cf-danger: #da1e28; --cf-accent: #0f62fe; --cf-line-tint: 9%; }
+html.ayu { color-scheme: dark; --figure-bg: #161616; --ink: #f4f4f4; --panel: #262626; --edge: #525252;
+  --figure-blue: #4589ff; --figure-orange: #ff832b; --figure-red: #ff8389;
+  --code-keyword: #78a9ff; --code-string: #6fdc8c; --code-number: #ffb784; --code-type: #3ddbd9; --code-function: #a6c8ff; --code-comment: #a8a8a8;
+  --cf-note: #78a9ff; --cf-key: #42be65; --cf-warning: #f1c21b; --cf-danger: #ff8389; --cf-accent: #4589ff; }
+html:is(.light, .ayu) { --cf-sign: var(--figure-bg); --cf-tint: 10%; --cf-panel: var(--panel); --cf-frame: color-mix(in srgb, var(--ink) 30%, transparent); }
+html:is(.light, .ayu) { --mono-font: "IBM Plex Mono", "Source Code Pro", "Sarasa Term K", Consolas, monospace; --figure-font: "IBM Plex Sans", "IBM Plex Sans KR", Pretendard, system-ui, sans-serif; font-family: var(--figure-font); }
+html:is(.light, .ayu) :is(.content :is(h1, h2, h3, h4), h1.menu-title) { font-family: var(--figure-font); }
+html.light { --sidebar-active: #0043ce; }
+html.ayu { --sidebar-active: #78a9ff; }
+html:is(.light, .ayu) #mdbook-menu-bar { background: #161616; color: #f4f4f4; --icons: #c6c6c6; --icons-hover: #fff; --fg: #f4f4f4; --bg: #161616; border-bottom: 1px solid #393939; }
+html.light #mdbook-menu-bar .theme-popup { --bg: #fff; --fg: #161616; background: #fff; color: #161616; }
+html.ayu #mdbook-menu-bar .theme-popup { --bg: #262626; background: #262626; }
+html.light .cf-callout-e.is-warning::before { color: #161616; }
+}

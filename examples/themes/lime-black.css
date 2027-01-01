@@ -1,0 +1,19 @@
+/* Lime and black: a colour theme for book.py. Green is for what must stand out: the marked line, the open tab, links, key points and right answers. Notes are grey.
+       python3 skills/clean-figures/scripts/book.py BOOK --theme examples/themes/lime-black.css
+   Colours inspired by the public documentation of NVIDIA. Unofficial: not affiliated with or endorsed by NVIDIA. No logo, font or file of theirs is used. */
+@media screen {      /* paper stays black on white */
+html.light { color-scheme: light; --figure-bg: #fff; --ink: #1a1a1a; --panel: #f7f7f7; --edge: #ccc;
+  --figure-blue: #0488cd; --figure-orange: #c77700; --figure-red: #e0301e;
+  --code-keyword: #3f6600; --code-string: #00664a; --code-number: #005f94; --code-type: #7a5200; --code-function: #416700; --code-comment: #5e5e5e;
+  --cf-note: #666; --cf-key: #4a7600; --cf-warning: #f2b200; --cf-danger: #cf2a1b; --cf-accent: #76b900; --cf-line-tint: 14%; }
+html.ayu { color-scheme: dark; --figure-bg: #111; --ink: #eee; --panel: #1a1a1a; --edge: #444;
+  --figure-blue: #4db8ec; --figure-orange: #f2b200; --figure-red: #ff7b6e;
+  --code-keyword: #8fd414; --code-string: #7fd1b0; --code-number: #6cc4f0; --code-type: #f0cf7a; --code-function: #a5d64c; --code-comment: #a3a3a3;
+  --cf-note: #999; --cf-key: #76b900; --cf-warning: #f2b200; --cf-danger: #ff7b6e; --cf-accent: #76b900; }
+html:is(.light, .ayu) { --cf-sign: var(--figure-bg); --cf-tint: 11%; --cf-panel: var(--panel); --cf-frame: color-mix(in srgb, var(--ink) 30%, transparent); }
+html.light { --sidebar-active: #466f00; }
+html:is(.light, .ayu) #mdbook-menu-bar { background: #000; color: #eee; --icons: #b0b0b0; --icons-hover: #76b900; --fg: #eee; --bg: #000; border-bottom: 2px solid #76b900; }
+html.light #mdbook-menu-bar .theme-popup { --bg: #fff; --fg: #1a1a1a; background: #fff; color: #1a1a1a; }
+html.ayu #mdbook-menu-bar .theme-popup { --bg: #1a1a1a; background: #1a1a1a; }
+html.light .cf-callout-e.is-warning::before { color: #1a1a1a; }
+}

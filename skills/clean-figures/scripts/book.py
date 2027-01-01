@@ -4,6 +4,7 @@
     python3 book.py BOOK                 # writes BOOK/site, only if nothing is wrong
     python3 book.py BOOK --out DIR       # writes into another folder
     python3 book.py BOOK --theme ink     # black and grey, light and dark
+    python3 book.py BOOK --theme MY.css  # your own colours, see examples/themes of the repository. Once for each file
     python3 book.py BOOK --draft         # writes also with problems, to look at the pages
 
 BOOK has a normal book.toml and src/, and figs/*.py with the figures (@figure and @waveform of cleanfig.py, without main()).
@@ -41,6 +42,8 @@ from highlight import LANGUAGES, PLAIN, mark
 CSS = ["clean-figures.css", "components.css", "quiz.css", "book.css"]
 JS = ["quiz.js", "copy.js"]
 FLAVOURS = {"light": ("latte", "Latte"), "coal": ("frappe", "Frappé"), "navy": ("macchiato", "Macchiato"), "ayu": ("mocha", "Mocha")}      # theme of mdBook: flavour of Catppuccin
+INK = {"light": "Light", "navy": "Dark"}      # without colours, all themes of mdBook look alike, light or dark: two are enough
+OWN = {"light": "Light", "ayu": "Dark"}      # a theme from a file has rules for html.light and html.ayu
 MARK = ".clean-figures-book"      # in a folder that this script wrote: only such a folder is replaced
 CALLOUTS = {"NOTE": "", "TIP": "", "IMPORTANT": " is-key", "WARNING": " is-warning", "CAUTION": " is-danger"}
 WORDS = {"en": {"NOTE": "Note", "TIP": "Tip", "IMPORTANT": "Key point", "WARNING": "Warning", "CAUTION": "Danger"},
@@ -253,13 +256,23 @@ def catppuccin():
     return colours + (ASSETS / "book-catppuccin.css").read_text(encoding="utf-8")
 
 
+def own_theme(files):
+    """The text of the CSS files of a theme, behind the rules that give the parts of mdBook its colours."""
+    if missing := [str(f) for f in files if not Path(f).is_file()]:
+        sys.exit(f"--theme: no file {', '.join(missing)}. It takes catppuccin, ink or CSS files")
+    text = "\n".join(Path(f).read_text(encoding="utf-8") for f in files)
+    if absent := [name for name in ("html.light", "html.ayu") if name not in text]:
+        sys.exit(f"--theme: {' and '.join(absent)} missing. A theme needs colours for html.light (day) and html.ayu (night)")
+    return (ASSETS / "book-catppuccin.css").read_text(encoding="utf-8") + text
+
+
 def long_cells(page):
     """Mark the first cells of the rows that are too long for one line. A Korean letter counts as two."""
     size = lambda html: sum(2 if ord(c) > 0x1100 else 1 for c in unescape(re.sub(r"<[^>]+>", "", html)).strip())
     return re.sub(r"(<tr>\s*<td)((?: style=\"[^\"]*\")?>)(.*?)(?=</td>)", lambda m: m[1] + (' class="long"' if size(m[3]) > 40 else "") + m[2] + m[3], page, flags=re.S)
 
 
-def finish_pages(site, src, tinted):
+def finish_pages(site, src, names):
     dates = {}
     for f in src.rglob("*.md"):
         name = f.relative_to(src).with_suffix(".html")
@@ -270,25 +283,29 @@ def finish_pages(site, src, tinted):
         if name in dates:
             date = in_language(UPDATED, text).format(f"{changed(dates[name]):%Y-%m-%d}")
             text = re.sub(r"(<main>.*?</h1>)", lambda m: f'{m[1]}\n<p class="updated">{date}</p>', text, count=1, flags=re.S)
-        # In ink, all themes of mdBook look alike here, light or dark: two are enough
-        names = {k: name for k, (_, name) in FLAVOURS.items()} if tinted else {"light": "Light", "navy": "Dark"}
         text = re.sub(r'\s*<li role="none"><button[^>]*id="mdbook-theme-(\w+)">[^<]*</button></li>', lambda m: m[0] if m[1] == "default_theme" else re.sub(">[^<>]+</button>", f">{names[m[1]]}</button>", m[0]) if m[1] in names else "", text)
         page.write_text(text, encoding="utf-8")
     for f in site.glob("elasticlunr*.js"):
         f.write_text(f.read_text(encoding="utf-8") + "\n" + (HERE / "search-cjk.js").read_text(encoding="utf-8"), encoding="utf-8")
 
 
-def settings(config, css, js, tinted):
+def settings(config, css, js, dark):
     """The settings for mdBook as variables of the environment: they win over book.toml, which stays as it is."""
     html = config.get("output", {}).get("html", {})
     own = {"additional-css": css + html.get("additional-css", []), "additional-js": js + html.get("additional-js", []),
-           "default-theme": "light", "preferred-dark-theme": "ayu" if tinted else "navy", "playground": {**html.get("playground", {}), "copyable": False}}
+           "default-theme": "light", "preferred-dark-theme": dark, "playground": {**html.get("playground", {}), "copyable": False}}
     return {f"MDBOOK_OUTPUT__HTML__{k.upper().replace('-', '_')}": json.dumps(v) for k, v in own.items()} | {"MDBOOK_BUILD__CREATE_MISSING": "false"}
 
 
 def build(book, out, draft=False, theme="catppuccin"):
-    """Returns (number of figures, problems, written)."""
-    book, out, tinted = Path(book).resolve(), Path(out).resolve(), theme == "catppuccin"
+    """theme: "catppuccin", "ink" or a list of CSS files. Returns (number of figures, problems, written)."""
+    book, out = Path(book).resolve(), Path(out).resolve()
+    if theme == "catppuccin":
+        names, colours = {k: name for k, (_, name) in FLAVOURS.items()}, catppuccin()
+    elif theme == "ink":
+        names, colours = INK, ""
+    else:
+        names, colours = OWN, own_theme(theme)
     config = tomllib.loads((book / "book.toml").read_text(encoding="utf-8"))
     src = book / config.get("book", {}).get("src", "src")
     if out == book or out in book.parents or out == src or src in out.parents:
@@ -322,10 +339,10 @@ def build(book, out, draft=False, theme="catppuccin"):
         # the fonts of headings and code, out of the file with all fonts of the themes
         (work / "book-fonts.css").write_text("\n".join(re.findall(r"^@font-face \{ font-family: '(?:Funnel Display|Geist Mono)'.*$", (ASSETS / "catppuccin-fonts.css").read_text(encoding="utf-8"), re.M)) + "\n", encoding="utf-8")
         css.append("book-fonts.css")
-        if tinted:
-            (work / "theme-colours.css").write_text(catppuccin(), encoding="utf-8")
+        if colours:
+            (work / "theme-colours.css").write_text(colours, encoding="utf-8")
             css.append("theme-colours.css")
-        run = subprocess.run([program, "build", "-d", str(site)], cwd=work, capture_output=True, text=True, env={**os.environ, **settings(config, css, JS, tinted)})
+        run = subprocess.run([program, "build", "-d", str(site)], cwd=work, capture_output=True, text=True, env={**os.environ, **settings(config, css, JS, list(names)[-1])})
         if run.returncode:
             return len(figures), bad + [run.stderr.strip()], False
         for line in run.stderr.splitlines():
@@ -341,7 +358,7 @@ def build(book, out, draft=False, theme="catppuccin"):
         bad += check_links(site)
         if bad and not draft:
             return len(figures), bad, False
-        finish_pages(site, src, tinted)
+        finish_pages(site, src, names)
         (site / MARK).write_text("Written by book.py of clean-figures, which replaces this folder at the next build.\n")
         if out.exists():
             shutil.rmtree(out)
@@ -354,11 +371,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("book", type=Path)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--theme", choices=["catppuccin", "ink"], default="catppuccin")
+    parser.add_argument("--theme", action="append", metavar="catppuccin|ink|FILE.css", help="default: catppuccin")
     parser.add_argument("--draft", action="store_true")
     args = parser.parse_args()
     out = args.out or args.book / "site"
-    count, problems, written = build(args.book, out, args.draft, args.theme)
+    theme = args.theme or ["catppuccin"]
+    if named := {"catppuccin", "ink"} & set(theme):
+        if len(theme) > 1:
+            parser.error(f"--theme {named.pop()} goes with no other theme")
+        theme = theme[0]
+    count, problems, written = build(args.book, out, args.draft, theme)
     for problem in problems:
         print("problem:", problem)
     print(f"{count} figures, {len(problems)} problems,", f"written: {out.resolve()}/index.html" if written else "nothing written (--draft writes anyway)")

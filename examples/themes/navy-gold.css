@@ -1,0 +1,18 @@
+/* Navy and gold: a colour theme for book.py. Gold is a line or an area, and never letters on white. Warnings are orange, so that they differ from it.
+       python3 skills/clean-figures/scripts/book.py BOOK --theme examples/themes/navy-gold.css
+   Colours inspired by the public website of RISC-V International. Unofficial: not affiliated with or endorsed by RISC-V International. No logo or font of theirs is used. */
+@media screen {      /* paper stays black on white */
+html.light { color-scheme: light; --figure-bg: #fff; --ink: #011e41; --panel: #f2f5f9; --edge: #cbd6e2;
+  --figure-blue: #1f6fb5; --figure-orange: #d96a00; --figure-red: #cf2e2e;
+  --code-keyword: #283272; --code-string: #0a6070; --code-number: #943600; --code-type: #60269e; --code-function: #0b559c; --code-comment: #4d6077;
+  --cf-note: #283272; --cf-key: #0a6b7c; --cf-warning: #c75f00; --cf-danger: #c02525; --cf-accent: #fdb515; --cf-line-tint: 20%; }
+html.ayu { color-scheme: dark; --figure-bg: #011e41; --ink: #e6edf5; --panel: #0a2b52; --edge: #3d5f86;
+  --figure-blue: #6db5f2; --figure-orange: #ff9d4d; --figure-red: #ff8a84;
+  --code-keyword: #fdb515; --code-string: #62cbc9; --code-number: #ffab75; --code-type: #cdb0f0; --code-function: #94caf8; --code-comment: #a9bbcf;
+  --cf-note: #94caf8; --cf-key: #62cbc9; --cf-warning: #ff9d4d; --cf-danger: #ff8a84; --cf-accent: #fdb515; }
+html:is(.light, .ayu) { --cf-sign: var(--figure-bg); --cf-tint: 11%; --cf-panel: var(--panel); --cf-frame: color-mix(in srgb, var(--ink) 35%, transparent); }
+html.light { --sidebar-active: #0b559c; }
+html:is(.light, .ayu) #mdbook-menu-bar { background: #003262; color: #fff; --icons: #cbd6e2; --icons-hover: #fdb515; --fg: #fff; --bg: #003262; border-bottom: 3px solid #fdb515; }
+html.light #mdbook-menu-bar .theme-popup { --bg: #fff; --fg: #011e41; background: #fff; color: #011e41; }
+html.ayu #mdbook-menu-bar .theme-popup { --bg: #0a2b52; background: #0a2b52; }
+}

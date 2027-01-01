@@ -27,6 +27,46 @@ The log of core 1 shows the attempt that failed:
  }
 ```
 
+The same wait in three languages. Pick a tab:
+
+```c title="Wait with a limit" tab="C" mark=6,7
+int wait_for_lock(struct mailbox *m)
+{
+    uint64_t end = now_us() + LIMIT_US;
+
+    while (!try_lock(&m->lock)) {
+        if (now_us() >= end)
+            return -ETIMEDOUT;         /* core 0 never freed it */
+        cpu_relax();
+    }
+    return 0;
+}
+```
+
+```rust title="Wait with a limit" tab="Rust" mark=5,6,7
+fn wait_for_lock(m: &Mailbox) -> Result<(), Timeout> {
+    let end = now_us() + LIMIT_US;
+
+    while !m.try_lock() {
+        if now_us() >= end {
+            return Err(Timeout);       // core 0 never freed it
+        }
+        core::hint::spin_loop();
+    }
+    Ok(())
+}
+```
+
+```python title="Wait with a limit" tab="Python" mark=5,6
+def wait_for_lock(mailbox):
+    end = time.monotonic() + LIMIT_S
+
+    while not mailbox.try_lock():
+        if time.monotonic() >= end:
+            raise TimeoutError("core 0 never freed the lock")
+        time.sleep(0)                  # let others run
+```
+
 The same state, as text and as JSON:
 
 ```console title="Output" tab="Text"

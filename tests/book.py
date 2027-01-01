@@ -176,7 +176,21 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
     check(written and not found, f"--theme ink does not build: {found}")
     contrast = re.search(r'CONTRAST = r"""(.*?)"""', (ROOT / "tests/components.py").read_text(encoding="utf-8"), re.S)[1]
     browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
-    for folder_, themes in ((ink, {"light": "#ffffff", "navy": "#161923"}), (site, {"light": "#eff1f5", "coal": "#303446", "navy": "#24273a", "ayu": "#1e1e2e"})):
+    # themes from files: light and dark in the menu, and every colour of code readable, also on the marked and changed lines
+    own = []
+    for file, day, night in (("deep-teal", "#f1f8f8", "#092221"), ("lime-black", "#ffffff", "#111111"), ("carbon-blue", "#ffffff", "#161616"), ("navy-gold", "#ffffff", "#011e41")):
+        files = [ROOT / f"examples/themes/{file}.css"] + ([ROOT / "examples/themes/plex-fonts.css"] if file == "carbon-blue" else [])
+        _, found, written = book.build(ROOT / "examples/book", Path(folder) / file, theme=files)
+        check(written and not found, f"{file} does not build: {found}")
+        own.append((Path(folder) / file, {"light": day, "ayu": night}))
+    (Path(folder) / "half.css").write_text("html.light { --ink: #000; }")
+    for wrong in ("nothing.css", "half.css"):
+        try:
+            book.build(ROOT / "examples/book", Path(folder) / "wrong", theme=[Path(folder) / wrong])
+            problems.append(f"no message for the theme {wrong}")
+        except SystemExit:
+            pass
+    for folder_, themes in (*own, (ink, {"light": "#ffffff", "navy": "#161923"}), (site, {"light": "#eff1f5", "coal": "#303446", "navy": "#24273a", "ayu": "#1e1e2e"})):
         for theme, colour in themes.items():
             page = browser.new_page(viewport={"width": 1300, "height": 900})
             page.add_init_script(f"localStorage.setItem('mdbook-theme', '{theme}')")
@@ -185,6 +199,10 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
                 if name == "02-blocked.html":
                     for choice in page.locator(".quiz-choice input").all():
                         choice.click()
+                for tab in page.locator(".cf-tabs-e label").all():
+                    tab.click()
+                    for bad in page.evaluate(contrast):
+                        problems.append(f"{folder_.name}, {theme}, {name}: contrast {bad}")
                 for bad in page.evaluate(contrast):
                     problems.append(f"{folder_.name}, {theme}, {name}: contrast {bad}")
             background = page.evaluate("getComputedStyle(document.body.parentElement).backgroundColor")

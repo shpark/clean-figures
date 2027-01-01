@@ -253,7 +253,13 @@ Then ask for a figure, for example "draw how the interrupt wakes the task as a c
 python3 skills/clean-figures/scripts/book.py examples/book
 ```
 
-The book has the colours of Catppuccin: Latte by day, Mocha by night, and all four flavours in its menu. `--theme ink` makes it black and grey.
+The book has the colours of Catppuccin: Latte by day, Mocha by night, and all four flavours in its menu. `--theme ink` makes it black and grey, and `--theme FILE.css` gives it your own colours:
+
+```sh
+python3 skills/clean-figures/scripts/book.py examples/book --theme examples/themes/navy-gold.css
+```
+
+[examples/themes](examples/themes) has four such files to use or to start from: `deep-teal`, `lime-black`, `carbon-blue` and `navy-gold`. Each has a light and a dark side. They are unofficial samples, and the first lines of each file say where its colours come from. `carbon-blue` looks best with a second file, `--theme examples/themes/plex-fonts.css`.
 
 Then open `examples/book/site/index.html`. The search needs a web server: `python3 -m http.server --directory examples/book/site`. To start your own book, copy [examples/book](examples/book). [SKILL.md](skills/clean-figures/SKILL.md#mdbook) lists what to write in a chapter. The build stops at missing figures, wrong quizzes and dead links, and it makes the search find Korean, Japanese and Chinese words, which mdBook alone does not.
 
@@ -351,4 +357,4 @@ python3 tests/languages.py
 
 ## Licence
 
-[MIT](LICENSE). The fonts in `catppuccin-fonts.css` and `catppuccin-fonts-ko.css` are under the [SIL Open Font License](skills/clean-figures/assets/catppuccin-fonts-LICENSE.txt).
+[MIT](LICENSE). The fonts in `catppuccin-fonts.css` and `catppuccin-fonts-ko.css` are under the [SIL Open Font License](skills/clean-figures/assets/catppuccin-fonts-LICENSE.txt), and so is IBM Plex in `examples/themes/plex-fonts.css` ([licence](examples/themes/plex-fonts-LICENSE.txt)). Product and company names belong to their owners.

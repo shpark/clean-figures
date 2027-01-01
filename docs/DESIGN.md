@@ -102,7 +102,7 @@ SVG files contain only the light values, and paper gets them too.
 
 A theme is a second CSS file that sets variables and never touches a class of the figures: `--figure-bg`, the text colour, `color-scheme`, `--figure-font`, and `--figure-blue`, `--figure-orange` and `--figure-red`. The greys follow by themselves, because they are the text colour made partly transparent. `catppuccin.css` does this for four flavours. It is a separate file, so pages without a theme, mdBooks that `book.py` does not build and SVG files do not change.
 
-The components have variables of the same kind, from `--cf-note` to `--cf-danger`, and `--cf-accent`, `--cf-panel` and `--cf-frame`. Without a theme they are not set, and each rule falls back to ink and grey. For a book, `book.py` takes the colours from `catppuccin.css` and gives each flavour to one of the themes that mdBook already has. So there is one list of colours for pages and books.
+The components have variables of the same kind, from `--cf-note` to `--cf-danger`, and `--cf-accent`, `--cf-panel` and `--cf-frame`. Without a theme they are not set, and each rule falls back to ink and grey. For a book, `book.py` takes the colours from `catppuccin.css` and gives each flavour to one of the themes that mdBook already has. So there is one list of colours for pages and books. `--theme FILE.css` takes the colours from a file instead, with the same variables for `html.light` and `html.ayu`, the dark theme of mdBook. The file goes inside `@media screen`, so paper stays black on white. `examples/themes` has four.
 
 ### Code
 

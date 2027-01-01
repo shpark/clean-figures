@@ -352,7 +352,7 @@ What to write in a chapter:
 - Glossary, side note, `side-by-side`, `table.data` and `<details>`: HTML as in the sections above. Quizzes: Markdown as below.
 
 What the build does:
-- It writes `BOOK/site` only when nothing is wrong: no missing or unused figure, no quiz whose choices and explanations differ, no dead link, no chapter outside `SUMMARY.md`. `--draft` writes anyway, `--theme ink` makes the book black and grey, only when the user asks for it, `--out DIR` writes into another folder. It replaces only a folder that it wrote itself.
+- It writes `BOOK/site` only when nothing is wrong: no missing or unused figure, no quiz whose choices and explanations differ, no dead link, no chapter outside `SUMMARY.md`. `--draft` writes anyway, `--theme ink` makes the book black and grey and `--theme FILE.css` gives it other colours, both only when the user asks for it, `--out DIR` writes into another folder. It replaces only a folder that it wrote itself.
 - Each chapter gets the date of its last commit, or of its file when it has changes that are not committed.
 - The search of mdBook finds no Korean, Japanese or Chinese words. The build repairs this.
 - Then run `check_figures.py` on the pages with figures and look at them: light, dark and on a phone.
