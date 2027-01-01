@@ -1,0 +1,1104 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Mailbox 101</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="How two cores share one mailbox. A dummy book that shows every part of clean-figures in an mdBook.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="catppuccin-fonts-ko-c464c919.css">
+        <link rel="stylesheet" href="clean-figures-703fd327.css">
+        <link rel="stylesheet" href="components-4875dc74.css">
+        <link rel="stylesheet" href="quiz-cf6c256f.css">
+        <link rel="stylesheet" href="book-cb602aa5.css">
+        <link rel="stylesheet" href="book-fonts-bced6616.css">
+        <link rel="stylesheet" href="theme-colours-8af146d5.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-f2a38f27.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0a9bf501.js"></script>
+    <style>.all-themes { padding: 0 10px; font-size: 1.4rem; line-height: var(--menu-bar-height); white-space: nowrap; } #mdbook-menu-bar a.all-themes:is(:link, :visited) { color: inherit; text-decoration: underline; text-underline-offset: 4px; }</style>
+<script>try { const theme = localStorage.getItem("mdbook-theme"); if (theme && !["light", "ayu"].includes(theme)) localStorage.setItem("mdbook-theme", "ayu"); } catch {}</script>
+</head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Dark</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Mailbox 101</h1>
+
+                    <div class="right-buttons"><a class="all-themes" href="../">All themes</a>
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p>Two cores of a chip pass messages to each other through one small piece of shared memory, the <strong>mailbox</strong>. This book explains why it needs a lock, what happens when the lock is taken, and how long a core should wait.</p>
+<p>It is a dummy: it exists to show figures, code, callouts, tabs, tables and quizzes in an mdBook. All values are illustrative.</p>
+<details><summary>3 terms</summary>
+<dl class="terms">
+<dt>Mailbox</dt>
+<dd>A few words of memory that both cores can read and write.</dd>
+<dt>Lock</dt>
+<dd>One word beside the mailbox: 1 while a core uses it, 0 when it is free.</dd>
+<dt>Doorbell</dt>
+<dd>A register. A write to it interrupts the other core.</dd>
+</dl>
+</details>
+
+<figure class="diagram" style="--min:552px">
+<svg class="dia" viewbox="-8 10 617 159" style="max-width:705px" role="img" aria-labelledby="mailbox-parts-t mailbox-parts-d" xmlns="http://www.w3.org/2000/svg">
+<title id="mailbox-parts-t">The parts of a mailbox</title>
+<desc id="mailbox-parts-d">Core 0 and core 1 stand on both sides of a mailbox with a lock and four words of data. Core 0 writes to it, core 1 reads from it. A doorbell leads from core 0 to core 1.</desc>
+<rect class="wave" x="0" y="40" width="110" height="80" />
+<text class="name" x="55" y="76" text-anchor="middle">Core 0</text>
+<text x="55" y="94" text-anchor="middle">writes</text>
+<rect class="bar" x="220" y="40" width="160" height="30" />
+<text x="300" y="60" text-anchor="middle">lock</text>
+<rect class="wave" x="220" y="70" width="160" height="50" />
+<text x="300" y="100" text-anchor="middle">4 words of data</text>
+<text class="name" x="300" y="30" text-anchor="middle">Mailbox</text>
+<rect class="wave" x="490" y="40" width="110" height="80" />
+<text class="name" x="545" y="76" text-anchor="middle">Core 1</text>
+<text x="545" y="94" text-anchor="middle">reads</text>
+<path class="wave" fill="none" d="M 110 95 L 214 95" />
+<path class="dot" d="M220 95 L211 98.8 L211 91.2 Z" />
+<path class="wave" fill="none" d="M 380 95 L 484 95" />
+<path class="dot" d="M490 95 L481 98.8 L481 91.2 Z" />
+<path class="wave second" fill="none" d="M 55 120 L 55 160 L 545 160 L 545 126" />
+<path class="dot" d="M545 120 L548.8 129 L541.2 129 Z" />
+<text x="300" y="151" text-anchor="middle">doorbell</text>
+</svg>
+<figcaption>Solid: data. Dashed: the doorbell, an interrupt without data. Grey: the lock.</figcaption>
+</figure>
+<h2 id="where-to-start"><a class="header" href="#where-to-start">Where to start</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>You want to know</th><th>Read</th></tr>
+</thead>
+<tbody>
+<tr><td>how a message gets across</td><td><a href="#one-mailbox-two-cores">One mailbox, two cores</a></td></tr>
+<tr><td>why a write did not arrive</td><td><a href="#when-a-write-is-blocked">When a write is blocked</a></td></tr>
+<tr><td>one function in C, Rust and Python</td><td><a href="#when-a-write-is-blocked">When a write is blocked</a></td></tr>
+<tr><td>which limit to set</td><td><a href="#how-long-to-wait">How long to wait</a></td></tr>
+<tr><td>how an element looks</td><td><a href="#all-elements">All elements</a></td></tr>
+</tbody>
+</table>
+</div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="one-mailbox-two-cores"><a class="header" href="#one-mailbox-two-cores">One mailbox, two cores</a></h1>
+<p>A core takes the lock, writes its message, frees the lock and rings the doorbell. The other core reads only after the doorbell, so it never sees half a message.</p>
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewbox="0 0 760 204" role="img" aria-labelledby="mailbox-send-t mailbox-send-d" xmlns="http://www.w3.org/2000/svg">
+<title id="mailbox-send-t">A message gets across</title>
+<desc id="mailbox-send-d">Core 0 holds the lock from 4 to 16 µs and writes the message. At 16 µs it frees the lock and rings the doorbell. Core 1 reads from 18 to 26 µs.</desc>
+<text class="num" x="108" y="18" text-anchor="end">time (µs)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31" />
+<text class="num" x="197.5" y="18" text-anchor="middle">4</text>
+<line class="axis" x1="197.5" y1="24" x2="197.5" y2="31" />
+<text class="num" x="430.0" y="18" text-anchor="middle">16</text>
+<line class="axis" x1="430.0" y1="24" x2="430.0" y2="31" />
+<text class="num" x="468.8" y="18" text-anchor="middle">18</text>
+<line class="axis" x1="468.8" y1="24" x2="468.8" y2="31" />
+<text class="num" x="623.8" y="18" text-anchor="middle">26</text>
+<line class="axis" x1="623.8" y1="24" x2="623.8" y2="31" />
+<text class="num" x="740.0" y="18" text-anchor="middle">32</text>
+<line class="axis" x1="740.0" y1="24" x2="740.0" y2="31" />
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31" />
+<text class="" x="108" y="63.0" text-anchor="end">Mailbox</text>
+<line class="axis" x1="120" y1="70" x2="740" y2="70" />
+<rect class="blank" x="197.5" y="46" width="232.5" height="24" />
+<rect class="bar" x="197.5" y="46" width="232.5" height="24" />
+<text class="" x="313.8" y="63" text-anchor="middle">lock = 1</text>
+<text class="" x="108" y="123.0" text-anchor="end">Core 0</text>
+<line class="axis" x1="120" y1="130" x2="740" y2="130" />
+<rect class="blank" x="197.5" y="106" width="232.5" height="24" />
+<rect class="bar" x="197.5" y="106" width="232.5" height="24" />
+<text class="" x="313.8" y="123" text-anchor="middle">write message</text>
+<text class="" x="108" y="183.0" text-anchor="end">Core 1</text>
+<line class="axis" x1="120" y1="190" x2="740" y2="190" />
+<rect class="blank" x="468.8" y="166" width="155" height="24" />
+<rect class="bar" x="468.8" y="166" width="155" height="24" />
+<text class="" x="546.3" y="183" text-anchor="middle">read message</text>
+<line class="wave" x1="197.5" y1="106" x2="197.5" y2="76" />
+<path class="dot" d="M197.5 70 L201.3 79 L193.7 79 Z" />
+<text class="lab" x="205.5" y="93" text-anchor="start">take lock</text>
+<line class="wave" x1="430" y1="106" x2="430" y2="76" />
+<path class="dot" d="M430 70 L433.8 79 L426.2 79 Z" />
+<text class="lab" x="438" y="93" text-anchor="start">free lock</text>
+<line class="wave" x1="430" y1="130" x2="464.4" y2="161.9" />
+<path class="dot" d="M468.8 166 L459.6 162.7 L464.8 157.1 Z" />
+<text class="lab" x="463.9" y="153" text-anchor="start">doorbell</text>
+</svg>
+<figcaption>Core 1 starts only after the doorbell. Grey: running, or lock taken. Illustrative values, to scale.</figcaption>
+</figure>
+<div class="with-note">
+<p>The order matters. If the doorbell came first, core 1 could read the mailbox while core 0 is still writing.</p>
+<aside><b>Order</b>: on many CPUs a store can pass another one. The code needs a barrier before the doorbell.</aside></div>
+
+<figure class="cf-code cf-code-e">
+<figcaption><b>mailbox.c</b> <span>illustrative</span></figcaption>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">int</span> <span class="hl-function">mailbox_send</span>(<span class="hl-keyword">struct</span> mailbox *m, <span class="hl-keyword">const</span> <span class="hl-type">uint32_t</span> *msg, <span class="hl-type">size_t</span> words)
+</span><span>{
+</span><span>    <span class="hl-keyword">if</span> (!<span class="hl-function">try_lock</span>(&amp;m-&gt;lock))
+</span><span>        <span class="hl-keyword">return</span> -<span class="hl-number">EBUSY</span>;                 <span class="hl-comment">/* the other core writes */</span>
+</span><span>
+</span><span>    <span class="hl-function">copy_words</span>(m-&gt;data, msg, words);
+</span><mark>    <span class="hl-function">store_release</span>(&amp;m-&gt;lock, <span class="hl-number">0</span>);        <span class="hl-comment">// all words are visible before this</span>
+</mark><span>    <span class="hl-function">ring_doorbell</span>(m);
+</span><span>    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+</span><span>}
+</span></code></pre>
+
+</figure>
+<aside role="note" class="cf-callout-e is-key"><b>Key point</b>
+<p>Only the core that holds the lock writes to the mailbox. Only the doorbell says that there is something to read.</p>
+</aside>
+<div class="quiz">
+<p>Core 0 rings the doorbell and then writes the message. What can core 1 read?</p>
+<ul>
+<li><input disabled="" type="checkbox"> Nothing: the lock keeps it out</li>
+<li><input disabled="" type="checkbox"> The old message, or a part of the new one</li>
+<li><input disabled="" type="checkbox"> Always the new message</li>
+</ul>
+<details><summary>Answer</summary>
+<ul>
+<li><input disabled="" type="checkbox"> The lock stops a second writer. The reader comes when the doorbell rings.</li>
+<li><input disabled="" type="checkbox" checked=""> Core 1 reads as soon as it is interrupted, and the message may not be there yet.</li>
+<li><input disabled="" type="checkbox"> That needs the message to be written before the doorbell.</li>
+</ul>
+</details>
+</div>
+
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="when-a-write-is-blocked"><a class="header" href="#when-a-write-is-blocked">When a write is blocked</a></h1>
+<p>If the lock is taken, nothing is written. The core must notice this and try again, or the message is lost without a trace.</p>
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewbox="0 0 760 234" role="img" aria-labelledby="mailbox-blocked-t mailbox-blocked-d" xmlns="http://www.w3.org/2000/svg">
+<title id="mailbox-blocked-t">A write that is blocked</title>
+<desc id="mailbox-blocked-d">Core 0 holds the lock from 4 to 18 µs. Core 1 tries at 9 µs and finds the lock taken. It waits, tries again at 20 µs, and writes until 28 µs.</desc>
+<text class="num" x="108" y="18" text-anchor="end">time (µs)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31" />
+<text class="num" x="197.5" y="18" text-anchor="middle">4</text>
+<line class="axis" x1="197.5" y1="24" x2="197.5" y2="31" />
+<text class="num" x="294.4" y="18" text-anchor="middle">9</text>
+<line class="axis" x1="294.4" y1="24" x2="294.4" y2="31" />
+<text class="num" x="468.8" y="18" text-anchor="middle">18</text>
+<line class="axis" x1="468.8" y1="24" x2="468.8" y2="31" />
+<text class="num" x="507.5" y="18" text-anchor="middle">20</text>
+<line class="axis" x1="507.5" y1="24" x2="507.5" y2="31" />
+<text class="num" x="662.5" y="18" text-anchor="middle">28</text>
+<line class="axis" x1="662.5" y1="24" x2="662.5" y2="31" />
+<text class="num" x="740.0" y="18" text-anchor="middle">32</text>
+<line class="axis" x1="740.0" y1="24" x2="740.0" y2="31" />
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31" />
+<text class="" x="108" y="63.0" text-anchor="end">Core 0</text>
+<line class="axis" x1="120" y1="70" x2="740" y2="70" />
+<rect class="blank" x="197.5" y="46" width="271.3" height="24" />
+<rect class="bar" x="197.5" y="46" width="271.3" height="24" />
+<text class="" x="333.1" y="63" text-anchor="middle">write message</text>
+<text class="" x="108" y="123.0" text-anchor="end">Mailbox</text>
+<line class="axis" x1="120" y1="130" x2="740" y2="130" />
+<rect class="blank" x="197.5" y="106" width="271.3" height="24" />
+<rect class="bar" x="197.5" y="106" width="271.3" height="24" />
+<text class="" x="333.1" y="123" text-anchor="middle">lock = 1</text>
+<rect class="blank" x="507.5" y="106" width="155" height="24" />
+<rect class="bar" x="507.5" y="106" width="155" height="24" />
+<text class="" x="585" y="123" text-anchor="middle">lock = 1</text>
+<text class="" x="108" y="183.0" text-anchor="end">Core 1</text>
+<line class="axis" x1="120" y1="190" x2="740" y2="190" />
+<rect class="blank" x="255.6" y="166" width="38.8" height="24" />
+<rect class="bar" x="255.6" y="166" width="38.8" height="24" />
+<rect class="blank" x="294.4" y="166" width="213.1" height="24" />
+<rect class="wave" x="294.4" y="166" width="213.1" height="24" />
+<text class="" x="400.9" y="183" text-anchor="middle">waits</text>
+<rect class="blank" x="507.5" y="166" width="155" height="24" />
+<rect class="bar" x="507.5" y="166" width="155" height="24" />
+<text class="" x="585" y="183" text-anchor="middle">write message</text>
+<line class="wave" x1="294.4" y1="166" x2="294.4" y2="136" />
+<path class="dot" d="M294.4 130 L298.2 139 L290.6 139 Z" />
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 288.4 144 L 300.4 156 M 288.4 156 L 300.4 144" />
+<text class="lab" x="308.4" y="155" text-anchor="start">already taken</text>
+<line class="wave" x1="507.5" y1="166" x2="507.5" y2="136" />
+<path class="dot" d="M507.5 130 L511.3 139 L503.7 139 Z" />
+<text class="lab" x="515.5" y="153" text-anchor="start">take lock</text>
+<line class="dimline" x1="294.4" y1="222" x2="507.5" y2="222" />
+<line class="dimline" x1="294.4" y1="217" x2="294.4" y2="227" />
+<line class="dimline" x1="507.5" y1="217" x2="507.5" y2="227" />
+<path class="dot" d="M294.4 222 L303.4 218.2 L303.4 225.8 Z" />
+<path class="dot" d="M507.5 222 L498.5 225.8 L498.5 218.2 Z" />
+<text class="num" x="400.9" y="214" text-anchor="middle">11 µs</text>
+</svg>
+<figcaption>The first write of core 1 finds the lock taken (X), so nothing is written. The second one, 11 µs later, gets through. Grey: running, or lock taken. Empty box: waiting. Illustrative values, to scale.</figcaption>
+</figure>
+<p>The log of core 1 shows the attempt that failed:</p>
+<figure class="cf-code cf-code-e">
+<figcaption><b>log of core 1</b> <span>board A, illustrative</span></figcaption>
+<pre tabindex="0"><code class="nohighlight is-log"><span><span class="hl-comment">[   12.480113]</span> mailbox: send 4 words to core 0
+</span><mark><span class="hl-comment">[   12.480125]</span> mailbox: write failed: <span class="bad">error -16</span>, the lock was held by core 0 for longer than the driver was ready to wait
+</mark><span>...
+</span><span><span class="hl-comment">[   12.501877]</span> mailbox: send 4 words to core 0
+</span><span><span class="hl-comment">[   12.501890]</span> mailbox: done
+</span></code></pre>
+
+</figure>
+<aside role="note" class="cf-callout-e is-warning"><b>Warning</b>
+<p>A loop without a limit stops core 1 for good when core 0 crashes with the lock in its hand. Set a limit, and report the error.</p>
+</aside>
+<figure class="cf-change cf-change-e">
+<figcaption><b>mailbox.c</b> <span>wait with a limit</span></figcaption>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">int</span> <span class="hl-function">wait_for_lock</span>(<span class="hl-keyword">struct</span> mailbox *m)
+</span><span>{
+</span><del>    <span class="hl-keyword">while</span> (!<span class="hl-function">try_lock</span>(&amp;m-&gt;lock))
+</del><del>        <span class="hl-function">cpu_relax</span>();
+</del><del>    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+</del><ins>    <span class="hl-keyword">return</span> <span class="hl-function">wait_until</span>(<span class="hl-function">try_lock</span>(&amp;m-&gt;lock), <span class="hl-number">LIMIT_US</span>);
+</ins><span>}
+</span></code></pre>
+
+</figure>
+<p>The same wait in three languages. Pick a tab:</p>
+<div class="cf-tabs cf-tabs-e" role="radiogroup" aria-label="Wait with a limit">
+<b>Wait with a limit</b>
+<div><label><input type="radio" name="tabs-02-blocked-md-5" autocomplete="off" checked="">C</label>
+<div>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">int</span> <span class="hl-function">wait_for_lock</span>(<span class="hl-keyword">struct</span> mailbox *m)
+</span><span>{
+</span><span>    <span class="hl-type">uint64_t</span> end = <span class="hl-function">now_us</span>() + <span class="hl-number">LIMIT_US</span>;
+</span><span>
+</span><span>    <span class="hl-keyword">while</span> (!<span class="hl-function">try_lock</span>(&amp;m-&gt;lock)) {
+</span><mark>        <span class="hl-keyword">if</span> (<span class="hl-function">now_us</span>() &gt;= end)
+</mark><mark>            <span class="hl-keyword">return</span> -<span class="hl-number">ETIMEDOUT</span>;         <span class="hl-comment">/* core 0 never freed it */</span>
+</mark><span>        <span class="hl-function">cpu_relax</span>();
+</span><span>    }
+</span><span>    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+</span><span>}
+</span></code></pre>
+</div>
+</div>
+
+<div><label><input type="radio" name="tabs-02-blocked-md-5" autocomplete="off">Rust</label>
+<div>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">fn</span> <span class="hl-function">wait_for_lock</span>(m: &amp;<span class="hl-type">Mailbox</span>) -&gt; <span class="hl-type">Result</span>&lt;(), <span class="hl-type">Timeout</span>&gt; {
+</span><span>    <span class="hl-keyword">let</span> end = <span class="hl-function">now_us</span>() + <span class="hl-number">LIMIT_US</span>;
+</span><span>
+</span><span>    <span class="hl-keyword">while</span> !m.<span class="hl-function">try_lock</span>() {
+</span><mark>        <span class="hl-keyword">if</span> <span class="hl-function">now_us</span>() &gt;= end {
+</mark><mark>            <span class="hl-keyword">return</span> <span class="hl-type">Err</span>(<span class="hl-type">Timeout</span>);       <span class="hl-comment">// core 0 never freed it</span>
+</mark><mark>        }
+</mark><span>        core::hint::<span class="hl-function">spin_loop</span>();
+</span><span>    }
+</span><span>    <span class="hl-type">Ok</span>(())
+</span><span>}
+</span></code></pre>
+</div>
+</div>
+
+<div><label><input type="radio" name="tabs-02-blocked-md-5" autocomplete="off">Python</label>
+<div>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">def</span> <span class="hl-function">wait_for_lock</span>(mailbox):
+</span><span>    end = time.<span class="hl-function">monotonic</span>() + <span class="hl-number">LIMIT_S</span>
+</span><span>
+</span><span>    <span class="hl-keyword">while</span> <span class="hl-keyword">not</span> mailbox.<span class="hl-function">try_lock</span>():
+</span><mark>        <span class="hl-keyword">if</span> time.<span class="hl-function">monotonic</span>() &gt;= end:
+</mark><mark>            <span class="hl-keyword">raise</span> <span class="hl-type">TimeoutError</span>(<span class="hl-string">"core 0 never freed the lock"</span>)
+</mark><span>        time.<span class="hl-function">sleep</span>(<span class="hl-number">0</span>)                  <span class="hl-comment"># let others run</span>
+</span></code></pre>
+</div>
+</div>
+
+</div>
+
+<p>The same state, as text and as JSON:</p>
+<div class="cf-tabs cf-tabs-e" role="radiogroup" aria-label="Output">
+<b>Output</b>
+<div><label><input type="radio" name="tabs-02-blocked-md-7" autocomplete="off" checked="">Text</label>
+<div>
+<pre tabindex="0"><code class="nohighlight is-console"><span><span class="hl-comment">$</span> <span class="hl-keyword">mailbox status</span>
+</span><span>lock    taken by core 0
+</span><span>waiting core 1, 9 us
+</span></code></pre>
+</div>
+</div>
+
+<div><label><input type="radio" name="tabs-02-blocked-md-7" autocomplete="off">JSON</label>
+<div>
+<pre tabindex="0"><code class="nohighlight is-console"><span><span class="hl-comment">$</span> <span class="hl-keyword">mailbox status --json</span>
+</span><span>{
+</span><span>  "lock": { "taken": true, "owner": 0 },
+</span><span>  "waiting": [ { "core": 1, "us": 9 } ]
+</span><span>}
+</span></code></pre>
+</div>
+</div>
+
+</div>
+
+<div class="quiz all">
+<p>Which of these leave core 1 waiting forever, if it waits without a limit? Select all that are true.</p>
+<ul>
+<li><input disabled="" type="checkbox"> Core 0 crashes while it holds the lock</li>
+<li><input disabled="" type="checkbox"> Core 0 writes a long message</li>
+<li><input disabled="" type="checkbox"> Core 0 returns from an error path without freeing the lock</li>
+</ul>
+<details><summary>Answer</summary>
+<ul>
+<li><input disabled="" type="checkbox" checked=""> Nobody is left to free the lock.</li>
+<li><input disabled="" type="checkbox"> Core 1 waits longer, but the lock becomes free in the end.</li>
+<li><input disabled="" type="checkbox" checked=""> For core 1 this looks the same as a crash.</li>
+</ul>
+</details>
+</div>
+
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="how-long-to-wait"><a class="header" href="#how-long-to-wait">How long to wait</a></h1>
+<p>A limit that is too short reports errors in normal work. One that is too long hides a crash. Twice the longest normal time is a good start.</p>
+<figure class="diagram wide" style="--min:984px;--max:1100px">
+<svg class="dia" viewbox="0 0 1100 234" role="img" aria-labelledby="mailbox-wide-t mailbox-wide-d" xmlns="http://www.w3.org/2000/svg">
+<title id="mailbox-wide-t">Four messages and one crash</title>
+<desc id="mailbox-wide-d">Core 0 sends at 5, 30, 55 and 80 µs and holds the lock for 10 µs each time. At 80 µs it crashes with the lock taken. Core 1 tries at 33 µs, waits until 40 µs and succeeds. It tries again at 86 µs and gives up at its limit, 126 µs.</desc>
+<text class="num" x="108" y="18" text-anchor="end">time (µs)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31" />
+<text class="num" x="154.3" y="18" text-anchor="middle">5</text>
+<line class="axis" x1="154.3" y1="24" x2="154.3" y2="31" />
+<text class="num" x="222.9" y="18" text-anchor="middle">15</text>
+<line class="axis" x1="222.9" y1="24" x2="222.9" y2="31" />
+<text class="num" x="325.7" y="18" text-anchor="middle">30</text>
+<line class="axis" x1="325.7" y1="24" x2="325.7" y2="31" />
+<text class="num" x="394.3" y="18" text-anchor="middle">40</text>
+<line class="axis" x1="394.3" y1="24" x2="394.3" y2="31" />
+<text class="num" x="497.1" y="18" text-anchor="middle">55</text>
+<line class="axis" x1="497.1" y1="24" x2="497.1" y2="31" />
+<text class="num" x="565.7" y="18" text-anchor="middle">65</text>
+<line class="axis" x1="565.7" y1="24" x2="565.7" y2="31" />
+<text class="num" x="668.6" y="18" text-anchor="middle">80</text>
+<line class="axis" x1="668.6" y1="24" x2="668.6" y2="31" />
+<text class="num" x="709.7" y="18" text-anchor="middle">86</text>
+<line class="axis" x1="709.7" y1="24" x2="709.7" y2="31" />
+<text class="num" x="984.0" y="18" text-anchor="middle">126</text>
+<line class="axis" x1="984.0" y1="24" x2="984.0" y2="31" />
+<text class="num" x="1080.0" y="18" text-anchor="middle">140</text>
+<line class="axis" x1="1080.0" y1="24" x2="1080.0" y2="31" />
+<line class="axis" x1="120" y1="31" x2="1080.0" y2="31" />
+<text class="" x="108" y="63.0" text-anchor="end">Core 0</text>
+<line class="axis" x1="120" y1="70" x2="1080" y2="70" />
+<rect class="blank" x="154.3" y="46" width="68.6" height="24" />
+<rect class="bar" x="154.3" y="46" width="68.6" height="24" />
+<text class="" x="188.6" y="63" text-anchor="middle">send</text>
+<rect class="blank" x="325.7" y="46" width="68.6" height="24" />
+<rect class="bar" x="325.7" y="46" width="68.6" height="24" />
+<text class="" x="360" y="63" text-anchor="middle">send</text>
+<rect class="blank" x="497.1" y="46" width="68.6" height="24" />
+<rect class="bar" x="497.1" y="46" width="68.6" height="24" />
+<text class="" x="531.4" y="63" text-anchor="middle">send</text>
+<rect class="blank" x="668.6" y="46" width="54.8" height="24" />
+<rect class="bar red" x="668.6" y="46" width="54.8" height="24" />
+<text class="" x="696" y="63" text-anchor="middle">crash</text>
+<text class="" x="108" y="123.0" text-anchor="end">Mailbox</text>
+<line class="axis" x1="120" y1="130" x2="1080" y2="130" />
+<rect class="blank" x="154.3" y="106" width="68.6" height="24" />
+<rect class="bar" x="154.3" y="106" width="68.6" height="24" />
+<text class="" x="188.6" y="123" text-anchor="middle">lock = 1</text>
+<rect class="blank" x="325.7" y="106" width="68.6" height="24" />
+<rect class="bar" x="325.7" y="106" width="68.6" height="24" />
+<text class="" x="360" y="123" text-anchor="middle">lock = 1</text>
+<rect class="blank" x="497.1" y="106" width="68.6" height="24" />
+<rect class="bar" x="497.1" y="106" width="68.6" height="24" />
+<text class="" x="531.4" y="123" text-anchor="middle">lock = 1</text>
+<rect class="blank" x="668.6" y="106" width="411.4" height="24" />
+<rect class="bar" x="668.6" y="106" width="411.4" height="24" />
+<text class="" x="874.3" y="123" text-anchor="middle">lock = 1, and nobody is left to free it</text>
+<text class="" x="108" y="183.0" text-anchor="end">Core 1</text>
+<line class="axis" x1="120" y1="190" x2="1080" y2="190" />
+<rect class="blank" x="346.3" y="166" width="48" height="24" />
+<rect class="wave" x="346.3" y="166" width="48" height="24" />
+<rect class="blank" x="394.3" y="166" width="54.8" height="24" />
+<rect class="bar" x="394.3" y="166" width="54.8" height="24" />
+<text class="" x="421.7" y="183" text-anchor="middle">send</text>
+<rect class="blank" x="709.7" y="166" width="274.3" height="24" />
+<rect class="wave" x="709.7" y="166" width="274.3" height="24" />
+<text class="" x="846.9" y="183" text-anchor="middle">waits</text>
+<rect class="blank" x="984" y="166" width="82.3" height="24" />
+<rect class="bar" x="984" y="166" width="82.3" height="24" />
+<text class="" x="1025.2" y="183" text-anchor="middle">report</text>
+<line class="wave" x1="346.3" y1="166" x2="346.3" y2="136" />
+<path class="dot" d="M346.3 130 L350.1 139 L342.5 139 Z" />
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 340.3 144 L 352.3 156 M 340.3 156 L 352.3 144" />
+<text class="lab" x="332.3" y="155" text-anchor="end">taken</text>
+<line class="wave" x1="394.3" y1="166" x2="394.3" y2="136" />
+<path class="dot" d="M394.3 130 L398.1 139 L390.5 139 Z" />
+<text class="lab" x="402.3" y="153" text-anchor="start">take lock</text>
+<line class="wave" x1="709.7" y1="166" x2="709.7" y2="136" />
+<path class="dot" d="M709.7 130 L713.5 139 L705.9 139 Z" />
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 703.7 144 L 715.7 156 M 703.7 156 L 715.7 144" />
+<text class="lab" x="723.7" y="155" text-anchor="start">taken</text>
+<line class="wave" x1="984" y1="166" x2="984" y2="136" />
+<path class="dot" d="M984 130 L987.8 139 L980.2 139 Z" />
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 978 144 L 990 156 M 978 156 L 990 144" />
+<text class="lab" x="970" y="155" text-anchor="end">still taken</text>
+<line class="dimline" x1="346.3" y1="222" x2="394.3" y2="222" />
+<line class="dimline" x1="346.3" y1="217" x2="346.3" y2="227" />
+<line class="dimline" x1="394.3" y1="217" x2="394.3" y2="227" />
+<path class="dot" d="M346.3 222 L355.3 218.2 L355.3 225.8 Z" />
+<path class="dot" d="M394.3 222 L385.3 225.8 L385.3 218.2 Z" />
+<text class="num" x="370.3" y="214" text-anchor="middle">7 µs</text>
+<line class="dimline" x1="709.7" y1="222" x2="984.0" y2="222" />
+<line class="dimline" x1="709.7" y1="217" x2="709.7" y2="227" />
+<line class="dimline" x1="984.0" y1="217" x2="984.0" y2="227" />
+<path class="dot" d="M709.7 222 L718.7 218.2 L718.7 225.8 Z" />
+<path class="dot" d="M984 222 L975 225.8 L975 218.2 Z" />
+<text class="num" x="846.9" y="214" text-anchor="middle">limit: 40 µs</text>
+</svg>
+<figcaption>In normal work core 1 waits 7 µs. After the crash of core 0 the lock stays taken, and only the limit of 40 µs ends the wait. Grey: running, or lock taken. Empty box: waiting. Illustrative values, to scale.</figcaption>
+</figure>
+<p>The figure above is wider than the text. With the side bar open, it takes the room that is left.</p>
+<figure class="diagram" style="--min:578px">
+<svg class="dia" viewbox="6 11 646 297" style="max-width:738px" role="img" aria-labelledby="mailbox-success-t mailbox-success-d" xmlns="http://www.w3.org/2000/svg">
+<title id="mailbox-success-t">Success and limit</title>
+<desc id="mailbox-success-d">Share of the sends that succeed against the limit, from 0 to 100 µs. With a mean hold time of 10 µs it is 86.5% at 20 µs and 98.2% at 40 µs. With 20 µs it is 63.2% at 20 µs, 86.5% at 40 µs and 98.2% at 80 µs.</desc>
+<path class="grid" fill="none" d="M 182 250 L 182 50" />
+<path class="grid" fill="none" d="M 294 250 L 294 50" />
+<path class="grid" fill="none" d="M 406 250 L 406 50" />
+<path class="grid" fill="none" d="M 518 250 L 518 50" />
+<path class="grid" fill="none" d="M 630 250 L 630 50" />
+<path class="grid" fill="none" d="M 70 200 L 630 200" />
+<path class="grid" fill="none" d="M 70 150 L 630 150" />
+<path class="grid" fill="none" d="M 70 100 L 630 100" />
+<path class="grid" fill="none" d="M 70 50 L 630 50" />
+<path class="wave" fill="none" d="M 70 50 L 70 250 L 630 250" />
+<path class="axis" fill="none" d="M 70 250 L 70 255" />
+<text class="num" x="70" y="271" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 182 250 L 182 255" />
+<text class="num" x="182" y="271" text-anchor="middle">20</text>
+<path class="axis" fill="none" d="M 294 250 L 294 255" />
+<text class="num" x="294" y="271" text-anchor="middle">40</text>
+<path class="axis" fill="none" d="M 406 250 L 406 255" />
+<text class="num" x="406" y="271" text-anchor="middle">60</text>
+<path class="axis" fill="none" d="M 518 250 L 518 255" />
+<text class="num" x="518" y="271" text-anchor="middle">80</text>
+<path class="axis" fill="none" d="M 630 250 L 630 255" />
+<text class="num" x="630" y="271" text-anchor="middle">100</text>
+<path class="axis" fill="none" d="M 65 250 L 70 250" />
+<text class="num" x="60" y="255" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M 65 200 L 70 200" />
+<text class="num" x="60" y="205" text-anchor="end">25</text>
+<path class="axis" fill="none" d="M 65 150 L 70 150" />
+<text class="num" x="60" y="155" text-anchor="end">50</text>
+<path class="axis" fill="none" d="M 65 100 L 70 100" />
+<text class="num" x="60" y="105" text-anchor="end">75</text>
+<path class="axis" fill="none" d="M 65 50 L 70 50" />
+<text class="num" x="60" y="55" text-anchor="end">100</text>
+<text x="350" y="295" text-anchor="middle">Limit (µs)</text>
+<text x="25.8" y="150" text-anchor="middle" transform="rotate(-90 25.8 150)">Sends that succeed (%)</text>
+<path class="wave" fill="none" d="M 70 250 L 81.2 213.7 L 92.4 184.1 L 103.6 159.8 L 114.8 139.9 L 126 123.6 L 137.2 110.2 L 148.4 99.3 L 159.6 90.4 L 170.8 83.1 L 182 77.1 L 193.2 72.2 L 204.4 68.1 L 215.6 64.9 L 226.8 62.2 L 238 60 L 249.2 58.2 L 260.4 56.7 L 271.6 55.5 L 282.8 54.5 L 294 53.7 L 305.2 53 L 316.4 52.5 L 327.6 52 L 338.8 51.6 L 350 51.3 L 361.2 51.1 L 372.4 50.9 L 383.6 50.7 L 394.8 50.6 L 406 50.5 L 417.2 50.4 L 428.4 50.3 L 439.6 50.3 L 450.8 50.2 L 462 50.2 L 473.2 50.1 L 484.4 50.1 L 495.6 50.1 L 506.8 50.1 L 518 50.1 L 529.2 50.1 L 540.4 50 L 551.6 50 L 562.8 50 L 574 50 L 585.2 50 L 596.4 50 L 607.6 50 L 618.8 50 L 630 50" />
+<path class="wave second" fill="none" d="M 70 250 L 81.2 231 L 92.4 213.7 L 103.6 198.2 L 114.8 184.1 L 126 171.3 L 137.2 159.8 L 148.4 149.3 L 159.6 139.9 L 170.8 131.3 L 182 123.6 L 193.2 116.6 L 204.4 110.2 L 215.6 104.5 L 226.8 99.3 L 238 94.6 L 249.2 90.4 L 260.4 86.5 L 271.6 83.1 L 282.8 79.9 L 294 77.1 L 305.2 74.5 L 316.4 72.2 L 327.6 70.1 L 338.8 68.1 L 350 66.4 L 361.2 64.9 L 372.4 63.4 L 383.6 62.2 L 394.8 61 L 406 60 L 417.2 59 L 428.4 58.2 L 439.6 57.4 L 450.8 56.7 L 462 56 L 473.2 55.5 L 484.4 54.9 L 495.6 54.5 L 506.8 54 L 518 53.7 L 529.2 53.3 L 540.4 53 L 551.6 52.7 L 562.8 52.5 L 574 52.2 L 585.2 52 L 596.4 51.8 L 607.6 51.6 L 618.8 51.5 L 630 51.3" />
+<path class="wave" fill="none" d="M 188.5 26 L 228.5 26" />
+<text x="236.5" y="31" text-anchor="start">mean hold time 10 µs</text>
+<path class="wave second" fill="none" d="M 426.5 26 L 466.5 26" />
+<text x="474.5" y="31" text-anchor="start">20 µs</text>
+</svg>
+<figcaption>A longer mean hold time needs a longer limit by the same factor. Calculated.</figcaption>
+</figure>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Limit</th><th style="text-align: right">Sends that succeed at 10 µs mean hold time</th><th style="text-align: right">At 20 µs</th><th>What the user sees</th><th>When to use it</th></tr>
+</thead>
+<tbody>
+<tr><td>20 µs</td><td style="text-align: right">86.5%</td><td style="text-align: right">63.2%</td><td>frequent errors without a cause</td><td>never for messages</td></tr>
+<tr><td>40 µs</td><td style="text-align: right">98.2%</td><td style="text-align: right">86.5%</td><td>rare errors under load</td><td>when the caller can try again</td></tr>
+<tr><td>80 µs</td><td style="text-align: right">100.0%</td><td style="text-align: right">98.2%</td><td>errors only after a crash</td><td>the usual choice</td></tr>
+</tbody>
+</table>
+</div>
+<aside role="note" class="cf-callout-e"><b>Note</b>
+<p>The table is calculated for hold times that vary at random (exponential distribution). Measure your own before you choose.</p>
+</aside>
+<details><summary>How the numbers are calculated</summary>
+<p>The share of sends that succeed within the limit <em>t</em>, for a mean hold time <em>T</em>, is 1 − e<sup>−t/T</sup>.</p>
+</details>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="all-elements"><a class="header" href="#all-elements">All elements</a></h1>
+<p>Every element once, with the Markdown that makes it. This chapter is the one to compare when the style changes.</p>
+<h2 id="callouts"><a class="header" href="#callouts">Callouts</a></h2>
+<aside role="note" class="cf-callout-e"><b>Note</b>
+<p>What the reader needs to read the next part correctly.</p>
+</aside>
+<p>The Markdown is the one of GitHub, so the source reads well there too:</p>
+<figure class="cf-code cf-code-e">
+<figcaption><b>chapter.md</b> <span></span></figcaption>
+<pre tabindex="0"><code class="nohighlight"><span>&gt; [!NOTE]
+</span><span>&gt; What the reader needs to read the next part correctly.
+</span></code></pre>
+
+</figure>
+<aside role="note" class="cf-callout-e is-warning"><b>Warning</b>
+<p>What goes wrong, and what to do instead:</p>
+<ul>
+<li>save the log first</li>
+<li>then restart the core</li>
+</ul>
+</aside>
+<p>Text between two callouts keeps them apart.</p>
+<aside role="note" class="cf-callout-e is-danger"><b>Danger</b>
+<p>Harm that cannot be undone, such as erasing the only copy.</p>
+</aside>
+<p>A key point stands once on a page.</p>
+<aside role="note" class="cf-callout-e is-key"><b>Key point</b>
+<p>The result or the decision.</p>
+</aside>
+<h2 id="code"><a class="header" href="#code">Code</a></h2>
+<p>A box with a name, line numbers and a marked line:</p>
+<figure class="cf-code cf-code-e is-numbered" style="counter-reset: line 40">
+<figcaption><b>limit.py</b> <span>release 1.2</span></figcaption>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">def</span> <span class="hl-function">limit</span>(longest_us, factor=<span class="hl-number">2</span>):
+</span><span>    <span class="hl-string">"""Microseconds to wait for the lock."""</span>
+</span><mark>    <span class="hl-keyword">if</span> longest_us &lt;= <span class="hl-number">0</span>:
+</mark><span>        <span class="hl-keyword">raise</span> <span class="hl-type">ValueError</span>(<span class="hl-string">f"no such time: {longest_us}"</span>)
+</span><span>
+</span><span>    <span class="hl-keyword">return</span> factor * longest_us      <span class="hl-comment"># see chapter 3</span>
+</span></code></pre>
+
+</figure>
+<p>A box without a name:</p>
+<figure class="cf-code cf-code-e">
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-function">make</span> -j8 firmware.bin &amp;&amp; <span class="hl-function">flash-tool</span> write firmware.bin
+</span></code></pre>
+
+</figure>
+<p>In a console, the button copies only the commands:</p>
+<figure class="cf-code cf-code-e">
+<figcaption><b>Console</b> <span>board A</span></figcaption>
+<pre tabindex="0"><code class="nohighlight is-console"><span><span class="hl-comment">$</span> <span class="hl-keyword">flash-tool erase --from 0x10000 \
+</span></span><span><span class="hl-keyword">    --size 64K</span>
+</span><span>erased 16 sectors in 0.8 s
+</span><span><span class="hl-comment">$</span> <span class="hl-keyword">flash-tool verify</span>
+</span><span>ok
+</span></code></pre>
+
+</figure>
+<p>Tabs, for the same thing in several languages:</p>
+<div class="cf-tabs cf-tabs-e" role="radiogroup" aria-label="Take the lock">
+<b>Take the lock</b>
+<div><label><input type="radio" name="tabs-04-elements-md-9" autocomplete="off" checked="">C</label>
+<div>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">while</span> (<span class="hl-function">atomic_exchange</span>(&amp;lock, <span class="hl-number">1</span>))
+</span><span>    <span class="hl-function">cpu_relax</span>();
+</span></code></pre>
+</div>
+</div>
+
+<div><label><input type="radio" name="tabs-04-elements-md-9" autocomplete="off">Rust</label>
+<div>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">while</span> <span class="hl-number">LOCK</span>.<span class="hl-function">swap</span>(<span class="hl-number">true</span>, <span class="hl-type">Ordering</span>::<span class="hl-type">Acquire</span>) {
+</span><span>    core::hint::<span class="hl-function">spin_loop</span>();
+</span><span>}
+</span></code></pre>
+</div>
+</div>
+
+<div><label><input type="radio" name="tabs-04-elements-md-9" autocomplete="off">Arm assembly</label>
+<div>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-function">1</span>:  <span class="hl-keyword">ldaxr</span> w1, [x0]
+</span><span>    <span class="hl-keyword">cbnz</span>  w1, 1b
+</span><span>    <span class="hl-keyword">stxr</span>  w2, w3, [x0]
+</span><span>    <span class="hl-keyword">cbnz</span>  w2, 1b
+</span></code></pre>
+</div>
+</div>
+
+</div>
+
+<h2 id="tables"><a class="header" href="#tables">Tables</a></h2>
+<p>A Markdown table has horizontal lines only. For values in pairs, use the table of the figures:</p>
+<div class="scroll">
+<table class="data">
+<caption>Time to send a message, in µs. Grey: with the lock. Illustrative values.</caption>
+<thead>
+<tr><th>Words</th><th class="text">Lock</th><th>Median</th><th>99%</th></tr>
+</thead>
+
+<tbody>
+<tr class="group"><th rowspan="2">4<small>one line</small></th><td class="text">off</td><td>1.1</td><td>48.0</td></tr>
+
+<tr class="alt"><td class="text">on</td><td>1.3</td><td>2.5</td></tr>
+
+<tr class="group"><th rowspan="2">64<small>16 lines</small></th><td class="text">off</td><td>3.1</td><td>51.2</td></tr>
+
+<tr class="alt"><td class="text">on</td><td>3.2</td><td>4.8</td></tr>
+
+</tbody>
+
+</table>
+</div>
+
+<h2 id="figures-side-by-side"><a class="header" href="#figures-side-by-side">Figures side by side</a></h2>
+<div class="side-by-side" style="--column:440px;--max:1100px">
+<figure class="diagram" style="--min:391px">
+<svg class="dia" viewbox="-8 -32 437 81" style="max-width:499px" role="img" aria-labelledby="ring-before-t ring-before-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ring-before-t">Queue is full</title>
+<desc id="ring-before-d">A queue with six slots, all full. The send of core 0 is blocked.</desc>
+<rect class="bar" x="170" y="0" width="34" height="40" />
+<rect class="bar" x="204" y="0" width="34" height="40" />
+<rect class="bar" x="238" y="0" width="34" height="40" />
+<rect class="bar" x="272" y="0" width="34" height="40" />
+<rect class="bar" x="306" y="0" width="34" height="40" />
+<rect class="bar" x="340" y="0" width="34" height="40" />
+<rect class="wave" x="0" y="0" width="80" height="40" />
+<text class="name" x="40" y="25" text-anchor="middle">Core 0</text>
+<text class="name" x="272" y="-12" text-anchor="middle">Queue</text>
+<path class="wave" fill="none" d="M 374 20 L 414 20" />
+<path class="dot" d="M420 20 L411 23.8 L411 16.2 Z" />
+<path class="wave" fill="none" d="M 80 20 L 164 20" />
+<path class="dot" d="M170 20 L161 23.8 L161 16.2 Z" />
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 119 14 L 131 26 M 119 26 L 131 14" />
+<text class="lab" x="125" y="6" text-anchor="middle">full</text>
+</svg>
+<figcaption>Before: all six slots are full, so the send does not get through (X). Grey: full slots.</figcaption>
+</figure>
+<figure class="diagram" style="--min:391px">
+<svg class="dia" viewbox="-8 -32 437 81" style="max-width:499px" role="img" aria-labelledby="ring-after-t ring-after-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ring-after-t">Queue has room</title>
+<desc id="ring-after-d">The same queue with four full slots. The send of core 0 gets through.</desc>
+<rect class="wave" x="170" y="0" width="34" height="40" />
+<rect class="wave" x="204" y="0" width="34" height="40" />
+<rect class="bar" x="238" y="0" width="34" height="40" />
+<rect class="bar" x="272" y="0" width="34" height="40" />
+<rect class="bar" x="306" y="0" width="34" height="40" />
+<rect class="bar" x="340" y="0" width="34" height="40" />
+<rect class="wave" x="0" y="0" width="80" height="40" />
+<text class="name" x="40" y="25" text-anchor="middle">Core 0</text>
+<text class="name" x="272" y="-12" text-anchor="middle">Queue</text>
+<path class="wave" fill="none" d="M 374 20 L 414 20" />
+<path class="dot" d="M420 20 L411 23.8 L411 16.2 Z" />
+<path class="wave" fill="none" d="M 80 20 L 164 20" />
+<path class="dot" d="M170 20 L161 23.8 L161 16.2 Z" />
+<text x="125" y="8" text-anchor="middle">send</text>
+</svg>
+<figcaption>After core 1 has read two messages, the same send gets through.</figcaption>
+</figure>
+</div>
+
+<h2 id="quizzes"><a class="header" href="#quizzes">Quizzes</a></h2>
+<p>One answer is right. A click shows at once if it is the one, and why:</p>
+<div class="quiz">
+<p>What does the button of the console box above copy?</p>
+<ul>
+<li><input disabled="" type="checkbox"> Everything in the box</li>
+<li><input disabled="" type="checkbox"> Only the first command</li>
+<li><input disabled="" type="checkbox"> Both commands, without the <code>$</code></li>
+</ul>
+<details><summary>Answer</summary>
+<ul>
+<li><input disabled="" type="checkbox"> The output stays out, because nobody wants to run it.</li>
+<li><input disabled="" type="checkbox"> Every line that starts with <code>$</code> is a command, and there are two.</li>
+<li><input disabled="" type="checkbox" checked=""> The second line of the first command comes along too: a <code>\</code> leads to it.</li>
+</ul>
+</details>
+</div>
+
+<p>The Markdown has the choices first, then one explanation for each, in the same order. <code>[x]</code> marks what is true:</p>
+<figure class="cf-code cf-code-e">
+<figcaption><b>chapter.md</b> <span></span></figcaption>
+<pre tabindex="0"><code class="nohighlight"><span>&lt;div class="quiz"&gt;
+</span><span>
+</span><span>What does the button of the console box above copy?
+</span><span>
+</span><span>- [ ] Everything in the box
+</span><span>- [ ] Only the first command
+</span><span>- [ ] Both commands, without the `$`
+</span><span>
+</span><span>&lt;details&gt;&lt;summary&gt;Answer&lt;/summary&gt;
+</span><span>
+</span><span>- [ ] The output stays out, because nobody wants to run it.
+</span><span>- [ ] Every line that starts with `$` is a command, and there are two.
+</span><span>- [x] The second line of the first command comes along too: a `\` leads to it.
+</span><span>
+</span><span>&lt;/details&gt;
+</span><span>
+</span><span>&lt;/div&gt;
+</span></code></pre>
+
+</figure>
+<p>With <code>class="quiz all"</code>, several answers can be right. A longer solution may follow the explanations:</p>
+<div class="quiz all">
+<p>What does the lock change in the table above? Select all that are true.</p>
+<ul>
+<li><input disabled="" type="checkbox"> The median gets a little longer</li>
+<li><input disabled="" type="checkbox"> 64 words take 16 times as long as 4 words</li>
+<li><input disabled="" type="checkbox"> The 99% time gets much shorter</li>
+</ul>
+<details><summary>Answer</summary>
+<ul>
+<li><input disabled="" type="checkbox" checked=""> It goes from 1.1 to 1.3 µs, and from 3.1 to 3.2 µs.</li>
+<li><input disabled="" type="checkbox"> There are 16 times as many words, but 3.2 µs is only about 2.5 times 1.3 µs.</li>
+<li><input disabled="" type="checkbox" checked=""> It falls from 48.0 to 2.5 µs, and from 51.2 to 4.8 µs.</li>
+</ul>
+<p>For 4 words, the lock adds 1.3 − 1.1 = 0.2 µs to the median and takes 48.0 − 2.5 = 45.5 µs off the 99% time.</p>
+</details>
+</div>
+
+<p>With <code>data-at</code>, the reader can also choose in the figure:</p>
+<div class="quiz" data-at="218.3,100,92.7,36 373.3,100,123.7,36 600.7,100,82.3,36">
+<p>Core 1 gets a limit of 10 µs for each wait. Which of these waits then ends with an error?</p>
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewbox="0 0 760 144" role="img" aria-labelledby="quiz-limit-t quiz-limit-d" xmlns="http://www.w3.org/2000/svg">
+<title id="quiz-limit-t">Three waits for the lock</title>
+<desc id="quiz-limit-d">Core 0 holds the lock from 2 to 18, from 22 to 36 and from 44 to 54 µs. Core 1 waits from 10 to 18, from 25 to 36 and from 47 to 54 µs, and sends after each wait.</desc>
+<text class="num" x="108" y="18" text-anchor="end">time (µs)</text>
+<text class="num" x="140.7" y="18" text-anchor="middle">2</text>
+<line class="axis" x1="140.7" y1="24" x2="140.7" y2="31" />
+<text class="num" x="223.3" y="18" text-anchor="middle">10</text>
+<line class="axis" x1="223.3" y1="24" x2="223.3" y2="31" />
+<text class="num" x="306.0" y="18" text-anchor="middle">18</text>
+<line class="axis" x1="306.0" y1="24" x2="306.0" y2="31" />
+<text class="num" x="347.3" y="18" text-anchor="middle">22</text>
+<line class="axis" x1="347.3" y1="24" x2="347.3" y2="31" />
+<text class="num" x="378.3" y="18" text-anchor="middle">25</text>
+<line class="axis" x1="378.3" y1="24" x2="378.3" y2="31" />
+<text class="num" x="492.0" y="18" text-anchor="middle">36</text>
+<line class="axis" x1="492.0" y1="24" x2="492.0" y2="31" />
+<text class="num" x="574.7" y="18" text-anchor="middle">44</text>
+<line class="axis" x1="574.7" y1="24" x2="574.7" y2="31" />
+<text class="num" x="605.7" y="18" text-anchor="middle">47</text>
+<line class="axis" x1="605.7" y1="24" x2="605.7" y2="31" />
+<text class="num" x="678.0" y="18" text-anchor="middle">54</text>
+<line class="axis" x1="678.0" y1="24" x2="678.0" y2="31" />
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31" />
+<text class="" x="108" y="63.0" text-anchor="end">Core 0</text>
+<line class="axis" x1="120" y1="70" x2="740" y2="70" />
+<rect class="blank" x="140.7" y="46" width="165.3" height="24" />
+<rect class="bar" x="140.7" y="46" width="165.3" height="24" />
+<text class="" x="223.3" y="63" text-anchor="middle">lock = 1</text>
+<rect class="blank" x="347.3" y="46" width="144.7" height="24" />
+<rect class="bar" x="347.3" y="46" width="144.7" height="24" />
+<text class="" x="419.6" y="63" text-anchor="middle">lock = 1</text>
+<rect class="blank" x="574.7" y="46" width="103.3" height="24" />
+<rect class="bar" x="574.7" y="46" width="103.3" height="24" />
+<text class="" x="626.4" y="63" text-anchor="middle">lock = 1</text>
+<text class="" x="108" y="123.0" text-anchor="end">Core 1</text>
+<line class="axis" x1="120" y1="130" x2="740" y2="130" />
+<rect class="blank" x="223.3" y="106" width="82.7" height="24" />
+<rect class="wave" x="223.3" y="106" width="82.7" height="24" />
+<text class="" x="264.6" y="123" text-anchor="middle">waits</text>
+<rect class="blank" x="306" y="106" width="31" height="24" />
+<rect class="bar" x="306" y="106" width="31" height="24" />
+<rect class="blank" x="378.3" y="106" width="113.7" height="24" />
+<rect class="wave" x="378.3" y="106" width="113.7" height="24" />
+<text class="" x="435.1" y="123" text-anchor="middle">waits</text>
+<rect class="blank" x="492" y="106" width="31" height="24" />
+<rect class="bar" x="492" y="106" width="31" height="24" />
+<rect class="blank" x="605.7" y="106" width="72.3" height="24" />
+<rect class="wave" x="605.7" y="106" width="72.3" height="24" />
+<text class="" x="641.9" y="123" text-anchor="middle">waits</text>
+<rect class="blank" x="678" y="106" width="31" height="24" />
+<rect class="bar" x="678" y="106" width="31" height="24" />
+</svg>
+<figcaption>Grey: core 0 holds the lock, or core 1 sends. Empty box: core 1 waits. Illustrative values, to scale.</figcaption>
+</figure>
+<ul>
+<li><input disabled="" type="checkbox"> The first</li>
+<li><input disabled="" type="checkbox"> The second</li>
+<li><input disabled="" type="checkbox"> The third</li>
+</ul>
+<details><summary>Answer</summary>
+<ul>
+<li><input disabled="" type="checkbox"> Core 0 holds the lock for 16 µs, but core 1 comes late and waits only 18 − 10 = 8 µs.</li>
+<li><input disabled="" type="checkbox" checked=""> 36 − 25 = 11 µs. Core 1 gives up at 35 µs, just before the lock is free.</li>
+<li><input disabled="" type="checkbox"> 54 − 47 = 7 µs, the shortest wait of the three.</li>
+</ul>
+</details>
+</div>
+
+<h2 id="text-to-open"><a class="header" href="#text-to-open">Text to open</a></h2>
+<details><summary>Boards measured</summary>
+<p>Board A, board B and board C, one run each.</p>
+</details>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="한국어-장"><a class="header" href="#한국어-장">한국어 장</a></h1>
+<p>이 장은 한글 글꼴과 검색을 확인하는 곳입니다. 위의 검색 상자에서 <code>잠금</code>이나 <code>우편함</code>을 찾아 보세요.</p>
+<figure class="diagram" style="--min:680px">
+<svg class="dia" viewbox="0 0 760 204" role="img" aria-labelledby="korean-lock-t korean-lock-d" xmlns="http://www.w3.org/2000/svg">
+<title id="korean-lock-t">막힌 쓰기</title>
+<desc id="korean-lock-d">코어 0이 4에서 18 µs까지 잠금을 쥔다. 코어 1은 9 µs에 쓰려다 막히고 20 µs에 다시 쓴다.</desc>
+<text class="num" x="108" y="18" text-anchor="end">시간 (µs)</text>
+<text class="num" x="120.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="120.0" y1="24" x2="120.0" y2="31" />
+<text class="num" x="197.5" y="18" text-anchor="middle">4</text>
+<line class="axis" x1="197.5" y1="24" x2="197.5" y2="31" />
+<text class="num" x="294.4" y="18" text-anchor="middle">9</text>
+<line class="axis" x1="294.4" y1="24" x2="294.4" y2="31" />
+<text class="num" x="468.8" y="18" text-anchor="middle">18</text>
+<line class="axis" x1="468.8" y1="24" x2="468.8" y2="31" />
+<text class="num" x="507.5" y="18" text-anchor="middle">20</text>
+<line class="axis" x1="507.5" y1="24" x2="507.5" y2="31" />
+<text class="num" x="662.5" y="18" text-anchor="middle">28</text>
+<line class="axis" x1="662.5" y1="24" x2="662.5" y2="31" />
+<text class="num" x="740.0" y="18" text-anchor="middle">32</text>
+<line class="axis" x1="740.0" y1="24" x2="740.0" y2="31" />
+<line class="axis" x1="120" y1="31" x2="740.0" y2="31" />
+<text class="" x="108" y="63.0" text-anchor="end">코어 0</text>
+<line class="axis" x1="120" y1="70" x2="740" y2="70" />
+<rect class="blank" x="197.5" y="46" width="271.3" height="24" />
+<rect class="bar" x="197.5" y="46" width="271.3" height="24" />
+<text class="" x="333.1" y="63" text-anchor="middle">잠금을 쥐고 쓴다</text>
+<text class="" x="108" y="123.0" text-anchor="end">우편함</text>
+<line class="axis" x1="120" y1="130" x2="740" y2="130" />
+<text class="" x="108" y="183.0" text-anchor="end">코어 1</text>
+<line class="axis" x1="120" y1="190" x2="740" y2="190" />
+<rect class="blank" x="255.6" y="166" width="38.8" height="24" />
+<rect class="bar" x="255.6" y="166" width="38.8" height="24" />
+<rect class="blank" x="294.4" y="166" width="213.1" height="24" />
+<rect class="wave" x="294.4" y="166" width="213.1" height="24" />
+<text class="" x="400.9" y="183" text-anchor="middle">기다림</text>
+<rect class="blank" x="507.5" y="166" width="155" height="24" />
+<rect class="bar" x="507.5" y="166" width="155" height="24" />
+<text class="" x="585" y="183" text-anchor="middle">쓰기</text>
+<line class="wave" x1="294.4" y1="166" x2="294.4" y2="136" />
+<path class="dot" d="M294.4 130 L298.2 139 L290.6 139 Z" />
+<path class="wave red" fill="none" style="stroke-width:2.6" d="M 288.4 144 L 300.4 156 M 288.4 156 L 300.4 144" />
+<text class="lab" x="308.4" y="155" text-anchor="start">잠겨 있음</text>
+<line class="wave" x1="507.5" y1="166" x2="507.5" y2="136" />
+<path class="dot" d="M507.5 130 L511.3 139 L503.7 139 Z" />
+<text class="lab" x="515.5" y="153" text-anchor="start">새 값</text>
+</svg>
+<figcaption>코어 1의 첫 쓰기는 잠금에 막히고(X), 두 번째 쓰기만 우편함에 들어간다. 회색: 실행 중. 빈 상자: 기다림. 예시 값.</figcaption>
+</figure>
+<p>코어 0이 잠금을 쥐고 있으면 코어 1의 쓰기는 우편함에 들어가지 않습니다. 코어 1은 잠금이 풀린 뒤에 다시 씁니다.</p>
+<figure class="cf-code cf-code-e">
+<figcaption><b>mailbox.c</b> <span>예시</span></figcaption>
+<pre tabindex="0"><code class="nohighlight"><span><span class="hl-keyword">while</span> (mailbox-&gt;lock)      <span class="hl-comment">/* 잠금이 풀릴 때까지 기다린다 */</span>
+</span><span>    <span class="hl-function">cpu_relax</span>();
+</span><span>mailbox-&gt;value = v;
+</span></code></pre>
+
+</figure>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>겉으로 보인 것</th><th>실제로 일어난 일</th></tr>
+</thead>
+<tbody>
+<tr><td>메시지가 가끔 사라진다</td><td>잠금을 확인하지 않고 썼다</td></tr>
+<tr><td>코어 1이 멈춘다</td><td>코어 0이 잠금을 쥔 채 멈췄다</td></tr>
+</tbody>
+</table>
+</div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sources"><a class="header" href="#sources">Sources</a></h1>
+<p>Everything in this book is invented to show the elements, except what is calculated: the success rates in <a href="#how-long-to-wait">How long to wait</a> come from the formula there.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Part</th><th>Where from</th></tr>
+</thead>
+<tbody>
+<tr><td>Figures</td><td>drawn by <code>figs/mailbox.py</code></td></tr>
+<tr><td>Success rates</td><td>calculated in the same file</td></tr>
+<tr><td>Logs, code and times</td><td>illustrative</td></tr>
+</tbody>
+</table>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="quiz-5deea027.js"></script>
+        <script src="copy-53566a31.js"></script>
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

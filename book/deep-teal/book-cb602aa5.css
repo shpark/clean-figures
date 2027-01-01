@@ -1,0 +1,78 @@
+/* mdBook 0.5 in the look of the figures: black and grey, light or dark. scripts/book.py loads it after clean-figures.css, components.css and quiz.css.
+   mdBook sets 1rem = 10 px. Headings are in Funnel Display and code is in Geist Mono; arrows and other signs that it lacks come from Source Code Pro, which is as wide. The text stays in Open Sans, also the font of the figures; Korean is in Pretendard, and in Sarasa Term K in code. */
+html:is(.light, .rust, .coal, .navy, .ayu) {
+  --content-max-width: 780px; --mono-font: "Geist Mono", "Source Code Pro", "Sarasa Term K", Consolas, monospace;
+  --bg: light-dark(#fff, #161923); --fg: light-dark(#111, #ccd); --ink: var(--fg); --figure-bg: var(--bg);
+  --sidebar-bg: light-dark(#f5f5f5, #1d202b); --sidebar-fg: var(--fg); --sidebar-active: var(--fg); --sidebar-non-existant: light-dark(#666, #99a); --sidebar-header-border-color: currentColor; --sidebar-spacer: light-dark(#ddd, #333846);
+  --links: light-dark(#1f5f94, #7dbbea); --inline-code-color: inherit; --icons: light-dark(#666, #99a); --icons-hover: var(--fg);
+  --table-border-color: light-dark(#ccc, #444a5a); --table-header-bg: transparent; --table-alternate-bg: transparent;
+  --theme-popup-bg: var(--bg); --theme-popup-border: light-dark(#ccc, #444a5a); --theme-hover: light-dark(#eee, #262a37);
+  --searchbar-bg: var(--bg); --searchbar-fg: var(--fg); --searchbar-border-color: light-dark(#aaa, #555c70); --searchresults-li-bg: light-dark(#eee, #262a37); --search-mark-bg: light-dark(#ddd, #454b5e);
+}
+html:is(.rust, .light) { color-scheme: light; }
+html { font-family: "Open Sans", Pretendard, system-ui, sans-serif; }
+.content main { line-height: 1.6; }
+.content main > :is(p, ul, ol) { line-height: 1.65; }
+.content :is(p, li, td, th, h1, h2, h3, figcaption, .quiz) { word-break: keep-all; overflow-wrap: break-word; }      /* Korean: a new line starts at a space */
+:lang(ja) .content :is(p, li, td, th, h1, h2, h3, figcaption, .quiz), :lang(zh) .content :is(p, li, td, th, h1, h2, h3, figcaption, .quiz) { word-break: normal; }
+.content :is(h1, h2, h3, h4), h1.menu-title { font-family: "Funnel Display", "Open Sans", Pretendard, system-ui, sans-serif; font-weight: 600; }
+.content :is(h1, h2, h3, h4) a.header, .content nav.languages a { color: inherit; }
+.content h1 { margin: .5em 0 .35em; padding-bottom: 10px; border-bottom: 1.6px solid; font-size: 2.9rem; line-height: 1.3; }
+.content h2 { margin-top: 2em; font-size: 2.1rem; }
+.content h3 { margin-top: 1.8em; font-size: 1.7rem; }
+.content .updated { margin: 0 0 1.8em; }
+h1.menu-title { font-size: 1.6rem; font-weight: 600; }
+.chapter li.chapter-item a.active, .sidebar a.active { font-weight: 600; }
+
+/* Code. book.py writes the boxes; a block that it leaves to mdBook gets the same frame, and keywords in bold instead of colours. */
+.content pre code.hljs { background: none; color: inherit; }
+.content main > pre { border: 1px solid var(--cf-frame, currentColor); background: var(--cf-panel, none); }
+.content main > pre code.hljs { padding: 8px 14px; font-size: 14px; line-height: 22px; }
+.content .hljs [class^="hljs-"] { color: inherit; }
+.content .hljs :is(.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-section) { font-weight: 600; }
+.content .hljs :is(.hljs-comment, .hljs-string) { font-style: italic; }
+.content pre code.hljs .bad { color: color-mix(in srgb, var(--figure-red, light-dark(#d0402b, #f0705a)) 78%, currentColor); }
+.content :is(.cf-code-e, .cf-change-e, .cf-tabs-e) pre code.hljs { overflow-x: visible; font-size: 1em; }
+.content .cf-code-e pre code.hljs, .content .cf-change-e pre code.hljs { padding: 0; }
+.content .cf-tabs-e pre code.hljs { display: block; width: max-content; min-width: 100%; padding: 0; }
+.content .cf-tabs-e pre code.hljs > * { display: block; }
+.content .cf-tabs-e pre code.hljs > mark { margin: 0 -14px; padding: 0 14px; background: color-mix(in srgb, var(--cf-accent, currentColor) var(--cf-line-tint, 12%), transparent); color: inherit; box-shadow: inset 4px 0 var(--cf-accent, currentColor); }
+
+/* mdBook moves a <mark> a little out of its line, for the words of a search */
+.content :is(.cf-code-e, .cf-tabs-e) pre code.hljs > mark { margin-block: 0; padding-block: 0; border-radius: 0; }
+.content .cf-code-e pre code.hljs > mark { margin-inline: 0; }
+
+/* Tables of Markdown: horizontal lines only. A table may be wider than the text before its cells break into many short lines. */
+.content { container: page / inline-size; }
+.content .table-wrapper { width: max-content; min-width: 100%; max-width: min(1080px, 100cqw); margin: 1.4em 0 1.4em 50%; transform: translateX(-50%); overflow-x: auto; }
+.content .table-wrapper table { width: 100%; margin: 0; font-size: 1.5rem; }
+.content .table-wrapper :is(th, td) { max-width: 430px; padding: 7px 20px 7px 0; border: 0; vertical-align: top; }
+.content .table-wrapper :is(th, td):last-child { padding-right: 0; }
+.content .table-wrapper th { font-weight: 600; text-align: left; }
+.content .table-wrapper thead tr { border: 0; border-bottom: 1.6px solid; }
+.content .table-wrapper tbody tr { border-bottom: 1px solid var(--table-border-color); }
+.content .table-wrapper td:first-child:where(:not(.long)) { white-space: nowrap; }      /* a name stays whole; book.py marks the cells that are too long for this */
+.content table.data { margin: 0; }
+/* On a phone, a table with four or more columns keeps 640 px and scrolls. The hint is the one of the figures. */
+@container page (max-width: 620px) {
+  .content .table-wrapper:has(th:nth-child(4))::before { content: "Scroll sideways to see the whole table."; content: "Scroll sideways to see the whole table." / ""; display: block; position: sticky; left: 0; width: fit-content; font-size: .85em; line-height: 1.6; font-style: italic; }
+  :lang(ko) .content .table-wrapper:has(th:nth-child(4))::before { content: "옆으로 밀면 표 전체가 보입니다."; content: "옆으로 밀면 표 전체가 보입니다." / ""; }
+}
+@container page (max-width: 620px) { .content .table-wrapper table:has(th:nth-child(4)) { min-width: 640px; } .content .table-wrapper td:first-child { white-space: normal; } }
+
+/* Wide figures and side notes: with the side bar open, the room is that of .content (cqw), not of the window (vw) as in clean-figures.css. */
+.content :is(.diagram.wide, .side-by-side) { width: min(var(--max, 1560px), 100cqw); }
+.content .side-by-side > .diagram.wide { width: auto; }
+.content .with-note { display: block; }
+.content .with-note > aside { margin-top: .7em; }
+@container page (min-width: 1336px) {
+  .content .with-note { display: grid; grid-template-columns: 100% 240px; column-gap: 28px; align-items: start; }
+  .content .with-note > aside { margin-top: .25em; }
+}
+
+/* mdBook puts the arrows to the next chapter over both margins, where a wide figure needs the room. The ones below the text stay. */
+.nav-wide-wrapper { display: none; }
+.nav-wrapper { display: block; max-width: var(--content-max-width); margin: 50px auto 0; }
+.nav-wrapper a.mobile-nav-chapters { width: 72px; border: 1px solid; border-radius: 0; background: none; color: inherit; }
+.nav-wrapper a.mobile-nav-chapters:hover { background: var(--cf-fill); }
+@media print { .nav-wrapper, .content .table-wrapper::before { display: none !important; } .content .table-wrapper { width: auto; max-width: none; margin-left: 0; transform: none; overflow: visible; } }

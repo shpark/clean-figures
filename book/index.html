@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Clean Figures: one book, six themes</title>
+<meta name="description" content="The same sample mdBook in six themes, each light and dark. Choose one to open it.">
+<link rel="stylesheet" href="../skills/clean-figures/assets/catppuccin-fonts.css">
+<style>
+:root { color-scheme: light dark; --paper: light-dark(#fff, #161923); --text: light-dark(#111, #ccd); --quiet: light-dark(#5a5a5a, #a3a5b8); --line: light-dark(#bbb, #454b5e); }
+* { box-sizing: border-box; }
+body { max-width: 1120px; margin: 0 auto; padding: 3rem 1.25rem 4rem; background: var(--paper); color: var(--text); font: 16px/1.55 "Open Sans", system-ui, sans-serif; }
+h1, h2, h3, .open { font-family: "Funnel Display", "Open Sans", system-ui, sans-serif; font-weight: 600; }
+h1 { margin: 0 0 .3em; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem); line-height: 1.1; }
+h2 { margin: 3.2rem 0 1.2rem; padding-top: .7rem; border-top: 1.6px solid; font-size: 1.35rem; }
+h3 { margin: 1rem 0 .1rem; font-size: 1.3rem; }
+p { max-width: 62ch; margin: 0 0 .5rem; }
+a { color: inherit; text-underline-offset: 3px; }
+code { font: .84em/1.5 "Geist Mono", ui-monospace, monospace; display: inline-block; }
+.how { color: var(--quiet); font-size: .95rem; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 3rem 2.5rem; }
+li { position: relative; display: grid; grid-template-rows: auto auto auto 1fr auto; justify-items: start; }
+.open { margin-top: .6rem; padding: .5rem 1.1rem; border: 1.6px solid; background: var(--text); color: var(--paper); border-color: var(--text); text-decoration: none; }
+.open::after { content: ""; position: absolute; inset: 0; }      /* the picture opens the book, too */
+li:hover .open { background: var(--paper); color: var(--text); }
+.open:focus-visible, a:focus-visible { outline: 3px solid; outline-color: var(--text); outline-offset: 3px; }
+/* An open book: day on the left page, night on the right. All sizes follow the width of the picture. */
+.spread { width: 100%; container-type: inline-size; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+.page { display: block; min-width: 0; background: var(--figure-bg); color: var(--ink); font-size: 2.15cqw; line-height: 1.5; }
+.page.light { box-shadow: inset -2.5cqw 0 2.5cqw -2.5cqw rgb(0 0 0 / .35); }
+.page.ayu { box-shadow: inset 2.5cqw 0 2.5cqw -2.5cqw rgb(0 0 0 / .8); }
+.bar { display: flex; align-items: center; gap: 1em; padding: .6em 1.6em; background: var(--bar, transparent); color: var(--bar-ink, inherit); border-bottom: max(1px, .15em) solid var(--bar-line, transparent); }
+.bar i { width: 1em; height: .7em; border-block: max(1px, .12em) solid; opacity: .7; }
+.bar i + i { width: .8em; height: .8em; border: max(1px, .12em) solid; border-radius: 50%; }
+.bar b { margin: auto; transform: translateX(-1.4em); font-family: "Funnel Display", sans-serif; }
+.text { display: block; padding: 1em 1.8em 2em; }
+.h { display: block; padding-bottom: .25em; border-bottom: max(1px, .1em) solid var(--cf-accent, currentColor); font: 600 1.55em/1.3 "Funnel Display", sans-serif; }
+.page svg { display: block; width: 100%; margin: 1.2em 0 1.4em; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.page .box { fill: color-mix(in srgb, currentColor 14%, transparent); }
+.page .x { stroke: var(--figure-red, light-dark(#d0402b, #f0705a)); stroke-width: 2.4; }
+.page.light { color-scheme: light; } .page.ayu { color-scheme: dark; }
+.code { display: block; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); background: var(--panel, transparent); font-family: "Geist Mono", ui-monospace, monospace; }
+.code > span { display: block; padding: 0 1em; white-space: pre; overflow: hidden; }
+.code > span:last-child { padding-bottom: .5em; }
+.code > .tabs { display: flex; justify-content: flex-end; gap: 1.2em; margin-bottom: .4em; border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); font-family: "Open Sans", sans-serif; }
+.tabs b { font-weight: 400; border-bottom: max(1.5px, .2em) solid var(--cf-accent, currentColor); }
+.code > .on { background: color-mix(in srgb, var(--cf-accent, currentColor) var(--cf-line-tint, 12%), transparent); box-shadow: inset .3em 0 var(--cf-accent, currentColor); }
+k { font-weight: 600; color: var(--code-keyword, inherit); } f { color: var(--code-function, inherit); } n { color: var(--code-number, inherit); } c { font-style: italic; color: var(--code-comment, inherit); }
+@media print { :root { color-scheme: light; } .page { print-color-adjust: exact; } li { break-inside: avoid; } }
+</style>
+<h1>One book, six themes</h1>
+<p>This is the same short mdBook six times, with figures, code, tabs, tables and quizzes. Choose a theme to open it. Each one has a light and a dark side, and the brush at the top of the book switches between them.</p>
+<p>The grey line under a theme is the option for <a href="https://github.com/shpark/clean-figures#build-an-mdbook">book.py</a> that gives your own book this look.</p>
+<h2>Built in</h2>
+<ul>
+<li>
+<div class="spread" aria-hidden="true">
+<span class="page light" style="--figure-bg: #eff1f5; --ink: #4c4f69; --panel: #e6e9ef; --edge: #bcc0cc; --figure-red: #d20f39; --code-keyword: #802ce4; --code-function: #0b55e3; --code-number: #aa3f01; --code-comment: #5c5f77; --cf-accent: var(--code-keyword); --cf-line-tint: 6%">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+<span class="page ayu" style="--figure-bg: #1e1e2e; --ink: #cdd6f4; --panel: #181825; --edge: #45475a; --figure-red: #f38ba8; --code-keyword: #cba6f7; --code-function: #89b4fa; --code-number: #fab387; --code-comment: #a6adc8; --cf-accent: var(--code-keyword)">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+</div>
+<h3>Catppuccin</h3>
+<p>Soft pastels. The default, with two more dark flavours in its menu.</p>
+<p class="how">No option needed.</p>
+<a class="open" href="catppuccin/">Open in Catppuccin</a>
+</li>
+<li>
+<div class="spread" aria-hidden="true">
+<span class="page light" style="--figure-bg: #fff; --ink: #111">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+<span class="page ayu" style="--figure-bg: #161923; --ink: #ccd">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+</div>
+<h3>Ink</h3>
+<p>Black and grey only, like a printed datasheet.</p>
+<p class="how"><code>--theme ink</code></p>
+<a class="open" href="ink/">Open in Ink</a>
+</li>
+</ul>
+<h2>Samples to use or change</h2>
+<ul>
+<li>
+<div class="spread" aria-hidden="true">
+<span class="page light" style="--figure-bg: #f1f8f8; --ink: #092221; --panel: #e5f2f1; --edge: #c7d9d8; --figure-red: #fa512e; --code-keyword: #12627b; --code-function: #17698a; --code-number: #a8361a; --code-comment: #3a5452; --cf-accent: #1b8eb1; --cf-line-tint: 9%; --bar: #092221; --bar-ink: #d9e8e5">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+<span class="page ayu" style="--figure-bg: #092221; --ink: #d9e8e5; --panel: #0f2e2c; --edge: #3a5452; --figure-red: #ff9e8a; --code-keyword: #74c5df; --code-function: #9bdbf0; --code-number: #ff9e8a; --code-comment: #9dbab7; --cf-accent: #74c5df">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+</div>
+<h3>Deep teal</h3>
+<p>Pale mint by day, green-black by night.</p>
+<p class="how"><code>--theme examples/themes/deep-teal.css</code></p>
+<a class="open" href="deep-teal/">Open in Deep teal</a>
+</li>
+<li>
+<div class="spread" aria-hidden="true">
+<span class="page light" style="--figure-bg: #fff; --ink: #1a1a1a; --panel: #f7f7f7; --edge: #ccc; --figure-red: #e0301e; --code-keyword: #3f6600; --code-function: #416700; --code-number: #005f94; --code-comment: #5e5e5e; --cf-accent: #76b900; --cf-line-tint: 14%; --bar: #000; --bar-ink: #eee; --bar-line: #76b900">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+<span class="page ayu" style="--figure-bg: #111; --ink: #eee; --panel: #1a1a1a; --edge: #444; --figure-red: #ff7b6e; --code-keyword: #8fd414; --code-function: #a5d64c; --code-number: #6cc4f0; --code-comment: #a3a3a3; --cf-accent: #76b900; --bar: #000; --bar-ink: #eee; --bar-line: #76b900">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+</div>
+<h3>Lime and black</h3>
+<p>Greys, and one bright green for what matters.</p>
+<p class="how"><code>--theme examples/themes/lime-black.css</code></p>
+<a class="open" href="lime-black/">Open in Lime and black</a>
+</li>
+<li>
+<div class="spread" aria-hidden="true">
+<span class="page light" style="--figure-bg: #fff; --ink: #161616; --panel: #f4f4f4; --edge: #c6c6c6; --figure-red: #da1e28; --code-keyword: #0043ce; --code-function: #0043ce; --code-number: #8a3800; --code-comment: #525252; --cf-accent: #0f62fe; --cf-line-tint: 9%; --bar: #161616; --bar-ink: #f4f4f4; --bar-line: #393939">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+<span class="page ayu" style="--figure-bg: #161616; --ink: #f4f4f4; --panel: #262626; --edge: #525252; --figure-red: #ff8389; --code-keyword: #78a9ff; --code-function: #a6c8ff; --code-number: #ffb784; --code-comment: #a8a8a8; --cf-accent: #4589ff; --bar: #161616; --bar-ink: #f4f4f4; --bar-line: #393939">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+</div>
+<h3>Carbon blue</h3>
+<p>Cool greys, one blue, and IBM Plex for the text.</p>
+<p class="how"><code>--theme examples/themes/carbon-blue.css</code> <code>--theme examples/themes/plex-fonts.css</code></p>
+<a class="open" href="carbon-blue/">Open in Carbon blue</a>
+</li>
+<li>
+<div class="spread" aria-hidden="true">
+<span class="page light" style="--figure-bg: #fff; --ink: #011e41; --panel: #f2f5f9; --edge: #cbd6e2; --figure-red: #cf2e2e; --code-keyword: #283272; --code-function: #0b559c; --code-number: #943600; --code-comment: #4d6077; --cf-accent: #fdb515; --cf-line-tint: 20%; --bar: #003262; --bar-ink: #fff; --bar-line: #fdb515">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+<span class="page ayu" style="--figure-bg: #011e41; --ink: #e6edf5; --panel: #0a2b52; --edge: #3d5f86; --figure-red: #ff8a84; --code-keyword: #fdb515; --code-function: #94caf8; --code-number: #ffab75; --code-comment: #a9bbcf; --cf-accent: #fdb515; --bar: #003262; --bar-ink: #fff; --bar-line: #fdb515">
+<span class="bar"><i></i><i></i><b>Mailbox 101</b></span>
+<span class="text"><b class="h">When a write is blocked</b>
+<svg viewBox="0 0 200 62" aria-hidden="true"><path class="lane" d="M2 20H198M2 56H198"/><path class="box" d="M30 6H112V20H30ZM136 42H186V56H136Z"/><path class="arrow" d="M78 56V26M136 42V24"/><path class="x" d="M74 33L82 41M82 33L74 41"/></svg>
+<span class="code"><span class="tabs"><b>C</b> <span>Rust</span> <span>Python</span></span>
+<span><k>while</k> (!<f>try_lock</f>(m)) {</span>
+<span class="on">  <k>return</k> -<n>ETIMEDOUT</n>;</span>
+<span>}  <c>/* never freed */</c></span></span></span>
+</span>
+</div>
+<h3>Navy and gold</h3>
+<p>Deep blue, with gold lines and marks.</p>
+<p class="how"><code>--theme examples/themes/navy-gold.css</code></p>
+<a class="open" href="navy-gold/">Open in Navy and gold</a>
+</li>
+</ul>
+</html>
